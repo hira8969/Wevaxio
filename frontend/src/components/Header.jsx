@@ -118,11 +118,11 @@ export default function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35 }}
-            className="fixed inset-0 z-40 bg-neutral-950 text-white lg:hidden"
+            className="fixed inset-0 z-40 bg-[#FAFAF7] text-neutral-950 lg:hidden"
             data-testid="mobile-menu"
           >
             <div className="container-wide h-full pt-24 pb-12 flex flex-col justify-between">
-              <nav className="flex flex-col gap-1" aria-label="Mobile">
+              <nav className="flex flex-col" aria-label="Mobile">
                 {NAV_LINKS.map((l, i) => (
                   <motion.a
                     key={l.href}
@@ -132,10 +132,10 @@ export default function Header() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.15 + i * 0.05, duration: 0.5 }}
-                    className="font-display text-5xl font-medium py-3 border-b border-white/10 flex items-center justify-between group"
+                    className="font-display text-2xl md:text-3xl font-medium py-4 border-b border-neutral-950/10 flex items-center justify-between group"
                   >
                     <span>{l.label}</span>
-                    <ArrowUpRight className="w-6 h-6 opacity-40 group-hover:opacity-100 group-hover:text-[#FF5100] transition" />
+                    <ArrowUpRight className="w-5 h-5 opacity-40 group-hover:opacity-100 group-hover:text-[#FF5100] transition" />
                   </motion.a>
                 ))}
               </nav>
@@ -150,7 +150,7 @@ export default function Header() {
                 </a>
                 <a
                   href={telUrl}
-                  className="w-full text-center rounded-full border border-white/20 py-4 font-medium"
+                  className="w-full text-center rounded-full border border-neutral-950/20 py-4 font-medium text-neutral-950"
                 >
                   Call {BRAND.phoneDigits}
                 </a>
