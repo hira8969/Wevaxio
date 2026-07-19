@@ -3,41 +3,70 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#000000" />
-        <meta name="description" content="A product of emergent.sh" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600&display=swap" rel="stylesheet" />
-        <!--
-        manifest.json provides metadata used when your web app is installed on a
-        user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-        -->
-        <!--
-        Notice the use of %PUBLIC_URL% in the tags above.
-        It will be replaced with the URL of the `public` folder during the build.
-        Only files inside the `public` folder can be referenced from the HTML.
+        <meta name="theme-color" content="#0A0A0A" />
 
-        Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-        work correctly both with client-side routing and a non-root public URL.
-        Learn how to configure a non-root public URL by running `npm run build`.
-        -->
-        <title>Emergent | Fullstack App</title>
+        <title>Wevaxio | Website, App, Branding & Digital Marketing Agency</title>
+        <meta name="description" content="Wevaxio provides website development, mobile app development, logo design, packaging design, SEO, digital marketing, social media creatives and social media management services in Bhubaneswar, Odisha." />
+        <meta name="keywords" content="Website development company in Bhubaneswar, App development company in Bhubaneswar, Logo design company in Bhubaneswar, Packaging design company in Bhubaneswar, Digital marketing agency in Bhubaneswar, Social media management company in Bhubaneswar, SEO company in Bhubaneswar, Creative agency in Odisha" />
+        <meta name="author" content="Wevaxio" />
+        <link rel="canonical" href="https://wevaxio.com/" />
+
+        <!-- Open Graph -->
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Wevaxio" />
+        <meta property="og:title" content="Wevaxio | Website, App, Branding & Digital Marketing Agency" />
+        <meta property="og:description" content="A full-service digital and creative agency in Bhubaneswar — websites, apps, branding, packaging, SEO, digital marketing and social media." />
+        <meta property="og:url" content="https://wevaxio.com/" />
+        <meta property="og:image" content="https://customer-assets-v7afamib.emergentagent.net/job_6ad58016-2e8f-44a3-b090-3ba9270a2a62/artifacts/t1y8cok1_B5134183-3C7A-4D15-8C35-C220A32CBC70.webp" />
+
+        <!-- Twitter -->
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Wevaxio | Website, App, Branding & Digital Marketing Agency" />
+        <meta name="twitter:description" content="Build. Brand. Grow. Your all-in-one digital and creative partner in Bhubaneswar." />
+        <meta name="twitter:image" content="https://customer-assets-v7afamib.emergentagent.net/job_6ad58016-2e8f-44a3-b090-3ba9270a2a62/artifacts/t1y8cok1_B5134183-3C7A-4D15-8C35-C220A32CBC70.webp" />
+
+        <link rel="icon" href="%PUBLIC_URL%/favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="%PUBLIC_URL%/favicon.svg" />
+
+        <!-- Local Business Structured Data -->
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          "name": "Wevaxio",
+          "image": "https://customer-assets-v7afamib.emergentagent.net/job_6ad58016-2e8f-44a3-b090-3ba9270a2a62/artifacts/t1y8cok1_B5134183-3C7A-4D15-8C35-C220A32CBC70.webp",
+          "url": "https://wevaxio.com/",
+          "telephone": "+91-7065757279",
+          "priceRange": "$$",
+          "description": "Digital and creative agency offering website development, mobile app development, logo & brand identity, packaging, SEO, digital marketing and social media services.",
+          "founder": "Wevaxio",
+          "foundingDate": "2019",
+          "areaServed": ["Bhubaneswar", "Odisha", "India"],
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Plot No. A/69, Kharavela Nagar, Unit 3",
+            "addressLocality": "Bhubaneswar",
+            "addressRegion": "Odisha",
+            "postalCode": "751001",
+            "addressCountry": "IN"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+91-7065757279",
+            "contactType": "customer service",
+            "areaServed": "IN",
+            "availableLanguage": ["English", "Hindi", "Odia"]
+          },
+          "sameAs": []
+        }
+        </script>
+
         <script>window.addEventListener("error",function(e){if(e.error instanceof DOMException&&e.error.name==="DataCloneError"&&e.message&&e.message.includes("PerformanceServerTiming")){e.stopImmediatePropagation();e.preventDefault()}},true);</script>
         <script src="https://assets.emergent.sh/scripts/emergent-main.js"></script>
     </head>
     <body>
         <noscript>You need to enable JavaScript to run this app.</noscript>
         <div id="root"></div>
-        <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
         <script>
             !(function (t, e) {
                 var o, n, p, r;
@@ -102,7 +131,7 @@
             })(document, window.posthog || []);
             posthog.init("phc_DbsPb39SRc8z3EiQ6Dhj6ikv4H4rTKcht9d4sZSesceP", {
                 api_host: "https://ap.emergent.sh",
-                person_profiles: "identified_only", // or 'always' to create profiles for anonymous users as well,
+                person_profiles: "identified_only",
                 session_recording: {
                     recordCrossOriginIframes: true,
                     capturePerformance: false,

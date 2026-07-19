@@ -1,0 +1,46 @@
+{
+  "summary": "Frontend-only Wevaxio marketing site tested end-to-end. All critical acceptance criteria pass: homepage/hero/marquee/about/services/portfolio/process/why-us/industries/testimonials/FAQ/CTA/contact/footer/floating WA all render, all lead CTAs open wa.me/917065757279 with target=_blank, phone links use tel:+917065757279, /privacy /terms /refund pages render with Back-to-home links, mobile hamburger + mobile-whatsapp visible and full-screen menu opens correctly. No forms/inputs present anywhere (0 forms, 0 inputs). No console errors (only benign framer-motion warnings).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Global (framer-motion)", "issues": ["Console warning: 'attempting to animate multiple children within AnimatePresence, but its mode is set to wait' — appears from Portfolio.jsx AnimatePresence mode='wait' with mapped children. Cosmetic warning; filtering still works after ~1s exit animation. Consider removing mode='wait' or using popLayout for multi-child transitions.", "Console warning: 'Please ensure that the container has a non-static position…' from framer-motion scroll offset calculation — cosmetic."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "(Optional/minor) Update Portfolio.jsx: change AnimatePresence mode from 'wait' to 'popLayout' (or remove mode) to eliminate the multi-child + mode='wait' warning and speed up filter transitions."
+  ],
+  "critical_code_review_comments": [
+    "Portfolio.jsx uses <AnimatePresence mode='wait'> around a mapped list of children, which framer-motion warns against and causes ~1s delay before filtered results become visible. Recommend mode='popLayout' or no mode.",
+    "Overall code quality is excellent: env vars used (REACT_APP_BACKEND_URL not needed since no backend), all interactive elements have data-testid, CTAs consistently use whatsappUrl() helper and telUrl constant, no hardcoded numbers scattered across components (BRAND single source of truth in /lib/wevaxio.js)."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (frontend-only)", "frontend": "100% (all acceptance items verified)"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "All routes /, /privacy, /terms, /refund load. Portfolio filter needs ~1-2s wait after click because AnimatePresence mode='wait' delays new children. Use waits >=2000ms when re-testing filter counts.",
+  "verified_items": {
+    "title": "Wevaxio | Website, App, Branding & Digital Marketing Agency in Bhubaneswar",
+    "header_whatsapp_href": "wa.me/917065757279 (target=_blank)",
+    "header_phone": "tel:+917065757279",
+    "hero_ctas": "Explore=#services, WhatsApp=wa.me/…, Call=tel:+917065757279",
+    "services_cards": 12,
+    "service_hrefs_verified": ["Website Development", "Mobile App Development", "Logo & Brand Identity — all contain wa.me/917065757279"],
+    "portfolio_filters": 7,
+    "portfolio_all_cards": 9,
+    "portfolio_websites_filter": "2 cards (Nirvaana, Meridian Legal)",
+    "portfolio_branding_filter": "1 card (Kavya & Co.)",
+    "faq_items": 10,
+    "cta_banner": "WA+Call both correct hrefs",
+    "contact_address_bhubaneswar": true,
+    "contact_forms": "0 forms, 0 inputs anywhere",
+    "footer_links": "/privacy /terms /refund",
+    "floating_whatsapp": "correct href, target=_blank, aria-label='Chat with Wevaxio on WhatsApp'",
+    "smooth_scroll": "verified — clicking Services nav scrolled to Y=2476 smoothly",
+    "sub_pages": "/privacy /terms /refund all render with testid and Back-to-home link",
+    "mobile_390px": "menu-toggle-btn + mobile-whatsapp-btn both visible; hamburger opens full-screen mobile-menu"
+  }
+}
