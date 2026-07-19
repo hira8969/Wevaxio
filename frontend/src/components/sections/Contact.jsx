@@ -85,7 +85,7 @@ export default function Contact() {
                     {BRAND.phoneDigits}
                   </div>
                   <div className="text-sm text-neutral-500 mt-1">
-                    Mon–Sat · 10:00 – 19:00 IST
+                    Mon–Sat · 10:00 – 18:00 IST
                   </div>
                 </div>
               </div>

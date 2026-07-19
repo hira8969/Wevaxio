@@ -14,6 +14,7 @@ const CATS = [
 ];
 
 // Abstract gradient-based placeholder projects with fictional brand names
+// Curated Unsplash imagery per category — used as the hero of each portfolio card.
 const PROJECTS = [
   {
     title: "Kavya & Co.",
@@ -21,7 +22,7 @@ const PROJECTS = [
     tag: "Identity System",
     desc: "A modern jewellery house — logo, packaging, print collateral.",
     grad: "linear-gradient(135deg,#FF7A00 0%,#FF2A2A 55%,#8B0000 100%)",
-    shape: "circle",
+    img: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1200&q=80",
     span: "md:col-span-6",
   },
   {
@@ -31,7 +32,7 @@ const PROJECTS = [
     desc: "Wellness brand website with editorial motion.",
     grad: "linear-gradient(135deg,#0A0A0A 0%,#2b2b2b 100%)",
     accent: "#FF5100",
-    shape: "arch",
+    img: "https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=1200&q=80",
     span: "md:col-span-6",
   },
   {
@@ -41,7 +42,7 @@ const PROJECTS = [
     desc: "Local dealership — Google & Meta lead generation.",
     grad: "linear-gradient(135deg,#FFE7D8 0%,#FFB08A 100%)",
     accent: "#0A0A0A",
-    shape: "grid",
+    img: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=80",
     span: "md:col-span-4",
   },
   {
@@ -51,7 +52,7 @@ const PROJECTS = [
     desc: "Craft kombucha — bottle labels & shipper design.",
     grad: "linear-gradient(135deg,#FAFAF7 0%,#EDE7DA 100%)",
     accent: "#FF5100",
-    shape: "stripes",
+    img: "https://images.unsplash.com/photo-1553034545-32d4cd2168f1?auto=format&fit=crop&w=1200&q=80",
     span: "md:col-span-4",
   },
   {
@@ -60,7 +61,7 @@ const PROJECTS = [
     tag: "iOS & Android",
     desc: "EdTech app — student dashboards & live sessions.",
     grad: "linear-gradient(135deg,#FF5100 0%,#FF2A2A 100%)",
-    shape: "wave",
+    img: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=1200&q=80",
     span: "md:col-span-4",
   },
   {
@@ -79,7 +80,7 @@ const PROJECTS = [
     tag: "Food Range",
     desc: "Regional snacks — packaging that celebrates Odisha.",
     grad: "linear-gradient(135deg,#FFB37A 0%,#FF5100 100%)",
-    shape: "type",
+    img: "https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=1200&q=80",
     span: "md:col-span-6",
   },
   {
@@ -89,7 +90,7 @@ const PROJECTS = [
     desc: "Law firm website with editorial serif system.",
     grad: "linear-gradient(135deg,#F3F1EA 0%,#DAD3C2 100%)",
     accent: "#0A0A0A",
-    shape: "columns",
+    img: "https://images.unsplash.com/photo-1589391886645-d51941baf7fb?auto=format&fit=crop&w=1200&q=80",
     span: "md:col-span-4",
   },
   {
@@ -99,7 +100,7 @@ const PROJECTS = [
     desc: "Workout tracker with coach-led programmes.",
     grad: "linear-gradient(135deg,#0A0A0A 0%,#1e0503 100%)",
     accent: "#FF5100",
-    shape: "orbit",
+    img: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1200&q=80",
     span: "md:col-span-4",
   },
 ];
@@ -236,12 +237,29 @@ export default function Portfolio() {
 }
 
 function ProjectVisual({ project }) {
-  const { grad, accent = "#FFF", shape, title } = project;
+  const { grad, accent = "#FFF", shape, title, img } = project;
   return (
     <div
       className="absolute inset-0 grain-overlay"
       style={{ background: grad }}
     >
+      {/* Real photograph — used when a project has an `img` URL */}
+      {img && (
+        <>
+          <img
+            src={img}
+            alt=""
+            className="absolute inset-0 w-full h-full object-cover"
+            loading="lazy"
+            draggable="false"
+          />
+          {/* Slight brand tint so photos feel consistent with the palette */}
+          <div
+            className="absolute inset-0 mix-blend-multiply opacity-20"
+            style={{ background: grad }}
+          />
+        </>
+      )}
       {shape === "circle" && (
         <div
           className="absolute -right-10 -top-10 h-64 w-64 rounded-full"

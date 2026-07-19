@@ -1,11 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import {
-  Instagram,
-  Facebook,
-  Linkedin,
-  Twitter,
-  Youtube,
   ArrowUpRight,
   MessageCircle,
   Phone,
@@ -45,20 +40,6 @@ export default function Footer() {
               A digital and creative studio based in Bhubaneswar, helping brands
               build, brand and grow — since {BRAND.established}.
             </p>
-
-            <div className="mt-8 flex items-center gap-3">
-              {[Instagram, Facebook, Linkedin, Twitter, Youtube].map((I, i) => (
-                <a
-                  key={i}
-                  href="#"
-                  aria-label="social profile placeholder"
-                  className="grid place-items-center h-10 w-10 rounded-full border border-white/10 hover:border-[#FF5100]/60 hover:text-[#FF5100] transition-colors duration-300"
-                  data-testid={`footer-social-${i}`}
-                >
-                  <I className="w-4 h-4" />
-                </a>
-              ))}
-            </div>
           </div>
 
           <div className="lg:col-span-2">

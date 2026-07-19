@@ -147,7 +147,7 @@
     }
 }
 .marquee-track {
-    animation: marquee-x 40s linear infinite;
+    animation: marquee-x 26s linear infinite;
     will-change: transform;
 }
 
