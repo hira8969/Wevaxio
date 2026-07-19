@@ -132,7 +132,7 @@ export default function Header() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.15 + i * 0.05, duration: 0.5 }}
-                    className="font-display text-lg md:text-2xl font-medium py-3 border-b border-neutral-950/10 flex items-center justify-between group"
+                    className="font-display text-sm md:text-base font-medium py-2.5 border-b border-neutral-950/10 flex items-center justify-between group"
                   >
                     <span>{l.label}</span>
                     <ArrowUpRight className="w-5 h-5 opacity-40 group-hover:opacity-100 group-hover:text-[#FF5100] transition" />
