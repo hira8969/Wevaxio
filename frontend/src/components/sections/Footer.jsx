@@ -12,7 +12,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { BRAND, whatsappUrl, telUrl, NAV_LINKS } from "@/lib/wevaxio";
-import { LogoMark } from "@/components/Logo";
+import { LogoWordmarkOnDark } from "@/components/Logo";
 
 const SERVICES_LINKS = [
   "Website Development",
@@ -34,14 +34,7 @@ export default function Footer() {
       <div className="container-wide pt-24 pb-10">
         <div className="grid lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">
-            <div className="flex items-center gap-3">
-              <LogoMark size={38} />
-              <span className="font-display font-semibold text-3xl tracking-tight">
-                weva
-                <span className="text-gradient-brand">x</span>
-                io
-              </span>
-            </div>
+            <LogoWordmarkOnDark size={30} />
             <p className="mt-6 text-white/60 leading-relaxed max-w-sm">
               A digital and creative studio based in Bhubaneswar, helping brands
               build, brand and grow — since {BRAND.established}.

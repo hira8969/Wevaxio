@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, ArrowDown, Phone } from "lucide-react";
 import { whatsappUrl, telUrl } from "@/lib/wevaxio";
 import { lineReveal, EASE_OUT } from "@/lib/motion";
+import { LogoWordmarkWhite } from "@/components/Logo";
 
 const trustPoints = [
   { k: "01", label: "Creative & customised solutions" },
@@ -181,79 +182,136 @@ export default function Hero() {
 }
 
 function HeroComposition() {
+  const LOGO =
+    "https://customer-assets-v7afamib.emergentagent.net/job_6ad58016-2e8f-44a3-b090-3ba9270a2a62/artifacts/ikxit6ob_FC79F4EF-6FC1-416D-B259-D46384B52BF8.png";
   return (
     <div className="relative w-full h-full">
-      {/* Base gradient card — Website mock */}
+      {/* Laptop / browser mock — full realistic website screenshot */}
       <motion.div
-        initial={{ opacity: 0, y: 40, rotate: -6 }}
-        animate={{ opacity: 1, y: 0, rotate: -6 }}
+        initial={{ opacity: 0, y: 40, rotate: -4 }}
+        animate={{ opacity: 1, y: 0, rotate: -4 }}
         transition={{ delay: 0.6, duration: 1, ease: [0.16, 1, 0.3, 1] }}
-        whileHover={{ y: -6, rotate: -4 }}
-        className="absolute top-6 left-4 w-[78%] aspect-[4/3] rounded-3xl overflow-hidden shadow-[0_40px_80px_-30px_rgba(0,0,0,0.35)]"
+        whileHover={{ y: -6, rotate: -2 }}
+        className="absolute top-4 left-2 w-[82%] rounded-2xl overflow-hidden shadow-[0_40px_80px_-30px_rgba(0,0,0,0.35)] border border-neutral-950/10 bg-white"
       >
-        <div className="absolute inset-0 bg-neutral-950" />
-        <div
-          className="absolute inset-0 opacity-70"
-          style={{
-            background:
-              "radial-gradient(120% 90% at 20% 10%, rgba(255,122,0,0.65) 0%, rgba(255,42,42,0.35) 40%, transparent 70%)",
-          }}
-        />
-        <div className="relative p-6 h-full flex flex-col text-white">
-          <div className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-white/40" />
-            <span className="h-2 w-2 rounded-full bg-white/40" />
-            <span className="h-2 w-2 rounded-full bg-white/40" />
-            <span className="ml-3 text-[10px] font-mono-brand tracking-widest opacity-70">
-              wevaxio.com/case
+        {/* Browser chrome */}
+        <div className="flex items-center gap-1.5 px-4 py-3 bg-neutral-100 border-b border-neutral-950/5">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+          <div className="ml-4 flex-1 h-6 rounded-md bg-white border border-neutral-950/5 flex items-center px-3">
+            <span className="font-mono-brand text-[10px] tracking-widest text-neutral-500">
+              wevaxio.com
             </span>
           </div>
-          <div className="mt-auto">
-            <div className="font-mono-brand text-[10px] tracking-widest opacity-70">
-              WEB · MOBILE · BRAND
+        </div>
+        {/* Website content — real orange gradient hero + product cards */}
+        <div className="relative aspect-[16/10] bg-white">
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(80% 60% at 85% 20%, rgba(255,122,0,0.35) 0%, rgba(255,42,42,0.15) 40%, transparent 70%)",
+            }}
+          />
+          <div className="relative h-full p-5 flex flex-col">
+            <div className="flex items-center justify-between">
+              <img
+                src={LOGO}
+                alt=""
+                className="h-4 w-auto"
+                draggable="false"
+              />
+              <div className="flex gap-3">
+                <span className="text-[8px] text-neutral-500">Work</span>
+                <span className="text-[8px] text-neutral-500">Services</span>
+                <span className="text-[8px] text-neutral-500">About</span>
+                <span className="text-[8px] font-medium px-2 py-0.5 rounded-full bg-gradient-brand text-white">
+                  Contact
+                </span>
+              </div>
             </div>
-            <div className="font-display font-medium text-3xl md:text-4xl leading-none mt-2">
-              Digital <span className="text-gradient-brand">craft</span>
-              <br />
-              for modern brands.
+            <div className="mt-6">
+              <div className="font-mono-brand text-[8px] tracking-widest text-[#FF5100]">
+                — DIGITAL & CREATIVE
+              </div>
+              <div className="font-display font-semibold text-2xl leading-[0.95] tracking-tighter mt-1">
+                Design that
+                <br />
+                <span className="italic font-serif-editorial text-gradient-brand">
+                  moves markets.
+                </span>
+              </div>
+            </div>
+            <div className="mt-auto grid grid-cols-3 gap-2">
+              <div className="aspect-[4/3] rounded-md bg-gradient-to-br from-[#FF7A00] to-[#FF2A2A]" />
+              <div className="aspect-[4/3] rounded-md bg-neutral-950" />
+              <div className="aspect-[4/3] rounded-md bg-gradient-to-br from-[#FFE7D8] to-[#FFB08A]" />
             </div>
           </div>
         </div>
       </motion.div>
 
-      {/* Phone mock */}
+      {/* Phone mock — brand app UI */}
       <motion.div
-        initial={{ opacity: 0, y: 60, rotate: 8 }}
-        animate={{ opacity: 1, y: 0, rotate: 8 }}
+        initial={{ opacity: 0, y: 60, rotate: 10 }}
+        animate={{ opacity: 1, y: 0, rotate: 10 }}
         transition={{ delay: 0.9, duration: 1, ease: [0.16, 1, 0.3, 1] }}
-        whileHover={{ y: -8, rotate: 6 }}
-        className="absolute -right-2 top-32 w-[46%] aspect-[9/16] rounded-[2rem] overflow-hidden shadow-[0_30px_60px_-20px_rgba(0,0,0,0.4)] border border-neutral-950/10 bg-white"
+        whileHover={{ y: -8, rotate: 8 }}
+        className="absolute -right-4 top-40 w-[42%] aspect-[9/17] rounded-[2rem] overflow-hidden shadow-[0_30px_60px_-20px_rgba(0,0,0,0.4)] border-[3px] border-neutral-950 bg-neutral-950"
       >
-        <div className="absolute top-2 left-1/2 -translate-x-1/2 h-4 w-20 bg-neutral-950 rounded-full z-10" />
-        <div className="absolute inset-3 rounded-[1.6rem] bg-gradient-to-br from-[#FFF5EE] to-[#FFE7D8] p-4 flex flex-col">
-          <div className="font-mono-brand text-[9px] tracking-widest text-[#FF5100]">
-            APP · UI/UX
+        <div className="absolute top-1.5 left-1/2 -translate-x-1/2 h-4 w-16 bg-neutral-950 rounded-full z-10" />
+        <div className="absolute inset-0 rounded-[1.6rem] overflow-hidden bg-white">
+          {/* Status bar */}
+          <div className="flex items-center justify-between px-4 pt-2 pb-1 text-[9px] font-mono-brand text-neutral-800">
+            <span>9:41</span>
+            <span>•••</span>
           </div>
-          <div className="font-display font-medium text-xl leading-tight mt-1">
-            Grow with <span className="text-gradient-brand italic font-serif-editorial">Wevaxio</span>
-          </div>
-          <div className="mt-3 grid grid-cols-3 gap-1.5">
-            {[0, 1, 2, 3, 4, 5].map((i) => (
-              <div
-                key={i}
-                className="aspect-square rounded-lg bg-white shadow-sm border border-neutral-950/5"
-                style={{
-                  background:
-                    i % 2
-                      ? "linear-gradient(135deg,#FF5100,#FF2A2A)"
-                      : "linear-gradient(135deg,#fff,#FFE7D8)",
-                }}
-              />
-            ))}
-          </div>
-          <div className="mt-auto space-y-1.5">
-            <div className="h-1.5 w-3/4 rounded-full bg-neutral-950/10" />
-            <div className="h-1.5 w-1/2 rounded-full bg-neutral-950/10" />
+          {/* App content */}
+          <div className="px-3 pt-4 flex flex-col h-full">
+            <div className="flex items-center justify-between">
+              <img src={LOGO} alt="" className="h-3.5 w-auto" draggable="false" />
+              <span className="h-6 w-6 rounded-full bg-neutral-100" />
+            </div>
+            <div className="mt-4">
+              <div className="font-mono-brand text-[8px] tracking-widest text-[#FF5100]">
+                YOUR PROJECT
+              </div>
+              <div className="font-display font-semibold text-lg leading-tight tracking-tight mt-1">
+                Grow with{" "}
+                <span className="italic font-serif-editorial text-gradient-brand">
+                  us.
+                </span>
+              </div>
+            </div>
+            {/* Card carousel row */}
+            <div className="mt-3 flex gap-2 overflow-hidden">
+              <div className="h-16 w-24 shrink-0 rounded-lg bg-gradient-to-br from-[#FF7A00] to-[#FF2A2A]" />
+              <div className="h-16 w-24 shrink-0 rounded-lg bg-neutral-950" />
+              <div className="h-16 w-24 shrink-0 rounded-lg bg-gradient-to-br from-[#FFE7D8] to-[#FFB08A]" />
+            </div>
+            {/* Stat rows */}
+            <div className="mt-3 space-y-1.5">
+              {[
+                { l: "Websites", v: "24" },
+                { l: "Brand systems", v: "16" },
+                { l: "Live campaigns", v: "9" },
+              ].map((s) => (
+                <div
+                  key={s.l}
+                  className="flex items-center justify-between rounded-md bg-neutral-50 border border-neutral-950/5 px-2 py-1.5"
+                >
+                  <span className="text-[9px] text-neutral-600">{s.l}</span>
+                  <span className="text-[10px] font-display font-semibold text-gradient-brand">
+                    {s.v}
+                  </span>
+                </div>
+              ))}
+            </div>
+            {/* Bottom CTA */}
+            <div className="mt-auto mb-4 rounded-full bg-gradient-brand text-white text-[9px] font-medium py-2 text-center">
+              Chat on WhatsApp
+            </div>
           </div>
         </div>
       </motion.div>
@@ -269,14 +327,12 @@ function HeroComposition() {
         <div className="absolute inset-0 bg-gradient-brand" />
         <div className="absolute inset-0 noise-texture opacity-30" />
         <div className="relative h-full p-5 flex flex-col justify-between text-white">
-          <div className="font-display font-semibold text-2xl">
-            weva<span className="italic font-serif-editorial">x</span>io
-          </div>
+          <LogoWordmarkWhite size={22} />
           <div>
-            <div className="font-mono-brand text-[10px] tracking-widest opacity-80">
+            <div className="font-mono-brand text-[10px] tracking-widest opacity-90">
               BRAND STUDIO / BBSR
             </div>
-            <div className="text-sm mt-1 opacity-90">
+            <div className="text-sm mt-1 opacity-95">
               build · brand · grow
             </div>
           </div>
