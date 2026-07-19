@@ -156,7 +156,7 @@ export default function Portfolio() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-5">
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="popLayout">
             {filtered.map((p, i) => (
               <motion.article
                 key={`${active}-${p.title}`}
