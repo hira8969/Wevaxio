@@ -42,10 +42,6 @@ class StatusCheckCreate(BaseModel):
 async def root():
     return {"message": "Hello World"}
 
-@app.get("/health")
-async def health():
-    return {"status": "ok"}
-
 @api_router.get("/health")
 async def api_health():
     return {"status": "ok"}
