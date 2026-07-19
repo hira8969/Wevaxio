@@ -1,18 +1,15 @@
 import React from "react";
 
-// Actual uploaded Wevaxio logo (landscape wordmark PNG on white bg).
-const LOGO_URL =
-  "https://customer-assets-v7afamib.emergentagent.net/job_6ad58016-2e8f-44a3-b090-3ba9270a2a62/artifacts/ikxit6ob_FC79F4EF-6FC1-416D-B259-D46384B52BF8.png";
+// Actual uploaded Wevaxio logo (transparent background, high resolution).
+const LOGO_URL = "/wevaxio-logo.png";
 
-// Full wordmark using the raw uploaded logo image.
-// Uses `mix-blend-mode: multiply` so the white background of the PNG is knocked out
-// on any light-coloured surface.
+// Full wordmark using the raw uploaded logo image (transparent PNG).
 export const LogoWordmark = ({ className = "", size = 40 }) => (
   <span className={`inline-flex items-center ${className}`}>
     <img
       src={LOGO_URL}
       alt="Wevaxio"
-      style={{ height: size, width: "auto", mixBlendMode: "multiply" }}
+      style={{ height: size, width: "auto" }}
       className="block select-none"
       draggable="false"
     />

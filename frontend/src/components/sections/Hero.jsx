@@ -182,8 +182,7 @@ export default function Hero() {
 }
 
 function HeroComposition() {
-  const LOGO =
-    "https://customer-assets-v7afamib.emergentagent.net/job_6ad58016-2e8f-44a3-b090-3ba9270a2a62/artifacts/ikxit6ob_FC79F4EF-6FC1-416D-B259-D46384B52BF8.png";
+  const LOGO = "/wevaxio-logo.png";
   return (
     <div className="relative w-full h-full">
       {/* Laptop / browser mock — full realistic website screenshot */}
@@ -327,7 +326,13 @@ function HeroComposition() {
         <div className="absolute inset-0 bg-gradient-brand" />
         <div className="absolute inset-0 noise-texture opacity-30" />
         <div className="relative h-full p-5 flex flex-col justify-between text-white">
-          <LogoWordmarkWhite size={22} />
+          <img
+            src={LOGO}
+            alt=""
+            className="h-6 w-auto"
+            style={{ filter: "brightness(0) invert(1)" }}
+            draggable="false"
+          />
           <div>
             <div className="font-mono-brand text-[10px] tracking-widest opacity-90">
               BRAND STUDIO / BBSR

@@ -34,7 +34,13 @@ export default function Footer() {
       <div className="container-wide pt-24 pb-10">
         <div className="grid lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">
-            <LogoWordmarkOnDark size={30} />
+            <img
+              src="/wevaxio-logo.png"
+              alt="Wevaxio"
+              className="h-9 w-auto"
+              style={{ filter: "brightness(0) invert(1)" }}
+              draggable="false"
+            />
             <p className="mt-6 text-white/60 leading-relaxed max-w-sm">
               A digital and creative studio based in Bhubaneswar, helping brands
               build, brand and grow — since {BRAND.established}.
