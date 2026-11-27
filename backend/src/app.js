@@ -41,6 +41,7 @@ export function createApp() {
     // Dynamic SEO endpoints at root
     app.get('/sitemap.xml', asyncHandler((req, res) => publicController.sitemapXml(req, res)));
     app.get('/robots.txt', asyncHandler((req, res) => publicController.robotsTxt(req, res)));
+    app.get('/', asyncHandler((req, res) => publicController.health(req, res)));
     // API routes
     app.use('/api/auth', authRoutes);
     app.use('/api/admin', adminRoutes);

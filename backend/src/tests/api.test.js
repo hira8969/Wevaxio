@@ -28,6 +28,18 @@ afterAll(async () => {
 });
 
 describe('WEVAXIO SaaS & Software Solutions MERN API', () => {
+  it('serves the root health endpoint for hosting platform checks', async () => {
+    const [getRes, headRes] = await Promise.all([
+      request(app).get('/'),
+      request(app).head('/'),
+    ]);
+
+    expect(getRes.status).toBe(200);
+    expect(getRes.body.success).toBe(true);
+    expect(getRes.body.data.status).toBe('ok');
+    expect(headRes.status).toBe(200);
+  });
+
   it('seeds all 9 software product categories honestly (never claiming unready launch) and removes recruitment routes', async () => {
     const [settingsRes, productsRes, pricingRes, servicesRes, projectsRes, careersRes] =
       await Promise.all([
