@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hii-Hair | Elite Booking Flow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Hanken+Grotesk:wght@300;400;600&amp;family=Space+Mono:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .neon-glow-gold {
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+        .aurora-bg {
+            background: radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, rgba(255, 117, 24, 0.03) 0%, transparent 50%);
+        }
+        .step-transition {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hide-step {
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            position: absolute;
+        }
+        .active-step {
+            opacity: 1;
+            transform: translateY(0);
+            position: relative;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #d4af37;
+            border-radius: 10px;
+        }
+        .date-card.selected {
+            background: #d4af37;
+            color: #131313;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+        .time-slot.selected {
+            background: #d4af37;
+            color: #131313;
+            border-color: #d4af37;
+        }
+        .time-slot.booked {
+            opacity: 0.3;
+            cursor: not-allowed;
+            text-decoration: line-through;
+            border-style: dashed;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {theme: {
+            extend: {
+              "colors": {
+                "primary": "#d4af37",
+                "on-primary": "#131313",
+                "secondary": "#FFD0A8",
+                "background": "#131313",
+                "surface": "#131313",
+                "surface-container-low": "#1b1b1b",
+                "surface-container-lowest": "#0e0e0e",
+                "on-surface": "#e2e2e2",
+                "on-surface-variant": "#d0c5af",
+                "error": "#ffb4ab"
+              },
+              "fontFamily": {
+                "label-caps": ["Space Mono"],
+                "headline-sm": ["Playfair Display"],
+                "headline-md": ["Playfair Display"],
+                "display-lg": ["Playfair Display"],
+                "body-md": ["Hanken Grotesk"],
+                "body-lg": ["Hanken Grotesk"]
+              },
+              "spacing": {
+                "margin-mobile": "20px",
+                "margin-desktop": "80px",
+                "container-max": "1440px"
+              }
+            }
+          }
+        }
+    </script>
+
+<style id="wevaxio-light-theme">
+:root,html,body{color-scheme:light!important}
+html,body{background:#F7F5F2!important;color:#191919!important}
+body.bg-surface,body.bg-surface-bright,body.bg-surface-container-lowest,body [class~="bg-surface"],body [class~="bg-surface-bright"],body [class~="bg-surface-container-lowest"]{background-color:#FFFFFF!important;background-image:none!important}
+body.bg-background,body.bg-surface-dim,body.bg-surface-container-low,body.bg-surface-variant,body [class~="bg-background"],body [class~="bg-surface-dim"],body [class~="bg-surface-container-low"],body [class~="bg-surface-variant"]{background-color:#F7F5F2!important;background-image:none!important}
+body.bg-surface-container,body.bg-surface-container-high,body.bg-surface-container-highest,body [class~="bg-surface-container"],body [class~="bg-surface-container-high"],body [class~="bg-surface-container-highest"]{background-color:#F1EFEC!important;background-image:none!important}
+body [class*="bg-zinc-950"],body [class*="bg-zinc-900"],body [class*="bg-zinc-800"],body [class*="bg-slate-950"],body [class*="bg-slate-900"],body [class*="bg-slate-800"],body [class*="bg-gray-950"],body [class*="bg-gray-900"],body [class*="bg-gray-800"],body [class*="bg-neutral-950"],body [class*="bg-neutral-900"],body [class*="bg-neutral-800"],body [class*="bg-stone-950"],body [class*="bg-stone-900"],body [class*="bg-black"],body [class*="bg-[#0"],body [class*="bg-[#1"],body [class*="bg-[#2"]{background-color:#FFFFFF!important;background-image:none!important;color:#191919!important}
+body [class*="bg-primary"]{background-color:#E85D04!important;background-image:none!important}
+body [class*="bg-primary/"]{background-color:#FFF0E3!important}
+body [class*="bg-secondary"],body [class*="bg-tertiary"]{background-color:#FFF0E3!important;background-image:none!important}
+body [class*="text-primary"]{color:#E85D04!important}
+body [class*="text-secondary"],body [class*="text-tertiary"]{color:#66615D!important}
+body [class*="text-white"],body [class*="text-on-"]{color:#191919!important}
+body [class*="bg-[#E85D04]"][class*="text-white"],body [class*="bg-[#FF6A00]"][class*="text-white"],body [class*="bg-[#FF7518]"][class*="text-white"],body [class*="bg-primary"][class*="text-on-primary"]{color:#FFFFFF!important}
+body [class*="bg-gradient"]{background-image:linear-gradient(115deg,#FFF0E3,#FFFFFF)!important}
+body [class*="bg-gradient"][class*="text-white"],body [class*="bg-gradient"][class*="text-on-primary"]{background-image:linear-gradient(115deg,#E85D04,#FF6A00)!important;color:#FFFFFF!important}
+body [class*="border-white"],body [class*="border-zinc-"],body [class*="border-slate-"],body [class*="border-gray-"],body [class*="border-neutral-"],body [class*="border-stone-"]{border-color:#EAE5DF!important}
+body [class*="shadow-["]{box-shadow:0 12px 30px rgba(25,25,25,.1)!important}
+.glass-panel,.glass-pane{background:#FFFFFF!important;border-color:#EAE5DF!important;color:#191919!important;box-shadow:0 12px 30px rgba(25,25,25,.08)!important;backdrop-filter:none!important}
+.aurora-bg{background:radial-gradient(circle at 20% 20%,rgba(255,145,77,.12),transparent 55%),#F7F5F2!important}
+.map-gradient-overlay{background:linear-gradient(to bottom,rgba(255,240,227,.82),transparent 30%,transparent 70%,rgba(255,240,227,.9))!important}
+.gradient-button,.btn-gradient{background:linear-gradient(115deg,#E85D04,#FF6A00)!important;color:#FFFFFF!important}
+</style>
+</head>
+<body class="bg-background text-on-surface font-body-md aurora-bg min-h-screen overflow-x-hidden">
+<header class="fixed top-0 w-full z-50 bg-surface/60 backdrop-blur-lg border-b border-white/10 h-20 flex justify-between items-center px-margin-mobile md:px-margin-desktop">
+<div class="font-headline-md text-headline-md font-bold text-primary tracking-tighter">Hii-Hair</div>
+<nav class="hidden md:flex space-x-8">
+<a class="text-on-surface-variant font-medium hover:text-primary transition-all duration-300" href="#">Services</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-all duration-300" href="#">Stylists</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-all duration-300" href="#">Gallery</a>
+</nav>
+<div class="flex items-center space-x-6">
+<span class="material-symbols-outlined text-primary cursor-pointer hover:scale-95 transition-transform" data-icon="person">person</span>
+<span class="material-symbols-outlined text-primary cursor-pointer hover:scale-95 transition-transform md:hidden" data-icon="menu">menu</span>
+</div>
+</header>
+<main class="pt-32 pb-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Progress Indicator -->
+<div class="w-full max-w-4xl mx-auto mb-16">
+<div class="flex justify-between relative px-4">
+<div class="absolute top-5 left-0 w-full h-[1px] bg-white/10 -z-10"></div>
+<div class="absolute top-5 left-0 w-0 h-[1px] bg-primary -z-10 transition-all duration-500" id="progress-line"></div>
+<div class="step-indicator flex flex-col items-center gap-2 group cursor-pointer" data-step="1" onclick="nextStep(1)">
+<div class="w-10 h-10 rounded-full glass-panel flex items-center justify-center border-primary neon-glow-gold transition-all duration-300">
+<span class="font-label-caps text-primary text-xs">01</span>
+</div>
+<span class="font-label-caps text-[10px] text-primary tracking-widest">SERVICES</span>
+</div>
+<div class="step-indicator flex flex-col items-center gap-2 group cursor-pointer" data-step="2" onclick="nextStep(2)">
+<div class="w-10 h-10 rounded-full glass-panel flex items-center justify-center border-white/10 transition-all duration-300">
+<span class="font-label-caps text-on-surface-variant text-xs">02</span>
+</div>
+<span class="font-label-caps text-[10px] text-on-surface-variant tracking-widest">STYLIST</span>
+</div>
+<div class="step-indicator flex flex-col items-center gap-2 group cursor-pointer" data-step="3" onclick="nextStep(3)">
+<div class="w-10 h-10 rounded-full glass-panel flex items-center justify-center border-white/10 transition-all duration-300">
+<span class="font-label-caps text-on-surface-variant text-xs">03</span>
+</div>
+<span class="font-label-caps text-[10px] text-on-surface-variant tracking-widest">SCHEDULE</span>
+</div>
+<div class="step-indicator flex flex-col items-center gap-2 group cursor-pointer" data-step="4" onclick="nextStep(4)">
+<div class="w-10 h-10 rounded-full glass-panel flex items-center justify-center border-white/10 transition-all duration-300">
+<span class="font-label-caps text-on-surface-variant text-xs">04</span>
+</div>
+<span class="font-label-caps text-[10px] text-on-surface-variant tracking-widest">CONFIRM</span>
+</div>
+</div>
+</div>
+<!-- Step 1: Service Selection -->
+<section class="active-step step-transition w-full max-w-5xl mx-auto" id="step-1">
+<div class="text-center mb-12">
+<h1 class="font-headline-md text-headline-md mb-2">Select Your Experience</h1>
+<p class="font-body-md text-on-surface-variant">Precision grooming tailored for the modern elite.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="group glass-panel p-8 rounded-xl cursor-pointer border-white/5 hover:border-primary/50 hover:bg-white/5 transition-all duration-300 relative overflow-hidden" onclick="selectService(this, 'Elite Haircut', '$85', '30m')">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="font-headline-sm text-headline-sm mb-1">Elite Haircut</h3>
+<span class="font-label-caps text-primary text-[10px] tracking-widest">MASTER SIGNATURE</span>
+</div>
+<span class="font-label-caps text-primary text-lg">$85</span>
+</div>
+<p class="text-on-surface-variant font-body-md mb-6 leading-relaxed">Precision shear work including a detoxifying scalp massage and luxury finish.</p>
+<div class="flex items-center gap-2 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="schedule">schedule</span>
+<span>30 Minutes</span>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-[120px]" data-icon="content_cut">content_cut</span>
+</div>
+</div>
+<div class="group glass-panel p-8 rounded-xl cursor-pointer border-white/5 hover:border-primary/50 hover:bg-white/5 transition-all duration-300 relative overflow-hidden" onclick="selectService(this, 'Royal Beard Trim', '$60', '30m')">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="font-headline-sm text-headline-sm mb-1">Royal Beard Trim</h3>
+<span class="font-label-caps text-primary text-[10px] tracking-widest">PRECISION SCULPT</span>
+</div>
+<span class="font-label-caps text-primary text-lg">$60</span>
+</div>
+<p class="text-on-surface-variant font-body-md mb-6 leading-relaxed">Full beard architecture using steam, hot towels, and premium oils.</p>
+<div class="flex items-center gap-2 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="schedule">schedule</span>
+<span>30 Minutes</span>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-[120px]" data-icon="face_5">face_5</span>
+</div>
+</div>
+</div>
+<div class="mt-12 flex justify-end">
+<button class="bg-primary text-on-primary font-label-caps py-4 px-12 rounded hover:brightness-110 active:scale-95 transition-all neon-glow-gold" onclick="nextStep(2)">CHOOSE STYLIST</button>
+</div>
+</section>
+<!-- Step 2: Stylist Selection -->
+<section class="hide-step step-transition w-full max-w-5xl mx-auto" id="step-2">
+<div class="text-center mb-12">
+<h1 class="font-headline-md text-headline-md mb-2">Choose Your Master</h1>
+<p class="font-body-md text-on-surface-variant">Experts in the craft of modern masculinity.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="glass-panel group overflow-hidden rounded-xl border-white/5 hover:border-primary/50 transition-all cursor-pointer" onclick="selectStylist(this, 'Julian Vane')">
+<div class="h-64 relative">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtc96wKIYQ5JizVSYpBArGPXN7F_TNWOU33hcFIPhCOuQueRxnHx1G1bH1a7OUMcWn1W8p-ZxQoAp57Xs7qpH8zReu8ms3nU-5rpK730u9JeFOViPDW7cgwTiTooI47dHTSPx9uvlKcOFVd8xQVpEXZMHy5cp9TQ0KGpgJow7zgelTU5h-pbWpDdf7UdF5ZdqGCtBQaUfjXNtezMfASoN7FKH4jcb2rTs7DWL_UHni6YzW-pPbvxZ-KbZioARbvpw4AlRosTVdfzY"/>
+<div class="absolute top-4 right-4 bg-background/80 backdrop-blur-md px-2 py-1 rounded border border-white/10 flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-xs" data-icon="star" data-weight="fill">star</span>
+<span class="font-label-caps text-[10px]">4.9</span>
+</div>
+</div>
+<div class="p-6">
+<h4 class="font-headline-sm text-xl mb-1">Julian Vane</h4>
+<p class="text-on-surface-variant text-sm">Senior Art Director</p>
+</div>
+</div>
+<div class="glass-panel group overflow-hidden rounded-xl border-white/5 hover:border-primary/50 transition-all cursor-pointer" onclick="selectStylist(this, 'Marcus Thorne')">
+<div class="h-64 relative">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDR088e7pBNxU4rQfyrTSy89w9otcW89A_kPFku5VWVjsGYJIiEIAwlLyQvpayIpEi5dRCNyKgSFj0F7PFnzldiZjWtdThCm8x_GHNvBGtbPG_vSNPHDdlUoGTRSamz5qeR32wfih_jkJ3UJwsZlwkBINdnr7k5XCC2-oPJfj5LegD19zOY24tg8M-2sAiOLlHL5U-SW-sEbEOv2fHsw9Irajiwy_iOG4SPX0vVD0nWBaPln1sM-d2PJr4z2iZnFrjHvHWgO1LK5zM"/>
+<div class="absolute top-4 right-4 bg-background/80 backdrop-blur-md px-2 py-1 rounded border border-white/10 flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-xs" data-icon="star" data-weight="fill">star</span>
+<span class="font-label-caps text-[10px]">5.0</span>
+</div>
+</div>
+<div class="p-6">
+<h4 class="font-headline-sm text-xl mb-1">Marcus Thorne</h4>
+<p class="text-on-surface-variant text-sm">Executive Stylist</p>
+</div>
+</div>
+<div class="glass-panel group overflow-hidden rounded-xl border-white/5 hover:border-primary/50 transition-all cursor-pointer" onclick="selectStylist(this, 'Elena Black')">
+<div class="h-64 relative">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzT7uDxt7-HA_TIx-VEaNC0tIgeGC7gp3_2JFtNQPjK_Bf86AZpLL3jcS2SOagFEYIz0garg1bUh4GdLnUmwZcqUlUjXMmRmDqXgRwLaX8MlVS0oklAzKi7OGrY7nv7bWIHYeHbJ4yAzV0VYXnImy-HW8V9_j9HitqxjLjROa7CpcfmaLJOo72VTyyuAqh6n4GzuVABYccd3gzS6bCz_raM2Jg11cPZ1QYSTk9C_5boKDbjPGwvH4rR3B-xPAKgMDXw82r_kJ1dGw"/>
+<div class="absolute top-4 right-4 bg-background/80 backdrop-blur-md px-2 py-1 rounded border border-white/10 flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-xs" data-icon="star" data-weight="fill">star</span>
+<span class="font-label-caps text-[10px]">4.8</span>
+</div>
+</div>
+<div class="p-6">
+<h4 class="font-headline-sm text-xl mb-1">Elena Black</h4>
+<p class="text-on-surface-variant text-sm">Specialist Groomer</p>
+</div>
+</div>
+</div>
+<div class="mt-12 flex justify-between">
+<button class="border border-white/10 text-on-surface-variant font-label-caps py-4 px-12 rounded hover:bg-white/5 transition-all" onclick="nextStep(1)">BACK</button>
+<button class="bg-primary text-on-primary font-label-caps py-4 px-12 rounded hover:brightness-110 transition-all neon-glow-gold" onclick="nextStep(3)">PICK TIME</button>
+</div>
+</section>
+<!-- Step 3: Date & Time Picker (Interactive Slot Picker) -->
+<section class="hide-step step-transition w-full max-w-5xl mx-auto" id="step-3">
+<div class="text-center mb-12">
+<h1 class="font-headline-md text-headline-md mb-2">Schedule Your Visit</h1>
+<p class="font-body-md text-on-surface-variant">Select your preferred window for exceptional service.</p>
+</div>
+<!-- Date Scroller -->
+<div class="mb-12 relative">
+<div class="flex items-center justify-between mb-4 px-2">
+<h3 class="font-label-caps text-sm tracking-[0.2em] text-on-surface-variant">NOVEMBER 2024</h3>
+<div class="flex gap-2">
+<button class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-xs">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="flex overflow-x-auto gap-4 pb-4 custom-scrollbar snap-x scroll-smooth">
+<!-- Date Cards Generated -->
+<div class="date-card min-w-[80px] h-[100px] flex flex-col items-center justify-center rounded-xl glass-panel border-white/5 cursor-pointer transition-all snap-start" onclick="selectDate(this, '04', 'Mon')">
+<span class="text-[10px] font-label-caps mb-1 opacity-60">MON</span>
+<span class="text-xl font-bold">04</span>
+</div>
+<div class="date-card min-w-[80px] h-[100px] flex flex-col items-center justify-center rounded-xl glass-panel border-white/5 cursor-pointer transition-all snap-start selected" onclick="selectDate(this, '05', 'Tue')">
+<span class="text-[10px] font-label-caps mb-1 opacity-60">TUE</span>
+<span class="text-xl font-bold">05</span>
+</div>
+<div class="date-card min-w-[80px] h-[100px] flex flex-col items-center justify-center rounded-xl glass-panel border-white/5 cursor-pointer transition-all snap-start" onclick="selectDate(this, '06', 'Wed')">
+<span class="text-[10px] font-label-caps mb-1 opacity-60">WED</span>
+<span class="text-xl font-bold">06</span>
+</div>
+<div class="date-card min-w-[80px] h-[100px] flex flex-col items-center justify-center rounded-xl glass-panel border-white/5 cursor-pointer transition-all snap-start" onclick="selectDate(this, '07', 'Thu')">
+<span class="text-[10px] font-label-caps mb-1 opacity-60">THU</span>
+<span class="text-xl font-bold">07</span>
+</div>
+<div class="date-card min-w-[80px] h-[100px] flex flex-col items-center justify-center rounded-xl glass-panel border-white/5 cursor-pointer transition-all snap-start" onclick="selectDate(this, '08', 'Fri')">
+<span class="text-[10px] font-label-caps mb-1 opacity-60">FRI</span>
+<span class="text-xl font-bold">08</span>
+</div>
+<div class="date-card min-w-[80px] h-[100px] flex flex-col items-center justify-center rounded-xl glass-panel border-white/5 cursor-pointer transition-all snap-start" onclick="selectDate(this, '09', 'Sat')">
+<span class="text-[10px] font-label-caps mb-1 opacity-60">SAT</span>
+<span class="text-xl font-bold">09</span>
+</div>
+<div class="date-card min-w-[80px] h-[100px] flex flex-col items-center justify-center rounded-xl glass-panel border-white/5 cursor-pointer transition-all snap-start" onclick="selectDate(this, '10', 'Sun')">
+<span class="text-[10px] font-label-caps mb-1 opacity-60">SUN</span>
+<span class="text-xl font-bold">10</span>
+</div>
+</div>
+</div>
+<!-- Slot Picker Sections -->
+<div class="space-y-12">
+<!-- Morning -->
+<div>
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">light_mode</span>
+<h4 class="font-headline-sm text-lg">Morning Sessions</h4>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+<button class="time-slot glass-panel py-4 rounded-lg border-white/10 hover:border-primary/50 transition-all font-label-caps text-sm" onclick="selectTime(this, '09:00 AM')">09:00 AM</button>
+<button class="time-slot glass-panel py-4 rounded-lg border-white/10 hover:border-primary/50 transition-all font-label-caps text-sm" onclick="selectTime(this, '10:00 AM')">10:00 AM</button>
+<button class="time-slot glass-panel py-4 rounded-lg booked font-label-caps text-sm relative group">
+                        10:30 AM
+                        <span class="material-symbols-outlined absolute -top-2 -right-2 text-[16px] text-white/40">lock</span>
+</button>
+<button class="time-slot glass-panel py-4 rounded-lg border-white/10 hover:border-primary/50 transition-all font-label-caps text-sm" onclick="selectTime(this, '11:00 AM')">11:00 AM</button>
+</div>
+</div>
+<!-- Afternoon -->
+<div>
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">sunny</span>
+<h4 class="font-headline-sm text-lg">Afternoon Sessions</h4>
+</div>
+<div class="flex items-center gap-2 bg-primary/10 border border-primary/20 px-3 py-1 rounded-full">
+<div class="w-1.5 h-1.5 bg-primary rounded-full animate-pulse"></div>
+<span class="text-[10px] font-label-caps text-primary">2 SLOTS LEFT</span>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+<button class="time-slot glass-panel py-4 rounded-lg border-white/10 hover:border-primary/50 transition-all font-label-caps text-sm" onclick="selectTime(this, '01:00 PM')">01:00 PM</button>
+<button class="time-slot glass-panel py-4 rounded-lg border-white/10 hover:border-primary/50 transition-all font-label-caps text-sm" onclick="selectTime(this, '02:30 PM')">02:30 PM</button>
+<button class="time-slot glass-panel py-4 rounded-lg border-white/10 hover:border-primary/50 transition-all font-label-caps text-sm" onclick="selectTime(this, '03:45 PM')">03:45 PM</button>
+<button class="time-slot glass-panel py-4 rounded-lg booked font-label-caps text-sm relative">
+                        04:30 PM
+                        <span class="material-symbols-outlined absolute -top-2 -right-2 text-[16px] text-white/40">lock</span>
+</button>
+</div>
+</div>
+<!-- Evening -->
+<div>
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">dark_mode</span>
+<h4 class="font-headline-sm text-lg">Evening Sessions</h4>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+<button class="time-slot glass-panel py-4 rounded-lg border-white/10 hover:border-primary/50 transition-all font-label-caps text-sm" onclick="selectTime(this, '06:00 PM')">06:00 PM</button>
+<button class="time-slot glass-panel py-4 rounded-lg border-white/10 hover:border-primary/50 transition-all font-label-caps text-sm" onclick="selectTime(this, '07:15 PM')">07:15 PM</button>
+<button class="time-slot glass-panel py-4 rounded-lg border-white/10 hover:border-primary/50 transition-all font-label-caps text-sm" onclick="selectTime(this, '08:00 PM')">08:00 PM</button>
+</div>
+</div>
+</div>
+<div class="mt-16 flex justify-between">
+<button class="border border-white/10 text-on-surface-variant font-label-caps py-4 px-12 rounded hover:bg-white/5 transition-all" onclick="nextStep(2)">BACK</button>
+<button class="bg-primary/20 text-on-primary/40 cursor-not-allowed font-label-caps py-4 px-12 rounded transition-all" disabled="" id="btn-step-3-continue" onclick="nextStep(4)">CONFIRM SLOTS</button>
+</div>
+</section>
+<!-- Step 4: Summary & Payment -->
+<section class="hide-step step-transition w-full max-w-2xl mx-auto" id="step-4">
+<div class="glass-panel p-8 md:p-12 rounded-xl relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 blur-3xl rounded-full"></div>
+<div class="absolute bottom-0 left-0 w-32 h-32 bg-secondary/5 blur-3xl rounded-full"></div>
+<h2 class="font-headline-md text-center mb-12">Booking Summary</h2>
+<div class="space-y-8 mb-12">
+<div class="flex justify-between items-center pb-4 border-b border-white/10">
+<span class="font-label-caps text-on-surface-variant text-[10px]">SERVICE</span>
+<div class="text-right">
+<span class="block font-headline-sm text-lg" id="summary-service">Elite Haircut</span>
+<span class="text-xs text-primary" id="summary-duration">30 Minutes</span>
+</div>
+</div>
+<div class="flex justify-between items-center pb-4 border-b border-white/10">
+<span class="font-label-caps text-on-surface-variant text-[10px]">STYLIST</span>
+<span class="font-body-lg" id="summary-stylist">Julian Vane</span>
+</div>
+<div class="flex justify-between items-center pb-4 border-b border-white/10">
+<span class="font-label-caps text-on-surface-variant text-[10px]">APPOINTMENT</span>
+<div class="text-right">
+<span class="block font-body-lg" id="summary-date">Nov 05, 2024</span>
+<span class="text-sm text-primary font-bold" id="summary-time">-</span>
+</div>
+</div>
+<div class="flex justify-between items-center pt-4">
+<span class="font-label-caps text-primary text-sm font-bold">TOTAL AMOUNT</span>
+<span class="font-headline-md text-primary" id="summary-price">$85.00</span>
+</div>
+</div>
+<div class="space-y-4">
+<button class="w-full bg-primary text-on-primary py-4 px-8 rounded font-label-caps flex items-center justify-center gap-3 hover:brightness-110 active:scale-95 transition-all neon-glow-gold">
+                    PAY WITH RAZORPAY
+                </button>
+<button class="w-full border border-white/10 text-on-surface-variant py-4 px-8 rounded font-label-caps hover:bg-white/5 transition-all" onclick="nextStep(3)">MODIFY BOOKING</button>
+</div>
+<p class="text-center text-[10px] text-on-surface-variant mt-8 font-label-caps opacity-50 uppercase tracking-widest">Secured by industry standard encryption</p>
+</div>
+</section>
+</main>
+<footer class="mt-20 py-12 border-t border-white/5 bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-margin-desktop flex flex-col md:flex-row justify-between items-center">
+<div class="font-label-caps text-primary mb-4 md:mb-0">Hii-Hair Mens Parler</div>
+<div class="text-on-surface-variant font-body-md text-sm mb-4 md:mb-0 text-center md:text-left">
+            © 2024 Hii-Hair Mens Parler. All rights reserved. Precision Grooming.
+        </div>
+<div class="flex gap-8">
+<a class="text-on-surface-variant font-label-caps text-[10px] hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="text-on-surface-variant font-label-caps text-[10px] hover:text-primary transition-colors" href="#">Terms</a>
+<a class="text-on-surface-variant font-label-caps text-[10px] hover:text-primary transition-colors" href="#">Location</a>
+</div>
+</div>
+</footer>
+<script>
+    let currentStep = 1;
+    let bookingData = {
+        service: 'Elite Haircut',
+        price: '$85',
+        duration: '30 Minutes',
+        stylist: 'Julian Vane',
+        date: 'Nov 05, 2024',
+        time: null
+    };
+
+    function nextStep(step) {
+        const currentEl = document.getElementById(`step-${currentStep}`);
+        const nextEl = document.getElementById(`step-${step}`);
+        
+        currentEl.classList.remove('active-step');
+        currentEl.classList.add('hide-step');
+        
+        setTimeout(() => {
+            nextEl.classList.remove('hide-step');
+            nextEl.classList.add('active-step');
+        }, 50);
+
+        updateProgress(step);
+        currentStep = step;
+        updateSummary();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateProgress(step) {
+        const indicators = document.querySelectorAll('.step-indicator');
+        const line = document.getElementById('progress-line');
+        const progressPercentage = ((step - 1) / (indicators.length - 1)) * 100;
+        line.style.width = `${progressPercentage}%`;
+
+        indicators.forEach(ind => {
+            const s = parseInt(ind.dataset.step);
+            const circle = ind.querySelector('div');
+            const label = ind.querySelector('span');
+            const num = circle.querySelector('span');
+
+            if (s <= step) {
+                circle.classList.add('border-primary', 'neon-glow-gold');
+                circle.classList.remove('border-white/10');
+                label.classList.add('text-primary');
+                label.classList.remove('text-on-surface-variant');
+                num.classList.add('text-primary');
+                num.classList.remove('text-on-surface-variant');
+            } else {
+                circle.classList.remove('border-primary', 'neon-glow-gold');
+                circle.classList.add('border-white/10');
+                label.classList.remove('text-primary');
+                label.classList.add('text-on-surface-variant');
+                num.classList.remove('text-primary');
+                num.classList.add('text-on-surface-variant');
+            }
+        });
+    }
+
+    function selectService(el, name, price, duration) {
+        document.querySelectorAll('#step-1 .glass-panel').forEach(card => {
+            card.classList.remove('border-primary/70', 'neon-glow-gold', 'bg-white/5');
+            card.classList.add('border-white/5');
+        });
+        el.classList.remove('border-white/5');
+        el.classList.add('border-primary/70', 'neon-glow-gold', 'bg-white/5');
+        
+        bookingData.service = name;
+        bookingData.price = price;
+        bookingData.duration = duration === '30m' ? '30 Minutes' : duration === '60m' ? '60 Minutes' : '90 Minutes';
+    }
+
+    function selectStylist(el, name) {
+        document.querySelectorAll('#step-2 .glass-panel').forEach(card => {
+            card.classList.remove('border-primary/70', 'neon-glow-gold');
+            card.classList.add('border-white/5');
+        });
+        el.classList.remove('border-white/5');
+        el.classList.add('border-primary/70', 'neon-glow-gold');
+        bookingData.stylist = name;
+    }
+
+    function selectDate(el, day, weekday) {
+        document.querySelectorAll('.date-card').forEach(d => {
+            d.classList.remove('selected');
+        });
+        el.classList.add('selected');
+        bookingData.date = `Nov ${day}, 2024`;
+    }
+
+    function selectTime(el, time) {
+        if (el.classList.contains('booked')) return;
+        
+        document.querySelectorAll('.time-slot').forEach(t => {
+            t.classList.remove('selected');
+        });
+        el.classList.add('selected');
+        bookingData.time = time;
+        
+        // Enable continue button
+        const btn = document.getElementById('btn-step-3-continue');
+        btn.disabled = false;
+        btn.classList.remove('bg-primary/20', 'text-on-primary/40', 'cursor-not-allowed');
+        btn.classList.add('bg-primary', 'text-on-primary', 'neon-glow-gold');
+    }
+
+    function updateSummary() {
+        document.getElementById('summary-service').innerText = bookingData.service;
+        document.getElementById('summary-price').innerText = bookingData.price;
+        document.getElementById('summary-duration').innerText = bookingData.duration;
+        document.getElementById('summary-stylist').innerText = bookingData.stylist;
+        document.getElementById('summary-date').innerText = bookingData.date;
+        document.getElementById('summary-time').innerText = bookingData.time || "Select a time";
+    }
+
+    // Parallax mouse effect
+    document.addEventListener('mousemove', (e) => {
+        const moveX = (e.clientX - window.innerWidth / 2) / 80;
+        const moveY = (e.clientY - window.innerHeight / 2) / 80;
+        document.body.style.backgroundPosition = `${moveX}px ${moveY}px`;
+    });
+</script>
+
+<style id="wvx-hiihair-override">
+html, body {
+  overflow-x: hidden !important;
+  scrollbar-width: thin;
+}
+a, button, [role="button"] {
+  cursor: pointer;
+}
+</style>
+<script>
+(function(){
+  var PAGE = "booking";
+  function send(msg){
+    try{
+      if(window.parent && window.parent !== window){
+        window.parent.postMessage(msg, '*');
+      }
+    }catch(e){}
+  }
+  document.addEventListener('click', function(e){
+    var link = e.target.closest('a');
+    if(link){
+      var href = link.getAttribute('href') || '';
+      if(!href || href === '#' || href.indexOf('http') !== 0){
+        e.preventDefault();
+      }
+    }
+    var ctrl = e.target.closest('a, button, [role="button"]');
+    if(!ctrl) return;
+    var raw = (ctrl.textContent || '').replace(/\s+/g,' ').trim().toLowerCase();
+    var iconEl = ctrl.querySelector('.material-symbols-outlined');
+    var icon = iconEl ? (iconEl.textContent || '').trim().toLowerCase() : '';
+
+    if(raw.indexOf('hii-hair-mens-parler') === 0 || (ctrl.closest('nav') && icon === 'home')){
+      send({ type: 'hh-nav', page: 'landing' });
+      return;
+    }
+    if(raw.indexOf('view lookbook') >= 0 || raw.indexOf('gallery') >= 0 || raw.indexOf('saved styles') >= 0){
+      send({ type: 'hh-nav', page: 'gallery' });
+      return;
+    }
+    if(raw.indexOf('book now') >= 0 || raw.indexOf('secure your slot') >= 0 || raw.indexOf('book this look') >= 0 || raw.indexOf('rebook') >= 0 || raw.indexOf('new appointment') >= 0 || raw.indexOf('reschedule') >= 0){
+      send({ type: 'hh-nav', page: 'booking' });
+      return;
+    }
+    if(raw.indexOf('ai style preview') >= 0 || icon === 'account_circle' || raw === 'account_circle'){
+      send({ type: 'hh-nav', page: 'customer-ai' });
+      return;
+    }
+    if(raw.indexOf('membership') >= 0){
+      send({ type: 'hh-nav', page: 'customer-saved' });
+      return;
+    }
+    if(raw.indexOf('stylists') >= 0){
+      send({ type: 'hh-nav', page: 'gallery' });
+      return;
+    }
+    if(raw.indexOf('services') >= 0 && PAGE !== 'landing'){
+      send({ type: 'hh-nav', page: 'landing' });
+      return;
+    }
+    if(PAGE === 'staff'){
+      if(raw.indexOf('online') >= 0 || raw.indexOf('offline') >= 0 || raw.indexOf('start session') >= 0 || raw.indexOf('complete') >= 0){
+        send({ type: 'hh-toast', message: 'Staff action: ' + raw.replace(icon,'').trim() });
+        return;
+      }
+    }
+    if(PAGE === 'admin'){
+      if(raw.indexOf('bookings') >= 0 || raw.indexOf('staff') >= 0 || raw.indexOf('analytics') >= 0 || raw.indexOf('export') >= 0){
+        send({ type: 'hh-toast', message: 'Admin module: ' + raw.replace(icon,'').trim() });
+        return;
+      }
+    }
+    if(PAGE === 'booking'){
+      if(raw.indexOf('confirm') >= 0 || raw.indexOf('complete booking') >= 0 || raw.indexOf('am') >= 0 || raw.indexOf('pm') >= 0){
+        send({ type: 'hh-toast', message: 'Slot selected: ' + raw.replace(icon,'').trim() });
+        return;
+      }
+    }
+    var clean = raw.replace(icon, '').trim();
+    if(clean && clean.length < 40){
+      send({ type: 'hh-toast', message: clean.charAt(0).toUpperCase() + clean.slice(1) });
+    }
+  });
+})();
+</script>
+
+</body></html>

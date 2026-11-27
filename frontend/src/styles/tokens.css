@@ -1,0 +1,72 @@
+/*
+ * Centralized WEVAXIO CSS Design Tokens
+ * Light Mode: Architectural Porcelain & Electric Cobalt
+ * Dark Mode: Obsidian Black, Deep Space Purple, Electric Blue & Neon Lavender
+ */
+
+:root {
+  --wvx-canvas: #f8fafc;
+  --wvx-canvas-alt: #f1f5f9;
+  --wvx-surface: #ffffff;
+  --wvx-elevated: #eef2ff;
+  --wvx-input: #f8fafc;
+  --wvx-text: #0b0d17;
+  --wvx-text-secondary: #334155;
+  --wvx-text-muted: #475569;
+  --wvx-text-subtle: #64748b;
+  --wvx-border: rgba(15, 23, 42, 0.1);
+  --wvx-border-strong: rgba(15, 23, 42, 0.2);
+  --wvx-accent: #2563eb;
+  --wvx-lavender: #7c3aed;
+  --wvx-chip-bg: rgba(124, 58, 237, 0.08);
+  --wvx-chip-border: rgba(124, 58, 237, 0.24);
+  --wvx-chip-text: #6d28d9;
+  --wvx-header-glass: rgba(248, 250, 252, 0.86);
+  --wvx-grid-line: rgba(15, 23, 42, 0.045);
+  --wvx-surface-gradient: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(248, 250, 252, 0.98) 100%
+  );
+  --wvx-hero-glow: radial-gradient(ellipse at top right, rgba(37, 99, 235, 0.1), transparent 55%),
+    radial-gradient(ellipse at bottom left, rgba(124, 58, 237, 0.08), transparent 55%);
+  --wvx-shadow-panel: 0 10px 30px -15px rgba(15, 23, 42, 0.12);
+  --wvx-shadow-hover: 0 16px 38px -20px rgba(37, 99, 235, 0.22);
+  --wvx-radius-card: 1.125rem;
+  --wvx-radius-control: 0.75rem;
+  --wvx-motion-fast: 160ms;
+  --wvx-motion-standard: 240ms;
+  color-scheme: light;
+}
+
+.dark {
+  --wvx-canvas: #050508;
+  --wvx-canvas-alt: #07080e;
+  --wvx-surface: #0a0b12;
+  --wvx-elevated: #111320;
+  --wvx-input: #050508;
+  --wvx-text: #f8fafc;
+  --wvx-text-secondary: #cbd5e1;
+  --wvx-text-muted: #94a3b8;
+  --wvx-text-subtle: #64748b;
+  --wvx-border: rgba(248, 250, 252, 0.08);
+  --wvx-border-strong: rgba(248, 250, 252, 0.16);
+  --wvx-accent: #38bdf8;
+  --wvx-lavender: #c084fc;
+  --wvx-chip-bg: rgba(26, 16, 60, 0.6);
+  --wvx-chip-border: rgba(168, 85, 247, 0.3);
+  --wvx-chip-text: #d8b4fe;
+  --wvx-header-glass: rgba(5, 5, 8, 0.85);
+  --wvx-grid-line: rgba(248, 250, 252, 0.03);
+  --wvx-surface-gradient: linear-gradient(
+    180deg,
+    rgba(17, 19, 32, 0.78) 0%,
+    rgba(10, 11, 18, 0.92) 100%
+  );
+  --wvx-hero-glow: radial-gradient(ellipse at top right, rgba(37, 99, 235, 0.16), transparent 55%),
+    radial-gradient(ellipse at bottom left, rgba(168, 85, 247, 0.12), transparent 55%);
+  --wvx-shadow-panel: 0 20px 45px -20px rgba(0, 0, 0, 0.65);
+  --wvx-shadow-hover: 0 24px 50px -22px rgba(37, 99, 235, 0.35);
+  color-scheme: dark;
+}
+

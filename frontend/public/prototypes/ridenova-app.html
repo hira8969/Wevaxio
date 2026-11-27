@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RideNova Mobility App Prototype</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --font-display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --font-body:"Inter","Segoe UI",system-ui,sans-serif;
+  --stage:#f6f4f0; --bg:#fbfaf8; --surface:#ffffff; --ink:#2c2925; --muted:#665f56; --line:#e7dfd5;
+  --brand:#b45309; --on-brand:#ffffff; --brand-soft:#fff0dd;
+  --shadow:0 20px 48px rgba(44,41,37,.12);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:var(--font-body);
+  color:var(--ink);
+  background:radial-gradient(900px 500px at 50% -10%,var(--brand-soft),var(--stage) 70%),var(--stage);
+  padding:18px 16px 26px;
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:980px;margin-inline:auto;display:flex;flex-direction:column;align-items:center;gap:14px}
+.top{width:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.top h1{font:700 1.15rem/1.2 var(--font-display);margin:0}
+.top p{margin:2px 0 0;color:var(--muted);font-size:.82rem}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px;gap:3px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:6px 13px;font-size:.78rem;font-weight:600;color:var(--muted);transition:all .15s}
+.seg button[aria-pressed="true"]{background:var(--brand);color:var(--on-brand)}
+.chips{display:flex;gap:6px;overflow-x:auto;max-width:100%;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.78rem;font-weight:600;color:var(--muted);white-space:nowrap;transition:all .15s}
+.chip[aria-current="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+.phone{
+  width:min(100%,394px);
+  height:min(820px,calc(100dvh - 160px));
+  min-height:670px;
+  background:#ffffff;
+  border-radius:40px;
+  box-shadow:var(--shadow),0 0 0 8px var(--surface),0 0 0 9px var(--line);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+}
+@media (max-width:480px){.phone{border-radius:26px;height:calc(100dvh - 140px);box-shadow:var(--shadow)}}
+.sb{
+  flex:none;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 22px 8px;
+  font-size:.74rem;
+  font-weight:700;
+  color:var(--ink);
+  background:#ffffff;
+  border-bottom:1px solid var(--line);
+}
+.pill-cam{width:76px;height:18px;border-radius:999px;background:#f4f0eb;border:1px solid var(--line)}
+.sbi{display:flex;gap:6px;align-items:center}
+.sbi svg{fill:currentColor;display:block}
+.stage-frame{position:relative;flex:1;min-height:0;width:100%;background:#fff}
+iframe{display:block;width:100%;height:100%;border:0}
+.quick-next{
+  position:absolute;
+  top:10px;
+  right:12px;
+  z-index:20;
+  border:1px solid #e8c99e;
+  background:#fffaf4;
+  color:#9a4e00;
+  backdrop-filter:blur(10px);
+  border-radius:999px;
+  padding:5px 11px;
+  font-size:.72rem;
+  font-weight:700;
+}
+.quick-next:hover{background:#d97706;color:#fff;border-color:#d97706}
+.toast{
+  position:absolute;
+  left:50%;
+  bottom:86px;
+  transform:translateX(-50%);
+  background:var(--ink);
+  color:var(--bg);
+  padding:9px 15px;
+  border-radius:999px;
+  font-size:.8rem;
+  font-weight:600;
+  z-index:30;
+  white-space:nowrap;
+  box-shadow:0 10px 24px rgba(0,0,0,.35);
+}
+.note{font-size:.76rem;color:var(--muted);text-align:center;margin:0;max-width:66ch}
+</style>
+<style id="wevaxio-light-theme">
+:root,html,body{color-scheme:light!important}
+html,body{background:#F7F5F2!important;color:#191919!important}
+body.bg-surface,body.bg-surface-bright,body.bg-surface-container-lowest,body [class~="bg-surface"],body [class~="bg-surface-bright"],body [class~="bg-surface-container-lowest"]{background-color:#FFFFFF!important;background-image:none!important}
+body.bg-background,body.bg-surface-dim,body.bg-surface-container-low,body.bg-surface-variant,body [class~="bg-background"],body [class~="bg-surface-dim"],body [class~="bg-surface-container-low"],body [class~="bg-surface-variant"]{background-color:#F7F5F2!important;background-image:none!important}
+body.bg-surface-container,body.bg-surface-container-high,body.bg-surface-container-highest,body [class~="bg-surface-container"],body [class~="bg-surface-container-high"],body [class~="bg-surface-container-highest"]{background-color:#F1EFEC!important;background-image:none!important}
+body [class*="bg-zinc-950"],body [class*="bg-zinc-900"],body [class*="bg-zinc-800"],body [class*="bg-slate-950"],body [class*="bg-slate-900"],body [class*="bg-slate-800"],body [class*="bg-gray-950"],body [class*="bg-gray-900"],body [class*="bg-gray-800"],body [class*="bg-neutral-950"],body [class*="bg-neutral-900"],body [class*="bg-neutral-800"],body [class*="bg-stone-950"],body [class*="bg-stone-900"],body [class*="bg-black"],body [class*="bg-[#0"],body [class*="bg-[#1"],body [class*="bg-[#2"]{background-color:#FFFFFF!important;background-image:none!important;color:#191919!important}
+body [class*="bg-primary"]{background-color:#E85D04!important;background-image:none!important}
+body [class*="bg-primary/"]{background-color:#FFF0E3!important}
+body [class*="bg-secondary"],body [class*="bg-tertiary"]{background-color:#FFF0E3!important;background-image:none!important}
+body [class*="text-primary"]{color:#E85D04!important}
+body [class*="text-secondary"],body [class*="text-tertiary"]{color:#66615D!important}
+body [class*="text-white"],body [class*="text-on-"]{color:#191919!important}
+body [class*="bg-[#E85D04]"][class*="text-white"],body [class*="bg-[#FF6A00]"][class*="text-white"],body [class*="bg-[#FF7518]"][class*="text-white"],body [class*="bg-primary"][class*="text-on-primary"]{color:#FFFFFF!important}
+body [class*="bg-gradient"]{background-image:linear-gradient(115deg,#FFF0E3,#FFFFFF)!important}
+body [class*="bg-gradient"][class*="text-white"],body [class*="bg-gradient"][class*="text-on-primary"]{background-image:linear-gradient(115deg,#E85D04,#FF6A00)!important;color:#FFFFFF!important}
+body [class*="border-white"],body [class*="border-zinc-"],body [class*="border-slate-"],body [class*="border-gray-"],body [class*="border-neutral-"],body [class*="border-stone-"]{border-color:#EAE5DF!important}
+body [class*="shadow-["]{box-shadow:0 12px 30px rgba(25,25,25,.1)!important}
+.glass-panel,.glass-pane{background:#FFFFFF!important;border-color:#EAE5DF!important;color:#191919!important;box-shadow:0 12px 30px rgba(25,25,25,.08)!important;backdrop-filter:none!important}
+.aurora-bg{background:radial-gradient(circle at 20% 20%,rgba(255,145,77,.12),transparent 55%),#F7F5F2!important}
+.map-gradient-overlay{background:linear-gradient(to bottom,rgba(255,240,227,.82),transparent 30%,transparent 70%,rgba(255,240,227,.9))!important}
+.gradient-button,.btn-gradient{background:linear-gradient(115deg,#E85D04,#FF6A00)!important;color:#FFFFFF!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>RideNova — Mobility &amp; Driver App</h1>
+      <p>Interactive multi-screen prototype. Switch Rider/Driver apps or click inside the screens.</p>
+    </div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="App track">
+        <button id="modeRider" type="button" aria-pressed="true">Rider App (10)</button>
+        <button id="modeDriver" type="button" aria-pressed="false">Driver App (5)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="chips" id="chips"></div>
+
+  <div class="phone" id="phone">
+    <div class="sb" id="statusBar">
+      <span>9:41</span>
+      <span class="pill-cam" aria-hidden="true"></span>
+      <span class="sbi" aria-hidden="true">
+        <svg width="16" height="10" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+        <svg width="24" height="11" viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".55"/><rect x="2" y="2" width="16" height="8" rx="2"/><rect x="24" y="4" width="2" height="4" rx="1" opacity=".55"/></svg>
+      </span>
+    </div>
+    <div class="stage-frame">
+      <button class="quick-next" id="quickNext" type="button" hidden></button>
+      <iframe id="screenFrame" title="RideNova Screen"></iframe>
+      <div class="toast" id="toast" hidden></div>
+    </div>
+  </div>
+
+  <p class="note">RideNova Concept Prototype · Sample UI screens imported from Stitch project 17183310143589178390 (Rider and Driver Partner flow).</p>
+</div>
+
+<script>
+(function(){
+  var RIDER = [
+    { id: 'splash', label: 'Splash', screen: 'splash.html', next: 'home', nextLabel: 'Enter App →' },
+    { id: 'login', label: 'Sign In', screen: 'login.html', next: 'home', nextLabel: 'Continue →' },
+    { id: 'home', label: 'Home Map', screen: 'home_light.html', next: 'selection', nextLabel: 'Book Ride →' },
+    { id: 'selection', label: 'Select Ride', screen: 'selection_light.html', next: 'booking', nextLabel: 'Confirm →' },
+    { id: 'booking', label: 'Booking', screen: 'booking_light.html', next: 'tracking', nextLabel: 'Track Ride →' },
+    { id: 'tracking', label: 'Live Track', screen: 'tracking_light.html', next: 'payment', nextLabel: 'Pay Fare →' },
+    { id: 'payment', label: 'Payment', screen: 'payment_light.html', next: 'history', nextLabel: 'Finish →' },
+    { id: 'history', label: 'History', screen: 'history_light.html' },
+    { id: 'wallet', label: 'Wallet', screen: 'wallet_light.html' },
+    { id: 'profile', label: 'Profile', screen: 'profile_light.html' }
+  ];
+  var DRIVER = [
+    { id: 'driver_login', label: 'Driver Login', screen: 'driver_login.html', next: 'driver_dash', nextLabel: 'Sign In →' },
+    { id: 'driver_dash', label: 'Dashboard', screen: 'driver_dash.html', next: 'driver_req', nextLabel: 'Incoming Trip →' },
+    { id: 'driver_req', label: 'Ride Request', screen: 'driver_req.html', next: 'driver_nav', nextLabel: 'Accept →' },
+    { id: 'driver_nav', label: 'Navigation', screen: 'driver_nav.html', next: 'driver_earn', nextLabel: 'End Trip →' },
+    { id: 'driver_earn', label: 'Earnings', screen: 'driver_earn.html' }
+  ];
+
+  var mode = 'rider';
+  var cur = 'splash';
+  var hist = [];
+  var splashTimer = null;
+  var toastTimer = null;
+
+  var $ = function(id){ return document.getElementById(id); };
+  function activeList(){ return mode === 'driver' ? DRIVER : RIDER; }
+  function findDef(id){
+    return RIDER.find(function(x){return x.id===id}) || DRIVER.find(function(x){return x.id===id});
+  }
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.hidden = true; }, 1900);
+  }
+  function renderChips(){
+    var list = activeList();
+    $('chips').innerHTML = list.map(function(item){
+      return '<button class="chip" type="button" data-go="' + item.id + '" aria-current="' + (item.id === cur) + '">' + item.label + '</button>';
+    }).join('');
+    $('modeRider').setAttribute('aria-pressed', mode === 'rider');
+    $('modeDriver').setAttribute('aria-pressed', mode === 'driver');
+  }
+  function loadScreen(id, noHist){
+    clearTimeout(splashTimer);
+    var def = findDef(id) || RIDER[0];
+    var isDrv = id.indexOf('driver_') === 0;
+    mode = isDrv ? 'driver' : 'rider';
+    if (!noHist && cur !== def.id) hist.push(cur);
+    cur = def.id;
+    $('screenFrame').src = '/prototypes/ridenova/' + def.screen;
+    var qn = $('quickNext');
+    if (def.next && def.nextLabel) {
+      qn.textContent = def.nextLabel;
+      qn.dataset.target = def.next;
+      qn.hidden = false;
+    } else {
+      qn.hidden = true;
+    }
+    renderChips();
+  }
+
+  $('chips').addEventListener('click', function(e){
+    var btn = e.target.closest('[data-go]');
+    if (!btn) return;
+    hist = [];
+    loadScreen(btn.dataset.go, true);
+  });
+  $('quickNext').addEventListener('click', function(){
+    var target = $('quickNext').dataset.target;
+    if (target) loadScreen(target);
+  });
+  $('modeRider').addEventListener('click', function(){
+    mode = 'rider';
+    hist = [];
+    loadScreen('home', true);
+  });
+  $('modeDriver').addEventListener('click', function(){
+    mode = 'driver';
+    hist = [];
+    loadScreen('driver_login', true);
+  });
+  window.addEventListener('message', function(e){
+    var d = e.data;
+    if (!d || typeof d !== 'object') return;
+    if (d.type === 'ridenova-nav' && d.screen) {
+      loadScreen(d.screen);
+    } else if (d.type === 'ridenova-back') {
+      var prev = hist.pop() || (mode === 'driver' ? 'driver_dash' : 'home');
+      loadScreen(prev, true);
+    } else if (d.type === 'ridenova-toast' && d.message) {
+      toast(d.message);
+    }
+  });
+
+  var qScreen = new URLSearchParams(location.search).get('screen');
+  if (qScreen && findDef(qScreen)) {
+    loadScreen(qScreen, true);
+  } else {
+    loadScreen('splash', true);
+    splashTimer = setTimeout(function(){
+      if (cur === 'splash') loadScreen('home', true);
+    }, 2400);
+  }
+})();
+</script>
+</body>
+</html>

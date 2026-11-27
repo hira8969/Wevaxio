@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#66615D",
+                    "on-secondary-fixed-variant": "#E85D04",
+                    "tertiary": "#191919",
+                    "secondary-fixed": "#FFD0A8",
+                    "primary-container": "#FF7518",
+                    "background": "#66615D",
+                    "outline-variant": "#66615D",
+                    "outline": "#727785",
+                    "inverse-primary": "#FFB77A",
+                    "on-background": "#191c1e",
+                    "on-secondary-fixed": "#191919",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "surface-bright": "#66615D",
+                    "surface": "#66615D",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#424754",
+                    "surface-tint": "#E85D04",
+                    "inverse-on-surface": "#eff1f3",
+                    "secondary": "#FF7518",
+                    "on-tertiary-fixed-variant": "#191919",
+                    "tertiary-fixed": "#FFB77A",
+                    "tertiary-container": "#E85D04",
+                    "surface-variant": "#e0e3e5",
+                    "tertiary-fixed-dim": "#FF7518",
+                    "on-secondary-container": "#FFD0A8",
+                    "on-primary-fixed-variant": "#E85D04",
+                    "on-error-container": "#93000a",
+                    "on-secondary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#FFD0A8",
+                    "inverse-surface": "#2d3133",
+                    "primary-fixed-dim": "#FFB77A",
+                    "on-tertiary-fixed": "#191919",
+                    "surface-dim": "#d8dadc",
+                    "on-surface": "#191c1e",
+                    "surface-container-high": "#e6e8ea",
+                    "secondary-container": "#FF7518",
+                    "primary-fixed": "#FFD0A8",
+                    "surface-container": "#eceef0",
+                    "primary": "#E85D04",
+                    "on-primary-container": "#FFD0A8",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-tertiary-container": "#FFD0A8",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed": "#191919"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "40px",
+                    "xs": "4px",
+                    "unit": "4px",
+                    "gutter": "16px",
+                    "lg": "24px",
+                    "container-margin": "20px",
+                    "sm": "8px",
+                    "md": "16px"
+            },
+            "fontFamily": {
+                    "h2": ["Space Grotesk"],
+                    "label-sm": ["Space Grotesk"],
+                    "h1": ["Space Grotesk"],
+                    "body-lg": ["Space Grotesk"],
+                    "display": ["Space Grotesk"],
+                    "body-md": ["Space Grotesk"]
+            },
+            "fontSize": {
+                    "h2": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.3));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #66615D;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  
+<style id="wevaxio-light-theme">
+:root,html,body{color-scheme:light!important}
+html,body{background:#F7F5F2!important;color:#191919!important}
+body.bg-surface,body.bg-surface-bright,body.bg-surface-container-lowest,body [class~="bg-surface"],body [class~="bg-surface-bright"],body [class~="bg-surface-container-lowest"]{background-color:#FFFFFF!important;background-image:none!important}
+body.bg-background,body.bg-surface-dim,body.bg-surface-container-low,body.bg-surface-variant,body [class~="bg-background"],body [class~="bg-surface-dim"],body [class~="bg-surface-container-low"],body [class~="bg-surface-variant"]{background-color:#F7F5F2!important;background-image:none!important}
+body.bg-surface-container,body.bg-surface-container-high,body.bg-surface-container-highest,body [class~="bg-surface-container"],body [class~="bg-surface-container-high"],body [class~="bg-surface-container-highest"]{background-color:#F1EFEC!important;background-image:none!important}
+body [class*="bg-zinc-950"],body [class*="bg-zinc-900"],body [class*="bg-zinc-800"],body [class*="bg-slate-950"],body [class*="bg-slate-900"],body [class*="bg-slate-800"],body [class*="bg-gray-950"],body [class*="bg-gray-900"],body [class*="bg-gray-800"],body [class*="bg-neutral-950"],body [class*="bg-neutral-900"],body [class*="bg-neutral-800"],body [class*="bg-stone-950"],body [class*="bg-stone-900"],body [class*="bg-black"],body [class*="bg-[#0"],body [class*="bg-[#1"],body [class*="bg-[#2"]{background-color:#FFFFFF!important;background-image:none!important;color:#191919!important}
+body [class*="bg-primary"]{background-color:#E85D04!important;background-image:none!important}
+body [class*="bg-primary/"]{background-color:#FFF0E3!important}
+body [class*="bg-secondary"],body [class*="bg-tertiary"]{background-color:#FFF0E3!important;background-image:none!important}
+body [class*="text-primary"]{color:#E85D04!important}
+body [class*="text-secondary"],body [class*="text-tertiary"]{color:#66615D!important}
+body [class*="text-white"],body [class*="text-on-"]{color:#191919!important}
+body [class*="bg-[#E85D04]"][class*="text-white"],body [class*="bg-[#FF6A00]"][class*="text-white"],body [class*="bg-[#FF7518]"][class*="text-white"],body [class*="bg-primary"][class*="text-on-primary"]{color:#FFFFFF!important}
+body [class*="bg-gradient"]{background-image:linear-gradient(115deg,#FFF0E3,#FFFFFF)!important}
+body [class*="bg-gradient"][class*="text-white"],body [class*="bg-gradient"][class*="text-on-primary"]{background-image:linear-gradient(115deg,#E85D04,#FF6A00)!important;color:#FFFFFF!important}
+body [class*="border-white"],body [class*="border-zinc-"],body [class*="border-slate-"],body [class*="border-gray-"],body [class*="border-neutral-"],body [class*="border-stone-"]{border-color:#EAE5DF!important}
+body [class*="shadow-["]{box-shadow:0 12px 30px rgba(25,25,25,.1)!important}
+.glass-panel,.glass-pane{background:#FFFFFF!important;border-color:#EAE5DF!important;color:#191919!important;box-shadow:0 12px 30px rgba(25,25,25,.08)!important;backdrop-filter:none!important}
+.aurora-bg{background:radial-gradient(circle at 20% 20%,rgba(255,145,77,.12),transparent 55%),#F7F5F2!important}
+.map-gradient-overlay{background:linear-gradient(to bottom,rgba(255,240,227,.82),transparent 30%,transparent 70%,rgba(255,240,227,.9))!important}
+.gradient-button,.btn-gradient{background:linear-gradient(115deg,#E85D04,#FF6A00)!important;color:#FFFFFF!important}
+</style>
+</head>
+<body class="text-on-surface">
+<!-- TopAppBar -->
+<header class="bg-white/70 backdrop-blur-lg border-b border-white/20 shadow-xl shadow-[0_12px_30px_rgba(25,25,25,0.1)] docked full-width top-0 sticky z-50 flex justify-between items-center w-full px-5 py-4">
+<div class="flex items-center gap-4">
+<button class="text-[#E85D04] hover:bg-[#FFF0E3] transition-colors p-2 rounded-full active:scale-95 duration-150 ease-in-out">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="text-xl font-black text-[#E85D04] font-['Space_Grotesk'] tracking-tight">Nova Ride</h1>
+</div>
+<button class="text-[#E85D04] hover:bg-[#FFF0E3] transition-colors p-2 rounded-full active:scale-95 duration-150 ease-in-out">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<main class="pb-32 px-container-margin pt-lg max-w-md mx-auto">
+<!-- Profile Header Section -->
+<section class="mb-xl text-center">
+<div class="relative inline-block mb-md">
+<div class="w-32 h-32 rounded-full p-1 bg-gradient-to-tr from-primary to-secondary shadow-2xl shadow-primary/20">
+<img alt="Adrian Nova" class="w-full h-full rounded-full object-cover border-4 border-surface" data-alt="A professional headshot of a stylish young man with a confident expression, set against a blurred futuristic urban background. The lighting is soft and cinematic with cool blue and purple ambient tones, reflecting a premium digital lifestyle aesthetic. He wears a sleek charcoal blazer, and the overall image has a clean, high-fidelity finish consistent with a luxury tech platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADCvZGJP1ffIaUGqudj7EsA-UAcqSsqMNAW92AbzNL8Ux95no3k_j-lrG7_ptt1vOmGfZl5KitshXPcv10_RS3UjJ3f3n0O50bc3VIF1eQPwOGQqX3AffxeCOE_lr7GJQiHjLll2amwwf0-zQ6f-DwDjYxcJ73GMFsCi89fuoS2zZNJzpivhop7EA2H9JlO1yd63Ymiq0UXvIQFKIa21tm2LxT47u1OEGR3Za_6nV-Zw4QJQGW6Kk9yz5dQrDCOvPUyiaP_Fvlis0p"/>
+</div>
+<div class="absolute bottom-1 right-1 bg-primary text-white p-1.5 rounded-full border-2 border-surface shadow-lg">
+<span class="material-symbols-outlined text-[16px] block" data-icon="edit" style="font-variation-settings: 'FILL' 1;">edit</span>
+</div>
+</div>
+<h2 class="font-h1 text-h1 text-on-surface mb-xs">Adrian Nova</h2>
+<div class="inline-flex items-center gap-2 bg-secondary-fixed px-4 py-1.5 rounded-full shadow-sm">
+<span class="material-symbols-outlined text-on-secondary-fixed text-[18px]" data-icon="workspace_premium" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<span class="font-label-sm text-label-sm text-on-secondary-fixed font-bold">GOLD MEMBER</span>
+</div>
+</section>
+<!-- Stats Bento Grid -->
+<section class="grid grid-cols-2 gap-md mb-xl">
+<div class="glass-panel p-md rounded-lg shadow-sm text-center">
+<span class="text-primary font-display text-[24px] block mb-xs">128</span>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Total Rides</span>
+</div>
+<div class="glass-panel p-md rounded-lg shadow-sm text-center">
+<span class="text-primary font-display text-[24px] block mb-xs">4.9</span>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Rating</span>
+</div>
+</section>
+<!-- Profile Menu List -->
+<section class="space-y-sm">
+<p class="font-label-sm text-label-sm text-outline px-sm mb-sm uppercase tracking-widest">Account Settings</p>
+<!-- Menu Item: Personal Info -->
+<button class="w-full flex items-center justify-between glass-panel p-lg rounded-lg hover:bg-white/90 transition-all active:scale-[0.98] duration-150">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</div>
+<span class="font-body-md text-body-md font-semibold text-on-surface">Personal Info</span>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</button>
+<!-- Menu Item: Payment Methods -->
+<button class="w-full flex items-center justify-between glass-panel p-lg rounded-lg hover:bg-white/90 transition-all active:scale-[0.98] duration-150">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<span class="font-body-md text-body-md font-semibold text-on-surface">Payment Methods</span>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</button>
+<!-- Menu Item: Safety Settings -->
+<button class="w-full flex items-center justify-between glass-panel p-lg rounded-lg hover:bg-white/90 transition-all active:scale-[0.98] duration-150">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+</div>
+<span class="font-body-md text-body-md font-semibold text-on-surface">Safety Settings</span>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</button>
+<p class="font-label-sm text-label-sm text-outline px-sm pt-md mb-sm uppercase tracking-widest">Support &amp; More</p>
+<!-- Menu Item: Support -->
+<button class="w-full flex items-center justify-between glass-panel p-lg rounded-lg hover:bg-white/90 transition-all active:scale-[0.98] duration-150">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</div>
+<span class="font-body-md text-body-md font-semibold text-on-surface">Support</span>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</button>
+<!-- Menu Item: Logout -->
+<button class="w-full flex items-center justify-between glass-panel p-lg rounded-lg hover:bg-red-50/50 transition-all active:scale-[0.98] duration-150">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-error-container flex items-center justify-center text-error">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+</div>
+<span class="font-body-md text-body-md font-semibold text-error">Logout</span>
+</div>
+</button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pt-3 pb-8 bg-white/80 backdrop-blur-2xl rounded-t-[32px] shadow-[0_-10px_40px_rgba(232,93,4,0.12)] border-t border-white/30">
+<a class="flex flex-col items-center justify-center text-slate-400 opacity-70 hover:text-[#E85D04] transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-semibold uppercase tracking-widest mt-1">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 opacity-70 hover:text-[#E85D04] transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-semibold uppercase tracking-widest mt-1">Activity</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 opacity-70 hover:text-[#E85D04] transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-semibold uppercase tracking-widest mt-1">Wallet</span>
+</a>
+<!-- Active Destination: Profile -->
+<a class="flex flex-col items-center justify-center text-[#E85D04] bg-[#FFF0E3] rounded-full px-5 py-2 transform -translate-y-1 transition-transform duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="person" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-bold uppercase tracking-widest mt-1">Profile</span>
+</a>
+</nav>
+
+<style id="wvx-ridenova-override">
+html, body {
+  min-height: 100dvh !important;
+  height: auto !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+html::-webkit-scrollbar, body::-webkit-scrollbar {
+  display: none !important;
+}
+a, button, [role="button"], summary {
+  cursor: pointer;
+}
+</style>
+<script>
+(function() {
+  var SCREEN = "profile_light";
+  var isDriver = SCREEN.indexOf('driver_') === 0;
+  function send(msg) {
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage(msg, '*');
+      }
+    } catch (e) {}
+  }
+  if (SCREEN === 'splash') {
+    document.addEventListener('click', function() {
+      send({ type: 'ridenova-nav', screen: 'home' });
+    });
+  }
+  document.addEventListener('click', function(e) {
+    var link = e.target.closest('a');
+    if (link) {
+      var href = link.getAttribute('href') || '';
+      if (!href || href === '#' || href.indexOf('http') !== 0) {
+        e.preventDefault();
+      }
+    }
+    var ctrl = e.target.closest('a, button, [role="button"], .cursor-pointer');
+    if (!ctrl) {
+      if (SCREEN.indexOf('home_') === 0 && e.target.closest('input, [class*="rounded-full"], [class*="glass"]')) {
+        send({ type: 'ridenova-nav', screen: 'selection' });
+      }
+      return;
+    }
+    var raw = (ctrl.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+    var iconEl = ctrl.querySelector('.material-symbols-outlined');
+    var icon = iconEl ? (iconEl.textContent || '').trim().toLowerCase() : '';
+
+    // Back arrows
+    if (icon === 'arrow_back' || icon === 'west' || raw === 'back') {
+      send({ type: 'ridenova-back' });
+      return;
+    }
+    // Bottom nav routing
+    if (ctrl.closest('nav') || ctrl.closest('footer')) {
+      if (raw.indexOf('home') >= 0 || raw.indexOf('explore') >= 0 || icon === 'home' || icon === 'explore') {
+        send({ type: 'ridenova-nav', screen: isDriver ? 'driver_dash' : 'home' });
+        return;
+      }
+      if (raw.indexOf('activity') >= 0 || raw.indexOf('history') >= 0 || icon === 'dock' || icon === 'receipt_long') {
+        send({ type: 'ridenova-nav', screen: isDriver ? 'driver_earn' : 'history' });
+        return;
+      }
+      if (raw.indexOf('wallet') >= 0 || icon === 'account_balance_wallet') {
+        send({ type: 'ridenova-nav', screen: isDriver ? 'driver_earn' : 'wallet' });
+        return;
+      }
+      if (raw.indexOf('profile') >= 0 || icon === 'person') {
+        send({ type: 'ridenova-nav', screen: isDriver ? 'driver_dash' : 'profile' });
+        return;
+      }
+    }
+
+    // Screen specific primary transitions
+    if (SCREEN === 'login') {
+      if (raw.indexOf('get otp') >= 0 || raw.indexOf('google') >= 0 || raw.indexOf('apple') >= 0 || raw.indexOf('continue') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Signed in as Rider' });
+        send({ type: 'ridenova-nav', screen: 'home' });
+        return;
+      }
+      if (raw.indexOf('driver') >= 0 || raw.indexOf('partner') >= 0) {
+        send({ type: 'ridenova-nav', screen: 'driver_login' });
+        return;
+      }
+    }
+    if (SCREEN.indexOf('home_') === 0) {
+      if (raw.indexOf('now') >= 0 || raw.indexOf('later') >= 0 || raw.indexOf('ether lane') >= 0 || raw.indexOf('nova hq') >= 0 || raw.indexOf('where') >= 0 || raw.indexOf('book') >= 0) {
+        send({ type: 'ridenova-nav', screen: 'selection' });
+        return;
+      }
+    }
+    if (SCREEN.indexOf('selection_') === 0) {
+      if (raw.indexOf('confirm ride') >= 0 || raw.indexOf('book nova') >= 0 || raw.indexOf('select') >= 0) {
+        send({ type: 'ridenova-nav', screen: 'booking' });
+        return;
+      }
+      if (raw.indexOf('personal') >= 0 || raw.indexOf('8492') >= 0) {
+        send({ type: 'ridenova-nav', screen: 'wallet' });
+        return;
+      }
+    }
+    if (SCREEN.indexOf('booking_') === 0) {
+      if (raw.indexOf('cancel') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Ride request cancelled' });
+        send({ type: 'ridenova-nav', screen: 'home' });
+        return;
+      }
+      if (raw.indexOf('modify') >= 0) {
+        send({ type: 'ridenova-nav', screen: 'selection' });
+        return;
+      }
+      send({ type: 'ridenova-nav', screen: 'tracking' });
+      return;
+    }
+    if (SCREEN.indexOf('tracking_') === 0) {
+      if (raw.indexOf('safety') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Safety toolkit: SOS & live trip share ready' });
+        return;
+      }
+      if (raw.indexOf('share') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Live ETA link copied to share' });
+        return;
+      }
+      if (raw.indexOf('call') >= 0 || raw.indexOf('message') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Driver contact sheet opens here' });
+        return;
+      }
+    }
+    if (SCREEN.indexOf('payment_') === 0) {
+      if (raw.indexOf('pay ') >= 0 || raw === 'pay now' || raw.indexOf('pay now') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Fare paid cleanly — trip logged' });
+        send({ type: 'ridenova-nav', screen: 'history' });
+        return;
+      }
+    }
+    if (SCREEN.indexOf('profile_') === 0) {
+      if (raw.indexOf('sign out') >= 0 || raw.indexOf('logout') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Signed out cleanly' });
+        send({ type: 'ridenova-nav', screen: 'login' });
+        return;
+      }
+      if (raw.indexOf('payment') >= 0) {
+        send({ type: 'ridenova-nav', screen: 'payment' });
+        return;
+      }
+    }
+    if (SCREEN === 'driver_login') {
+      if (raw.indexOf('sign in') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Driver partner shift active' });
+        send({ type: 'ridenova-nav', screen: 'driver_dash' });
+        return;
+      }
+    }
+    if (SCREEN === 'driver_dash') {
+      if (raw.indexOf('accept') >= 0) {
+        send({ type: 'ridenova-nav', screen: 'driver_req' });
+        return;
+      }
+      if (raw.indexOf('online') >= 0 || raw.indexOf('offline') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Driver duty status toggled' });
+        return;
+      }
+    }
+    if (SCREEN === 'driver_req') {
+      if (raw.indexOf('accept') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Pickup accepted — starting navigation' });
+        send({ type: 'ridenova-nav', screen: 'driver_nav' });
+        return;
+      }
+      if (raw.indexOf('reject') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Request passed' });
+        send({ type: 'ridenova-nav', screen: 'driver_dash' });
+        return;
+      }
+    }
+    if (SCREEN === 'driver_nav') {
+      if (raw.indexOf('end trip') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Trip completed — earnings updated' });
+        send({ type: 'ridenova-nav', screen: 'driver_earn' });
+        return;
+      }
+    }
+    if (SCREEN === 'driver_earn') {
+      if (raw.indexOf('withdraw') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Instant payout scheduled (sample)' });
+        return;
+      }
+    }
+
+    // Generic fallback toast for non-navigating buttons
+    var label = raw.replace(icon, '').trim();
+    if (label && label.length < 36) {
+      send({ type: 'ridenova-toast', message: label.charAt(0).toUpperCase() + label.slice(1) });
+    }
+  });
+})();
+</script>
+
+</body></html>

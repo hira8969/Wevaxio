@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .map-gradient-overlay {
+            background: linear-gradient(to bottom, rgba(19, 19, 21, 0.8) 0%, rgba(19, 19, 21, 0) 20%, rgba(19, 19, 21, 0) 70%, rgba(19, 19, 21, 1) 100%);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-container": "#191919",
+                      "surface": "#131315",
+                      "surface-container-lowest": "#0e0e10",
+                      "on-background": "#e5e1e4",
+                      "on-tertiary": "#191919",
+                      "outline-variant": "#424754",
+                      "primary": "#FFB77A",
+                      "primary-fixed": "#FFD0A8",
+                      "surface-variant": "#353437",
+                      "surface-bright": "#39393b",
+                      "inverse-primary": "#E85D04",
+                      "surface-container-low": "#1c1b1d",
+                      "on-tertiary-fixed": "#191919",
+                      "on-tertiary-fixed-variant": "#191919",
+                      "on-secondary-fixed-variant": "#E85D04",
+                      "secondary-fixed": "#FFD0A8",
+                      "on-primary-fixed-variant": "#E85D04",
+                      "tertiary-fixed-dim": "#FF7518",
+                      "surface-container-highest": "#353437",
+                      "error": "#ffb4ab",
+                      "surface-container-high": "#2a2a2c",
+                      "tertiary-container": "#E85D04",
+                      "secondary-container": "#E85D04",
+                      "secondary": "#FFD0A8",
+                      "on-primary-container": "#191919",
+                      "inverse-on-surface": "#313032",
+                      "tertiary": "#FF7518",
+                      "primary-fixed-dim": "#FFB77A",
+                      "on-secondary-fixed": "#191919",
+                      "on-primary-fixed": "#191919",
+                      "on-surface": "#e5e1e4",
+                      "surface-container": "#201f21",
+                      "surface-dim": "#131315",
+                      "on-surface-variant": "#66615D",
+                      "on-secondary": "#E85D04",
+                      "inverse-surface": "#e5e1e4",
+                      "background": "#131315",
+                      "on-error-container": "#ffdad6",
+                      "error-container": "#93000a",
+                      "outline": "#8c909f",
+                      "surface-tint": "#FFB77A",
+                      "on-secondary-container": "#FFB77A",
+                      "on-primary": "#191919",
+                      "on-error": "#690005",
+                      "secondary-fixed-dim": "#FFD0A8",
+                      "tertiary-fixed": "#FFB77A"
+              },
+              "borderRadius": {
+                      "DEFAULT": "1rem",
+                      "lg": "2rem",
+                      "xl": "3rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "64px",
+                      "gutter": "16px",
+                      "xs": "4px",
+                      "base": "8px",
+                      "lg": "48px",
+                      "md": "24px",
+                      "container-margin": "20px",
+                      "sm": "12px"
+              },
+              "fontFamily": {
+                      "h2": ["Space Grotesk"],
+                      "display": ["Space Grotesk"],
+                      "body-lg": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "h1": ["Space Grotesk"],
+                      "body-md": ["Inter"]
+              },
+              "fontSize": {
+                      "h2": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "h1": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  
+<style id="wevaxio-light-theme">
+:root,html,body{color-scheme:light!important}
+html,body{background:#F7F5F2!important;color:#191919!important}
+body.bg-surface,body.bg-surface-bright,body.bg-surface-container-lowest,body [class~="bg-surface"],body [class~="bg-surface-bright"],body [class~="bg-surface-container-lowest"]{background-color:#FFFFFF!important;background-image:none!important}
+body.bg-background,body.bg-surface-dim,body.bg-surface-container-low,body.bg-surface-variant,body [class~="bg-background"],body [class~="bg-surface-dim"],body [class~="bg-surface-container-low"],body [class~="bg-surface-variant"]{background-color:#F7F5F2!important;background-image:none!important}
+body.bg-surface-container,body.bg-surface-container-high,body.bg-surface-container-highest,body [class~="bg-surface-container"],body [class~="bg-surface-container-high"],body [class~="bg-surface-container-highest"]{background-color:#F1EFEC!important;background-image:none!important}
+body [class*="bg-zinc-950"],body [class*="bg-zinc-900"],body [class*="bg-zinc-800"],body [class*="bg-slate-950"],body [class*="bg-slate-900"],body [class*="bg-slate-800"],body [class*="bg-gray-950"],body [class*="bg-gray-900"],body [class*="bg-gray-800"],body [class*="bg-neutral-950"],body [class*="bg-neutral-900"],body [class*="bg-neutral-800"],body [class*="bg-stone-950"],body [class*="bg-stone-900"],body [class*="bg-black"],body [class*="bg-[#0"],body [class*="bg-[#1"],body [class*="bg-[#2"]{background-color:#FFFFFF!important;background-image:none!important;color:#191919!important}
+body [class*="bg-primary"]{background-color:#E85D04!important;background-image:none!important}
+body [class*="bg-primary/"]{background-color:#FFF0E3!important}
+body [class*="bg-secondary"],body [class*="bg-tertiary"]{background-color:#FFF0E3!important;background-image:none!important}
+body [class*="text-primary"]{color:#E85D04!important}
+body [class*="text-secondary"],body [class*="text-tertiary"]{color:#66615D!important}
+body [class*="text-white"],body [class*="text-on-"]{color:#191919!important}
+body [class*="bg-[#E85D04]"][class*="text-white"],body [class*="bg-[#FF6A00]"][class*="text-white"],body [class*="bg-[#FF7518]"][class*="text-white"],body [class*="bg-primary"][class*="text-on-primary"]{color:#FFFFFF!important}
+body [class*="bg-gradient"]{background-image:linear-gradient(115deg,#FFF0E3,#FFFFFF)!important}
+body [class*="bg-gradient"][class*="text-white"],body [class*="bg-gradient"][class*="text-on-primary"]{background-image:linear-gradient(115deg,#E85D04,#FF6A00)!important;color:#FFFFFF!important}
+body [class*="border-white"],body [class*="border-zinc-"],body [class*="border-slate-"],body [class*="border-gray-"],body [class*="border-neutral-"],body [class*="border-stone-"]{border-color:#EAE5DF!important}
+body [class*="shadow-["]{box-shadow:0 12px 30px rgba(25,25,25,.1)!important}
+.glass-panel,.glass-pane{background:#FFFFFF!important;border-color:#EAE5DF!important;color:#191919!important;box-shadow:0 12px 30px rgba(25,25,25,.08)!important;backdrop-filter:none!important}
+.aurora-bg{background:radial-gradient(circle at 20% 20%,rgba(255,145,77,.12),transparent 55%),#F7F5F2!important}
+.map-gradient-overlay{background:linear-gradient(to bottom,rgba(255,240,227,.82),transparent 30%,transparent 70%,rgba(255,240,227,.9))!important}
+.gradient-button,.btn-gradient{background:linear-gradient(115deg,#E85D04,#FF6A00)!important;color:#FFFFFF!important}
+</style>
+</head>
+<body class="bg-surface font-body-md text-on-surface overflow-hidden">
+<!-- Top Navigation Anchor (Shared Component Mapping) -->
+<header class="fixed top-0 w-full z-50 bg-white backdrop-blur-2xl border-b border-white/10 shadow-2xl shadow-[0_12px_30px_rgba(25,25,25,0.1)] flex justify-between items-center px-6 py-4">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 duration-200 hover:bg-white/5 transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined text-[#E85D04]">arrow_back</span>
+</button>
+<h1 class="font-display text-h2 text-[#E85D04] font-black uppercase tracking-widest">RideNova</h1>
+</div>
+<div class="flex items-center gap-3 bg-white/5 px-4 py-2 rounded-full border border-white/10">
+<div class="w-2 h-2 rounded-full bg-[#FFF0E3] animate-pulse"></div>
+<span class="font-label-sm uppercase tracking-wider text-[#E85D04]">Live Tracking</span>
+</div>
+</header>
+<!-- Main Map Canvas -->
+<main class="relative h-screen w-full bg-surface-container-lowest">
+<!-- Mock Map Background -->
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full grayscale brightness-[0.4] contrast-[1.2]" data-location="San Francisco Downtown" style="">
+<img class="w-full h-full object-cover" data-alt="A cinematic top-down aerial view of a futuristic city grid at night, with neon blue and deep purple light trails illuminating the streets. The architecture is minimalist and high-tech, fitting a prestigious prestige-tech aesthetic. The scene is shrouded in deep charcoal shadows with soft ethereal glows emanating from the intersections, creating a sense of sophisticated, high-speed movement and professional reliability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBnm8mQS6TPxde8XLP3w93pHOIrPuYhu7kB9LVXz9JOK8H2tsfO6swAngtMUHDHbzn0l9DlAl9TbZwDT_R3lyHU6ugiIO9lFYF-EuOegfaMmkp70R7ieKwkqEl83iOCb_uMKt3kgHm_OfzRKO_3k1C5RqsHYVwWqS-gqCEAqMpCytHtXqBCp_jnFlrJKwRTidymYFJHfoEAqn9gsOUAKgq-xU-U9gq13TntheubaOPM3enT0H3M1rhqSPtr0PO3ttdtoArqoEVGp05"/>
+</div>
+<div class="absolute inset-0 map-gradient-overlay pointer-events-none"></div>
+</div>
+<!-- Dynamic Map Markers -->
+<div class="absolute inset-0 z-10 pointer-events-none">
+<!-- User Destination Pin -->
+<div class="absolute top-[40%] left-[45%] flex flex-col items-center">
+<div class="relative">
+<div class="absolute inset-0 rounded-full bg-[#FFF0E3] scale-[3] animate-ping"></div>
+<div class="w-10 h-10 rounded-full bg-[#FFF0E3] flex items-center justify-center border-4 border-zinc-950 shadow-[0_0_20px_rgba(232,93,4,0.12)]">
+<span class="material-symbols-outlined text-white text-sm" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+</div>
+<div class="mt-2 glass-panel px-3 py-1 rounded-full">
+<span class="font-label-sm text-[#E85D04]">Pick up point</span>
+</div>
+</div>
+<!-- Driver Path (Visual Line) -->
+<svg class="absolute inset-0 w-full h-full opacity-40" viewbox="0 0 1000 1000">
+<path d="M 550 700 Q 580 600, 470 420" fill="none" stroke="url(#line-gradient)" stroke-dasharray="10 15" stroke-width="4"></path>
+<defs>
+<lineargradient id="line-gradient" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:#FF7518;stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:#E85D04;stop-opacity:1"></stop>
+</lineargradient>
+</defs>
+</svg>
+<!-- Driver Car Marker -->
+<div class="absolute top-[68%] left-[53%] transform -rotate-12">
+<div class="relative">
+<div class="absolute -inset-4 bg-tertiary/20 blur-xl rounded-full"></div>
+<div class="glass-panel p-2 rounded-xl flex items-center justify-center border border-tertiary/30">
+<span class="material-symbols-outlined text-tertiary text-3xl" style="font-variation-settings: 'FILL' 1;">directions_car</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating UI Layers -->
+<div class="absolute bottom-0 left-0 w-full z-30 p-container-margin md:p-lg">
+<div class="max-w-2xl mx-auto space-y-md">
+<!-- ETA Notification -->
+<div class="glass-panel rounded-lg p-md flex items-center justify-between shadow-2xl border-t border-l border-white/20">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-tertiary/10 flex items-center justify-center border border-tertiary/20">
+<span class="material-symbols-outlined text-tertiary">timer</span>
+</div>
+<div>
+<p class="font-label-sm text-zinc-400 uppercase tracking-widest">Arriving in</p>
+<h2 class="font-display text-h1 text-white">4 min <span class="text-tertiary text-h2">2.4 km</span></h2>
+</div>
+</div>
+<div class="hidden md:block">
+<p class="text-right font-label-sm text-zinc-400">STATUS</p>
+<p class="text-tertiary font-bold">In Transit</p>
+</div>
+</div>
+<!-- Driver & Ride Details Card -->
+<div class="glass-panel rounded-lg overflow-hidden shadow-2xl border-t border-l border-white/20">
+<div class="p-md flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="relative">
+<img class="w-16 h-16 rounded-full object-cover border-2 border-[#FFD0A8]" data-alt="A professional studio headshot of a friendly-looking middle-aged male driver with a warm smile. The lighting is crisp and modern with a slight blue rim light that matches the RideNova prestige-tech aesthetic. The background is a soft, dark charcoal blur that keeps the focus entirely on his trustworthy and professional expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEEMw6B9BnrunkmPLZRo4YY-gQfej9_fkThQkNo-BgbTTRlSXXeWoSohnT8iqrkKO1zTQZJ_PL33Wn4WTI4sAkmLtBOHWUSmmXbniYvEBmZZFiHw1Ey-WwwmDvu5iHElFZT3NE6_jAX8sA4bnn0IWwjiB4o36Mni1QPgm52zHaKD9SZ20i7w_NmR8TbQy0joemnhBjMn15FdPfV-tDeLD2qjFky_dpK1GiMhanKtAxSbAOn--uzZ-O4lag6QM61x8V-BY-KbX54ShR"/>
+<div class="absolute -bottom-1 -right-1 bg-[#FFF0E3] text-white rounded-full px-2 py-0.5 text-[10px] font-bold border-2 border-zinc-950">
+                                    PRO
+                                </div>
+</div>
+<div>
+<h3 class="font-h2 text-white">Marcus Sterling</h3>
+<div class="flex items-center gap-2 mt-1">
+<div class="flex items-center text-yellow-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm ml-1">4.98</span>
+</div>
+<span class="w-1 h-1 rounded-full bg-zinc-600"></span>
+<span class="font-label-sm text-zinc-400 uppercase">1,240 trips</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-display text-h2 text-white tracking-tight">SDX-924</div>
+<p class="font-label-sm text-zinc-400 uppercase">Tesla Model S • Blue</p>
+</div>
+</div>
+<!-- Action Tray -->
+<div class="grid grid-cols-2 gap-px bg-white/10 border-t border-white/10">
+<button class="bg-white hover:bg-white/5 py-5 flex items-center justify-center gap-3 transition-all active:scale-95 duration-200 group">
+<span class="material-symbols-outlined text-[#E85D04] group-hover:scale-110 transition-transform">chat_bubble</span>
+<span class="font-label-sm uppercase tracking-widest text-on-surface">Message</span>
+</button>
+<button class="bg-white hover:bg-white/5 py-5 flex items-center justify-center gap-3 transition-all active:scale-95 duration-200 group">
+<span class="material-symbols-outlined text-tertiary group-hover:scale-110 transition-transform">call</span>
+<span class="font-label-sm uppercase tracking-widest text-on-surface">Call Driver</span>
+</button>
+</div>
+</div>
+<!-- Footer Safety Quick Actions -->
+<div class="flex items-center justify-between px-4">
+<button class="flex items-center gap-2 text-zinc-500 hover:text-error transition-colors">
+<span class="material-symbols-outlined text-sm">shield_with_heart</span>
+<span class="font-label-sm uppercase tracking-tighter">Safety Toolkit</span>
+</button>
+<button class="flex items-center gap-2 text-zinc-500 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-sm">share</span>
+<span class="font-label-sm uppercase tracking-tighter">Share Trip</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Side Control Panel -->
+<div class="fixed right-6 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col gap-4">
+<button class="glass-panel w-12 h-12 rounded-full flex items-center justify-center text-on-surface hover:text-[#E85D04] transition-all border border-white/10 shadow-xl">
+<span class="material-symbols-outlined">my_location</span>
+</button>
+<button class="glass-panel w-12 h-12 rounded-full flex items-center justify-center text-on-surface hover:text-[#E85D04] transition-all border border-white/10 shadow-xl">
+<span class="material-symbols-outlined">layers</span>
+</button>
+<div class="w-12 h-px bg-white/10 my-2"></div>
+<button class="glass-panel w-12 h-12 rounded-full flex items-center justify-center text-on-surface hover:text-[#E85D04] transition-all border border-white/10 shadow-xl">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="glass-panel w-12 h-12 rounded-full flex items-center justify-center text-on-surface hover:text-[#E85D04] transition-all border border-white/10 shadow-xl">
+<span class="material-symbols-outlined">remove</span>
+</button>
+</div>
+</main>
+<!-- Navigation Drawer Suppression: Hidden as this is a focused task screen -->
+<!-- BottomNavBar Suppression: Hidden as this is a focused task screen -->
+
+<style id="wvx-ridenova-override">
+html, body {
+  min-height: 100dvh !important;
+  height: auto !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+html::-webkit-scrollbar, body::-webkit-scrollbar {
+  display: none !important;
+}
+a, button, [role="button"], summary {
+  cursor: pointer;
+}
+</style>
+<script>
+(function() {
+  var SCREEN = "tracking_dark";
+  var isDriver = SCREEN.indexOf('driver_') === 0;
+  function send(msg) {
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage(msg, '*');
+      }
+    } catch (e) {}
+  }
+  if (SCREEN === 'splash') {
+    document.addEventListener('click', function() {
+      send({ type: 'ridenova-nav', screen: 'home' });
+    });
+  }
+  document.addEventListener('click', function(e) {
+    var link = e.target.closest('a');
+    if (link) {
+      var href = link.getAttribute('href') || '';
+      if (!href || href === '#' || href.indexOf('http') !== 0) {
+        e.preventDefault();
+      }
+    }
+    var ctrl = e.target.closest('a, button, [role="button"], .cursor-pointer');
+    if (!ctrl) {
+      if (SCREEN.indexOf('home_') === 0 && e.target.closest('input, [class*="rounded-full"], [class*="glass"]')) {
+        send({ type: 'ridenova-nav', screen: 'selection' });
+      }
+      return;
+    }
+    var raw = (ctrl.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+    var iconEl = ctrl.querySelector('.material-symbols-outlined');
+    var icon = iconEl ? (iconEl.textContent || '').trim().toLowerCase() : '';
+
+    // Back arrows
+    if (icon === 'arrow_back' || icon === 'west' || raw === 'back') {
+      send({ type: 'ridenova-back' });
+      return;
+    }
+    // Bottom nav routing
+    if (ctrl.closest('nav') || ctrl.closest('footer')) {
+      if (raw.indexOf('home') >= 0 || raw.indexOf('explore') >= 0 || icon === 'home' || icon === 'explore') {
+        send({ type: 'ridenova-nav', screen: isDriver ? 'driver_dash' : 'home' });
+        return;
+      }
+      if (raw.indexOf('activity') >= 0 || raw.indexOf('history') >= 0 || icon === 'dock' || icon === 'receipt_long') {
+        send({ type: 'ridenova-nav', screen: isDriver ? 'driver_earn' : 'history' });
+        return;
+      }
+      if (raw.indexOf('wallet') >= 0 || icon === 'account_balance_wallet') {
+        send({ type: 'ridenova-nav', screen: isDriver ? 'driver_earn' : 'wallet' });
+        return;
+      }
+      if (raw.indexOf('profile') >= 0 || icon === 'person') {
+        send({ type: 'ridenova-nav', screen: isDriver ? 'driver_dash' : 'profile' });
+        return;
+      }
+    }
+
+    // Screen specific primary transitions
+    if (SCREEN === 'login') {
+      if (raw.indexOf('get otp') >= 0 || raw.indexOf('google') >= 0 || raw.indexOf('apple') >= 0 || raw.indexOf('continue') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Signed in as Rider' });
+        send({ type: 'ridenova-nav', screen: 'home' });
+        return;
+      }
+      if (raw.indexOf('driver') >= 0 || raw.indexOf('partner') >= 0) {
+        send({ type: 'ridenova-nav', screen: 'driver_login' });
+        return;
+      }
+    }
+    if (SCREEN.indexOf('home_') === 0) {
+      if (raw.indexOf('now') >= 0 || raw.indexOf('later') >= 0 || raw.indexOf('ether lane') >= 0 || raw.indexOf('nova hq') >= 0 || raw.indexOf('where') >= 0 || raw.indexOf('book') >= 0) {
+        send({ type: 'ridenova-nav', screen: 'selection' });
+        return;
+      }
+    }
+    if (SCREEN.indexOf('selection_') === 0) {
+      if (raw.indexOf('confirm ride') >= 0 || raw.indexOf('book nova') >= 0 || raw.indexOf('select') >= 0) {
+        send({ type: 'ridenova-nav', screen: 'booking' });
+        return;
+      }
+      if (raw.indexOf('personal') >= 0 || raw.indexOf('8492') >= 0) {
+        send({ type: 'ridenova-nav', screen: 'wallet' });
+        return;
+      }
+    }
+    if (SCREEN.indexOf('booking_') === 0) {
+      if (raw.indexOf('cancel') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Ride request cancelled' });
+        send({ type: 'ridenova-nav', screen: 'home' });
+        return;
+      }
+      if (raw.indexOf('modify') >= 0) {
+        send({ type: 'ridenova-nav', screen: 'selection' });
+        return;
+      }
+      send({ type: 'ridenova-nav', screen: 'tracking' });
+      return;
+    }
+    if (SCREEN.indexOf('tracking_') === 0) {
+      if (raw.indexOf('safety') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Safety toolkit: SOS & live trip share ready' });
+        return;
+      }
+      if (raw.indexOf('share') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Live ETA link copied to share' });
+        return;
+      }
+      if (raw.indexOf('call') >= 0 || raw.indexOf('message') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Driver contact sheet opens here' });
+        return;
+      }
+    }
+    if (SCREEN.indexOf('payment_') === 0) {
+      if (raw.indexOf('pay ') >= 0 || raw === 'pay now' || raw.indexOf('pay now') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Fare paid cleanly — trip logged' });
+        send({ type: 'ridenova-nav', screen: 'history' });
+        return;
+      }
+    }
+    if (SCREEN.indexOf('profile_') === 0) {
+      if (raw.indexOf('sign out') >= 0 || raw.indexOf('logout') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Signed out cleanly' });
+        send({ type: 'ridenova-nav', screen: 'login' });
+        return;
+      }
+      if (raw.indexOf('payment') >= 0) {
+        send({ type: 'ridenova-nav', screen: 'payment' });
+        return;
+      }
+    }
+    if (SCREEN === 'driver_login') {
+      if (raw.indexOf('sign in') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Driver partner shift active' });
+        send({ type: 'ridenova-nav', screen: 'driver_dash' });
+        return;
+      }
+    }
+    if (SCREEN === 'driver_dash') {
+      if (raw.indexOf('accept') >= 0) {
+        send({ type: 'ridenova-nav', screen: 'driver_req' });
+        return;
+      }
+      if (raw.indexOf('online') >= 0 || raw.indexOf('offline') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Driver duty status toggled' });
+        return;
+      }
+    }
+    if (SCREEN === 'driver_req') {
+      if (raw.indexOf('accept') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Pickup accepted — starting navigation' });
+        send({ type: 'ridenova-nav', screen: 'driver_nav' });
+        return;
+      }
+      if (raw.indexOf('reject') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Request passed' });
+        send({ type: 'ridenova-nav', screen: 'driver_dash' });
+        return;
+      }
+    }
+    if (SCREEN === 'driver_nav') {
+      if (raw.indexOf('end trip') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Trip completed — earnings updated' });
+        send({ type: 'ridenova-nav', screen: 'driver_earn' });
+        return;
+      }
+    }
+    if (SCREEN === 'driver_earn') {
+      if (raw.indexOf('withdraw') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Instant payout scheduled (sample)' });
+        return;
+      }
+    }
+
+    // Generic fallback toast for non-navigating buttons
+    var label = raw.replace(icon, '').trim();
+    if (label && label.length < 36) {
+      send({ type: 'ridenova-toast', message: label.charAt(0).toUpperCase() + label.slice(1) });
+    }
+  });
+})();
+</script>
+
+</body></html>

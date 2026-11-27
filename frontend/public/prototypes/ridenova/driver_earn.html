@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {theme: {
+          extend: {
+            "colors": {
+                "on-tertiary-container": "#191919",
+                "surface": "#131315",
+                "surface-container-lowest": "#0e0e10",
+                "on-background": "#e5e1e4",
+                "on-tertiary": "#191919",
+                "outline-variant": "#424754",
+                "primary": "#FFB77A",
+                "primary-fixed": "#FFD0A8",
+                "surface-variant": "#353437",
+                "surface-bright": "#39393b",
+                "inverse-primary": "#E85D04",
+                "surface-container-low": "#1c1b1d",
+                "on-tertiary-fixed": "#191919",
+                "primary-container": "#FF7518",
+                "on-tertiary-fixed-variant": "#191919",
+                "on-secondary-fixed-variant": "#E85D04",
+                "secondary-fixed": "#FFD0A8",
+                "on-primary-fixed-variant": "#E85D04",
+                "tertiary-fixed-dim": "#FF7518",
+                "surface-container-highest": "#353437",
+                "error": "#ffb4ab",
+                "surface-container-high": "#2a2a2c",
+                "tertiary-container": "#E85D04",
+                "secondary-container": "#E85D04",
+                "secondary": "#FFD0A8",
+                "on-primary-container": "#191919",
+                "inverse-on-surface": "#313032",
+                "tertiary": "#FF7518",
+                "primary-fixed-dim": "#FFB77A",
+                "on-secondary-fixed": "#191919",
+                "on-primary-fixed": "#191919",
+                "on-surface": "#e5e1e4",
+                "surface-container": "#201f21",
+                "surface-dim": "#131315",
+                "on-surface-variant": "#66615D",
+                "on-secondary": "#E85D04",
+                "inverse-surface": "#e5e1e4",
+                "background": "#131315",
+                "on-error-container": "#ffdad6",
+                "error-container": "#93000a",
+                "outline": "#8c909f",
+                "surface-tint": "#FFB77A",
+                "on-secondary-container": "#FFB77A",
+                "on-primary": "#191919",
+                "on-error": "#690005",
+                "secondary-fixed-dim": "#FFD0A8",
+                "tertiary-fixed": "#FFB77A"
+            },
+            "borderRadius": {
+                "DEFAULT": "1rem",
+                "lg": "2rem",
+                "xl": "3rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "xl": "64px",
+                "gutter": "16px",
+                "xs": "4px",
+                "base": "8px",
+                "lg": "48px",
+                "md": "24px",
+                "container-margin": "20px",
+                "sm": "12px"
+            },
+            "fontFamily": {
+                "h2": ["Space Grotesk"],
+                "display": ["Space Grotesk"],
+                "body-lg": ["Inter"],
+                "label-sm": ["Inter"],
+                "h1": ["Space Grotesk"],
+                "body-md": ["Inter"]
+            },
+            "fontSize": {
+                "h2": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                "display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                "h1": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(40px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .chart-bar {
+            transition: height 1s ease-in-out;
+        }
+        body {
+            background-color: #050505;
+            color: #e5e1e4;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  
+<style id="wevaxio-light-theme">
+:root,html,body{color-scheme:light!important}
+html,body{background:#F7F5F2!important;color:#191919!important}
+body.bg-surface,body.bg-surface-bright,body.bg-surface-container-lowest,body [class~="bg-surface"],body [class~="bg-surface-bright"],body [class~="bg-surface-container-lowest"]{background-color:#FFFFFF!important;background-image:none!important}
+body.bg-background,body.bg-surface-dim,body.bg-surface-container-low,body.bg-surface-variant,body [class~="bg-background"],body [class~="bg-surface-dim"],body [class~="bg-surface-container-low"],body [class~="bg-surface-variant"]{background-color:#F7F5F2!important;background-image:none!important}
+body.bg-surface-container,body.bg-surface-container-high,body.bg-surface-container-highest,body [class~="bg-surface-container"],body [class~="bg-surface-container-high"],body [class~="bg-surface-container-highest"]{background-color:#F1EFEC!important;background-image:none!important}
+body [class*="bg-zinc-950"],body [class*="bg-zinc-900"],body [class*="bg-zinc-800"],body [class*="bg-slate-950"],body [class*="bg-slate-900"],body [class*="bg-slate-800"],body [class*="bg-gray-950"],body [class*="bg-gray-900"],body [class*="bg-gray-800"],body [class*="bg-neutral-950"],body [class*="bg-neutral-900"],body [class*="bg-neutral-800"],body [class*="bg-stone-950"],body [class*="bg-stone-900"],body [class*="bg-black"],body [class*="bg-[#0"],body [class*="bg-[#1"],body [class*="bg-[#2"]{background-color:#FFFFFF!important;background-image:none!important;color:#191919!important}
+body [class*="bg-primary"]{background-color:#E85D04!important;background-image:none!important}
+body [class*="bg-primary/"]{background-color:#FFF0E3!important}
+body [class*="bg-secondary"],body [class*="bg-tertiary"]{background-color:#FFF0E3!important;background-image:none!important}
+body [class*="text-primary"]{color:#E85D04!important}
+body [class*="text-secondary"],body [class*="text-tertiary"]{color:#66615D!important}
+body [class*="text-white"],body [class*="text-on-"]{color:#191919!important}
+body [class*="bg-[#E85D04]"][class*="text-white"],body [class*="bg-[#FF6A00]"][class*="text-white"],body [class*="bg-[#FF7518]"][class*="text-white"],body [class*="bg-primary"][class*="text-on-primary"]{color:#FFFFFF!important}
+body [class*="bg-gradient"]{background-image:linear-gradient(115deg,#FFF0E3,#FFFFFF)!important}
+body [class*="bg-gradient"][class*="text-white"],body [class*="bg-gradient"][class*="text-on-primary"]{background-image:linear-gradient(115deg,#E85D04,#FF6A00)!important;color:#FFFFFF!important}
+body [class*="border-white"],body [class*="border-zinc-"],body [class*="border-slate-"],body [class*="border-gray-"],body [class*="border-neutral-"],body [class*="border-stone-"]{border-color:#EAE5DF!important}
+body [class*="shadow-["]{box-shadow:0 12px 30px rgba(25,25,25,.1)!important}
+.glass-panel,.glass-pane{background:#FFFFFF!important;border-color:#EAE5DF!important;color:#191919!important;box-shadow:0 12px 30px rgba(25,25,25,.08)!important;backdrop-filter:none!important}
+.aurora-bg{background:radial-gradient(circle at 20% 20%,rgba(255,145,77,.12),transparent 55%),#F7F5F2!important}
+.map-gradient-overlay{background:linear-gradient(to bottom,rgba(255,240,227,.82),transparent 30%,transparent 70%,rgba(255,240,227,.9))!important}
+.gradient-button,.btn-gradient{background:linear-gradient(115deg,#E85D04,#FF6A00)!important;color:#FFFFFF!important}
+</style>
+</head>
+<body class="font-body-md selection:bg-primary/30">
+<!-- TopAppBar -->
+<header class="bg-white backdrop-blur-2xl fixed top-0 w-full z-50 border-b border-white/10 shadow-2xl shadow-[0_12px_30px_rgba(25,25,25,0.1)] flex justify-between items-center px-6 py-4">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-[#E85D04] hover:bg-white/5 transition-colors active:scale-95 duration-200 p-2 rounded-full">menu</button>
+<h1 class="text-xl font-black text-[#E85D04] uppercase tracking-widest font-['Space_Grotesk']">RideNova</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex gap-6 mr-6">
+<a class="font-['Space_Grotesk'] font-bold tracking-tight text-[#E85D04]" href="#">Home</a>
+<a class="font-['Space_Grotesk'] font-bold tracking-tight text-zinc-400 hover:bg-white/5 transition-colors" href="#">Activity</a>
+<a class="font-['Space_Grotesk'] font-bold tracking-tight text-zinc-400 hover:bg-white/5 transition-colors" href="#">Wallet</a>
+</div>
+<img alt="user_profile_avatar" class="w-10 h-10 rounded-full border-2 border-[#FFD0A8] object-cover" data-alt="A professional headshot of a smiling male driver in his late 30s, featuring sharp focus and warm cinematic lighting. He has a clean-shaven face and is wearing a premium dark polo shirt. The background is a soft-focus urban setting at dusk with blue and purple bokeh lights, reflecting the high-end RideNova brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAxA3U0cCoauCV9kzKS5bsHJqc19zEWQqSyv0FTf-FS05bCr904fg2mPuFfmsl8aGxv7VycWFT0uemJglgsVwwGALNHYZu-eoMpYjneF_zS3ixJ33KIeP20gXjX-7KeIVUxaPfVVHTu09yJW0RG4JMqdrT8rgPZSeqzKnoS_1LHReJbuWqmIN8pMeFyVWpiQtacm_RRKW_tFFSwPyBn-idhxJJ56lV39XbPgjawuxZgSSrshpsfV8-FQMpjg6_13ZLtyDJBEbgA0vw"/>
+</div>
+</header>
+<main class="pt-24 pb-32 px-gutter md:px-xl max-w-7xl mx-auto space-y-md">
+<!-- Hero Earnings Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-md">
+<div class="lg:col-span-2 glass-card rounded-lg p-md flex flex-col justify-between min-h-[240px] relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-[#FFF0E3] blur-[100px] -mr-32 -mt-32"></div>
+<div>
+<p class="font-label-sm text-zinc-400 uppercase tracking-widest mb-xs">Available Balance</p>
+<h2 class="font-display text-primary">$2,845.50</h2>
+<p class="text-tertiary font-h2 mt-base flex items-center gap-2">
+<span class="material-symbols-outlined">trending_up</span>
+                        +12.4% <span class="text-zinc-500 text-body-md font-normal">from last week</span>
+</p>
+</div>
+<div class="flex gap-sm mt-md">
+<button class="bg-primary text-on-primary font-h2 px-md py-sm rounded-full flex items-center gap-2 hover:shadow-[0_0_20px_rgba(255, 183, 122, 0.4)] transition-all active:scale-95">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+                        Withdraw
+                    </button>
+<button class="bg-white/5 border border-white/10 text-on-surface font-h2 px-md py-sm rounded-full hover:bg-white/10 transition-all">
+                        Details
+                    </button>
+</div>
+</div>
+<!-- Quick Stats Bento -->
+<div class="grid grid-cols-2 gap-sm">
+<div class="glass-card rounded-lg p-md flex flex-col justify-center items-center text-center">
+<span class="material-symbols-outlined text-tertiary text-3xl mb-base">speed</span>
+<p class="font-label-sm text-zinc-500">Total Trips</p>
+<p class="font-h1 text-on-surface">142</p>
+</div>
+<div class="glass-card rounded-lg p-md flex flex-col justify-center items-center text-center">
+<span class="material-symbols-outlined text-primary text-3xl mb-base">star</span>
+<p class="font-label-sm text-zinc-500">Rating</p>
+<p class="font-h1 text-on-surface">4.98</p>
+</div>
+<div class="glass-card rounded-lg p-md flex flex-col justify-center items-center text-center">
+<span class="material-symbols-outlined text-secondary text-3xl mb-base">schedule</span>
+<p class="font-label-sm text-zinc-500">Online Hrs</p>
+<p class="font-h1 text-on-surface">38.5</p>
+</div>
+<div class="glass-card rounded-lg p-md flex flex-col justify-center items-center text-center">
+<span class="material-symbols-outlined text-error text-3xl mb-base">electric_car</span>
+<p class="font-label-sm text-zinc-500">Efficiency</p>
+<p class="font-h1 text-on-surface">94%</p>
+</div>
+</div>
+</div>
+<!-- Weekly Performance Chart -->
+<section class="glass-card rounded-lg p-md">
+<div class="flex justify-between items-end mb-xl">
+<div>
+<h3 class="font-h2 text-on-surface">Weekly Earnings</h3>
+<p class="text-zinc-500 font-body-md">Revenue breakdown for Oct 23 - Oct 29</p>
+</div>
+<div class="flex gap-xs">
+<span class="w-3 h-3 rounded-full bg-primary inline-block"></span>
+<span class="font-label-sm text-zinc-400">Net Income</span>
+</div>
+</div>
+<div class="flex items-end justify-between h-64 px-4 relative">
+<!-- Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none border-b border-white/5 py-2">
+<div class="border-t border-white/5 w-full"></div>
+<div class="border-t border-white/5 w-full"></div>
+<div class="border-t border-white/5 w-full"></div>
+</div>
+<!-- Bars -->
+<div class="flex flex-col items-center gap-base z-10 w-full group">
+<div class="w-full max-w-[40px] bg-white/5 hover:bg-primary/20 rounded-t-full h-32 chart-bar relative transition-all duration-500">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-surface-container text-primary font-label-sm px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">$320</div>
+</div>
+<span class="font-label-sm text-zinc-500">Mon</span>
+</div>
+<div class="flex flex-col items-center gap-base z-10 w-full group">
+<div class="w-full max-w-[40px] bg-white/5 hover:bg-primary/20 rounded-t-full h-48 chart-bar relative transition-all duration-500">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-surface-container text-primary font-label-sm px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">$480</div>
+</div>
+<span class="font-label-sm text-zinc-500">Tue</span>
+</div>
+<div class="flex flex-col items-center gap-base z-10 w-full group">
+<div class="w-full max-w-[40px] bg-primary/80 hover:bg-primary rounded-t-full h-56 chart-bar relative transition-all duration-500 shadow-[0_0_20px_rgba(255, 183, 122, 0.2)]">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-surface-container text-primary font-label-sm px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">$520</div>
+</div>
+<span class="font-label-sm text-primary">Wed</span>
+</div>
+<div class="flex flex-col items-center gap-base z-10 w-full group">
+<div class="w-full max-w-[40px] bg-white/5 hover:bg-primary/20 rounded-t-full h-40 chart-bar relative transition-all duration-500">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-surface-container text-primary font-label-sm px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">$410</div>
+</div>
+<span class="font-label-sm text-zinc-500">Thu</span>
+</div>
+<div class="flex flex-col items-center gap-base z-10 w-full group">
+<div class="w-full max-w-[40px] bg-white/5 hover:bg-primary/20 rounded-t-full h-52 chart-bar relative transition-all duration-500">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-surface-container text-primary font-label-sm px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">$495</div>
+</div>
+<span class="font-label-sm text-zinc-500">Fri</span>
+</div>
+<div class="flex flex-col items-center gap-base z-10 w-full group">
+<div class="w-full max-w-[40px] bg-white/5 hover:bg-primary/20 rounded-t-full h-60 chart-bar relative transition-all duration-500">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-surface-container text-primary font-label-sm px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">$590</div>
+</div>
+<span class="font-label-sm text-zinc-500">Sat</span>
+</div>
+<div class="flex flex-col items-center gap-base z-10 w-full group">
+<div class="w-full max-w-[40px] bg-white/5 hover:bg-primary/20 rounded-t-full h-24 chart-bar relative transition-all duration-500">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-surface-container text-primary font-label-sm px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">$240</div>
+</div>
+<span class="font-label-sm text-zinc-500">Sun</span>
+</div>
+</div>
+</section>
+<!-- Trip History -->
+<section class="space-y-md">
+<div class="flex justify-between items-center px-2">
+<h3 class="font-h2 text-on-surface">Recent Trips</h3>
+<button class="text-primary font-label-sm hover:underline">View All</button>
+</div>
+<div class="space-y-sm">
+<!-- Trip Card 1 -->
+<div class="glass-card rounded-lg p-md flex items-center justify-between group hover:border-primary/30 transition-all cursor-pointer">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-[#FFF0E3] flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">directions_car</span>
+</div>
+<div>
+<p class="font-body-lg text-on-surface">Downtown Express</p>
+<p class="text-zinc-500 font-label-sm">Today, 2:45 PM • 14.2 miles</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-h2 text-tertiary">+$42.50</p>
+<p class="text-zinc-500 font-label-sm flex items-center justify-end gap-1">
+<span class="material-symbols-outlined text-[14px]">star</span> 5.0
+                        </p>
+</div>
+</div>
+<!-- Trip Card 2 -->
+<div class="glass-card rounded-lg p-md flex items-center justify-between group hover:border-primary/30 transition-all cursor-pointer">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">flight</span>
+</div>
+<div>
+<p class="font-body-lg text-on-surface">Airport Transfer</p>
+<p class="text-zinc-500 font-label-sm">Today, 11:20 AM • 28.5 miles</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-h2 text-tertiary">+$68.20</p>
+<p class="text-zinc-500 font-label-sm flex items-center justify-end gap-1">
+<span class="material-symbols-outlined text-[14px]">star</span> 4.9
+                        </p>
+</div>
+</div>
+<!-- Trip Card 3 -->
+<div class="glass-card rounded-lg p-md flex items-center justify-between group hover:border-primary/30 transition-all cursor-pointer">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-[#FFF0E3] flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">local_cafe</span>
+</div>
+<div>
+<p class="font-body-lg text-on-surface">Suburban Commute</p>
+<p class="text-zinc-500 font-label-sm">Yesterday, 5:15 PM • 8.1 miles</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-h2 text-tertiary">+$22.15</p>
+<p class="text-zinc-500 font-label-sm flex items-center justify-end gap-1">
+<span class="material-symbols-outlined text-[14px]">star</span> 5.0
+                        </p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden bg-white backdrop-blur-3xl fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pt-3 pb-8 border-t border-white/10 shadow-[0_-8px_30px_rgb(0,0,0,0.5)] z-50">
+<a class="flex flex-col items-center justify-center text-zinc-500 opacity-60 hover:text-[#E85D04] transition-all active:scale-90 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-['Space_Grotesk'] text-xs font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 opacity-60 hover:text-[#E85D04] transition-all active:scale-90 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined">dock</span>
+<span class="font-['Space_Grotesk'] text-xs font-medium">Activity</span>
+</a>
+<div class="flex flex-col items-center justify-center bg-[#FFF0E3] text-[#E85D04] rounded-full px-5 py-1.5 shadow-[0_0_15px_rgba(232,93,4,0.12)] active:scale-90 duration-300 ease-out">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-['Space_Grotesk'] text-xs font-medium">Wallet</span>
+</div>
+<a class="flex flex-col items-center justify-center text-zinc-500 opacity-60 hover:text-[#E85D04] transition-all active:scale-90 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Space_Grotesk'] text-xs font-medium">Profile</span>
+</a>
+</nav>
+<!-- Custom Map Preview Background Element -->
+<div class="fixed bottom-0 right-0 -z-10 opacity-20 pointer-events-none">
+<img class="w-[80vw] h-[707px] object-cover rounded-tl-full" data-alt="A dark-themed stylized digital map of a metropolitan area at night. The map features deep charcoal roads and electric blue highlights for main transit arteries. There are tiny pulsing geometric pins in purple and blue scattered across the grid, representing active vehicles in the RideNova network. The overall aesthetic is high-tech, minimal, and premium." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjsjHrr-jujue_fcc7TTPtq_h5mEx9ZazSSRwN84pp1ydgmUoIIZDB6nTTeVAcogBloCam_9-KyaG-uy2F1E8pQubrYeOzE3vMuM32GwtFzbsvqakwarFZFvkbS02Mer_pStKTKK1qS3zZLAny4Ex7NdJxl5K1XgcAV0Z-7vtcQENQwUJiu0bOn6BTCqhyG18FgLMPxV_1Web1EbAlbkRtjA-z4WwZAtInA7QmK69GmWcntSt8QURU2Ze_1ni-C0VsarimgV2RKk4D"/>
+</div>
+
+<style id="wvx-ridenova-override">
+html, body {
+  min-height: 100dvh !important;
+  height: auto !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+html::-webkit-scrollbar, body::-webkit-scrollbar {
+  display: none !important;
+}
+a, button, [role="button"], summary {
+  cursor: pointer;
+}
+</style>
+<script>
+(function() {
+  var SCREEN = "driver_earn";
+  var isDriver = SCREEN.indexOf('driver_') === 0;
+  function send(msg) {
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage(msg, '*');
+      }
+    } catch (e) {}
+  }
+  if (SCREEN === 'splash') {
+    document.addEventListener('click', function() {
+      send({ type: 'ridenova-nav', screen: 'home' });
+    });
+  }
+  document.addEventListener('click', function(e) {
+    var link = e.target.closest('a');
+    if (link) {
+      var href = link.getAttribute('href') || '';
+      if (!href || href === '#' || href.indexOf('http') !== 0) {
+        e.preventDefault();
+      }
+    }
+    var ctrl = e.target.closest('a, button, [role="button"], .cursor-pointer');
+    if (!ctrl) {
+      if (SCREEN.indexOf('home_') === 0 && e.target.closest('input, [class*="rounded-full"], [class*="glass"]')) {
+        send({ type: 'ridenova-nav', screen: 'selection' });
+      }
+      return;
+    }
+    var raw = (ctrl.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+    var iconEl = ctrl.querySelector('.material-symbols-outlined');
+    var icon = iconEl ? (iconEl.textContent || '').trim().toLowerCase() : '';
+
+    // Back arrows
+    if (icon === 'arrow_back' || icon === 'west' || raw === 'back') {
+      send({ type: 'ridenova-back' });
+      return;
+    }
+    // Bottom nav routing
+    if (ctrl.closest('nav') || ctrl.closest('footer')) {
+      if (raw.indexOf('home') >= 0 || raw.indexOf('explore') >= 0 || icon === 'home' || icon === 'explore') {
+        send({ type: 'ridenova-nav', screen: isDriver ? 'driver_dash' : 'home' });
+        return;
+      }
+      if (raw.indexOf('activity') >= 0 || raw.indexOf('history') >= 0 || icon === 'dock' || icon === 'receipt_long') {
+        send({ type: 'ridenova-nav', screen: isDriver ? 'driver_earn' : 'history' });
+        return;
+      }
+      if (raw.indexOf('wallet') >= 0 || icon === 'account_balance_wallet') {
+        send({ type: 'ridenova-nav', screen: isDriver ? 'driver_earn' : 'wallet' });
+        return;
+      }
+      if (raw.indexOf('profile') >= 0 || icon === 'person') {
+        send({ type: 'ridenova-nav', screen: isDriver ? 'driver_dash' : 'profile' });
+        return;
+      }
+    }
+
+    // Screen specific primary transitions
+    if (SCREEN === 'login') {
+      if (raw.indexOf('get otp') >= 0 || raw.indexOf('google') >= 0 || raw.indexOf('apple') >= 0 || raw.indexOf('continue') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Signed in as Rider' });
+        send({ type: 'ridenova-nav', screen: 'home' });
+        return;
+      }
+      if (raw.indexOf('driver') >= 0 || raw.indexOf('partner') >= 0) {
+        send({ type: 'ridenova-nav', screen: 'driver_login' });
+        return;
+      }
+    }
+    if (SCREEN.indexOf('home_') === 0) {
+      if (raw.indexOf('now') >= 0 || raw.indexOf('later') >= 0 || raw.indexOf('ether lane') >= 0 || raw.indexOf('nova hq') >= 0 || raw.indexOf('where') >= 0 || raw.indexOf('book') >= 0) {
+        send({ type: 'ridenova-nav', screen: 'selection' });
+        return;
+      }
+    }
+    if (SCREEN.indexOf('selection_') === 0) {
+      if (raw.indexOf('confirm ride') >= 0 || raw.indexOf('book nova') >= 0 || raw.indexOf('select') >= 0) {
+        send({ type: 'ridenova-nav', screen: 'booking' });
+        return;
+      }
+      if (raw.indexOf('personal') >= 0 || raw.indexOf('8492') >= 0) {
+        send({ type: 'ridenova-nav', screen: 'wallet' });
+        return;
+      }
+    }
+    if (SCREEN.indexOf('booking_') === 0) {
+      if (raw.indexOf('cancel') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Ride request cancelled' });
+        send({ type: 'ridenova-nav', screen: 'home' });
+        return;
+      }
+      if (raw.indexOf('modify') >= 0) {
+        send({ type: 'ridenova-nav', screen: 'selection' });
+        return;
+      }
+      send({ type: 'ridenova-nav', screen: 'tracking' });
+      return;
+    }
+    if (SCREEN.indexOf('tracking_') === 0) {
+      if (raw.indexOf('safety') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Safety toolkit: SOS & live trip share ready' });
+        return;
+      }
+      if (raw.indexOf('share') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Live ETA link copied to share' });
+        return;
+      }
+      if (raw.indexOf('call') >= 0 || raw.indexOf('message') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Driver contact sheet opens here' });
+        return;
+      }
+    }
+    if (SCREEN.indexOf('payment_') === 0) {
+      if (raw.indexOf('pay ') >= 0 || raw === 'pay now' || raw.indexOf('pay now') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Fare paid cleanly — trip logged' });
+        send({ type: 'ridenova-nav', screen: 'history' });
+        return;
+      }
+    }
+    if (SCREEN.indexOf('profile_') === 0) {
+      if (raw.indexOf('sign out') >= 0 || raw.indexOf('logout') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Signed out cleanly' });
+        send({ type: 'ridenova-nav', screen: 'login' });
+        return;
+      }
+      if (raw.indexOf('payment') >= 0) {
+        send({ type: 'ridenova-nav', screen: 'payment' });
+        return;
+      }
+    }
+    if (SCREEN === 'driver_login') {
+      if (raw.indexOf('sign in') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Driver partner shift active' });
+        send({ type: 'ridenova-nav', screen: 'driver_dash' });
+        return;
+      }
+    }
+    if (SCREEN === 'driver_dash') {
+      if (raw.indexOf('accept') >= 0) {
+        send({ type: 'ridenova-nav', screen: 'driver_req' });
+        return;
+      }
+      if (raw.indexOf('online') >= 0 || raw.indexOf('offline') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Driver duty status toggled' });
+        return;
+      }
+    }
+    if (SCREEN === 'driver_req') {
+      if (raw.indexOf('accept') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Pickup accepted — starting navigation' });
+        send({ type: 'ridenova-nav', screen: 'driver_nav' });
+        return;
+      }
+      if (raw.indexOf('reject') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Request passed' });
+        send({ type: 'ridenova-nav', screen: 'driver_dash' });
+        return;
+      }
+    }
+    if (SCREEN === 'driver_nav') {
+      if (raw.indexOf('end trip') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Trip completed — earnings updated' });
+        send({ type: 'ridenova-nav', screen: 'driver_earn' });
+        return;
+      }
+    }
+    if (SCREEN === 'driver_earn') {
+      if (raw.indexOf('withdraw') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Instant payout scheduled (sample)' });
+        return;
+      }
+    }
+
+    // Generic fallback toast for non-navigating buttons
+    var label = raw.replace(icon, '').trim();
+    if (label && label.length < 36) {
+      send({ type: 'ridenova-toast', message: label.charAt(0).toUpperCase() + label.slice(1) });
+    }
+  });
+})();
+</script>
+
+</body></html>

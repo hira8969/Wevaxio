@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(40px);
+      -webkit-backdrop-filter: blur(40px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .glass-surface {
+      background: rgba(5, 5, 5, 0.7);
+      backdrop-filter: blur(20px);
+    }
+    .neon-border {
+      box-shadow: 0 0 15px rgba(232,93,4,0.12);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-container": "#191919",
+            "surface": "#131315",
+            "surface-container-lowest": "#0e0e10",
+            "on-background": "#e5e1e4",
+            "on-tertiary": "#191919",
+            "outline-variant": "#424754",
+            "primary": "#FFB77A",
+            "primary-fixed": "#FFD0A8",
+            "surface-variant": "#353437",
+            "surface-bright": "#39393b",
+            "inverse-primary": "#E85D04",
+            "surface-container-low": "#1c1b1d",
+            "on-tertiary-fixed": "#191919",
+            "primary-container": "#FF7518",
+            "on-tertiary-fixed-variant": "#191919",
+            "on-secondary-fixed-variant": "#E85D04",
+            "secondary-fixed": "#FFD0A8",
+            "on-primary-fixed-variant": "#E85D04",
+            "tertiary-fixed-dim": "#FF7518",
+            "surface-container-highest": "#353437",
+            "error": "#ffb4ab",
+            "surface-container-high": "#2a2a2c",
+            "tertiary-container": "#E85D04",
+            "secondary-container": "#E85D04",
+            "secondary": "#FFD0A8",
+            "on-primary-container": "#191919",
+            "inverse-on-surface": "#313032",
+            "tertiary": "#FF7518",
+            "primary-fixed-dim": "#FFB77A",
+            "on-secondary-fixed": "#191919",
+            "on-primary-fixed": "#191919",
+            "on-surface": "#e5e1e4",
+            "surface-container": "#201f21",
+            "surface-dim": "#131315",
+            "on-surface-variant": "#66615D",
+            "on-secondary": "#E85D04",
+            "inverse-surface": "#e5e1e4",
+            "background": "#131315",
+            "on-error-container": "#ffdad6",
+            "error-container": "#93000a",
+            "outline": "#8c909f",
+            "surface-tint": "#FFB77A",
+            "on-secondary-container": "#FFB77A",
+            "on-primary": "#191919",
+            "on-error": "#690005",
+            "secondary-fixed-dim": "#FFD0A8",
+            "tertiary-fixed": "#FFB77A"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "xl": "64px",
+            "gutter": "16px",
+            "xs": "4px",
+            "base": "8px",
+            "lg": "48px",
+            "md": "24px",
+            "container-margin": "20px",
+            "sm": "12px"
+          },
+          "fontFamily": {
+            "h2": ["Space Grotesk"],
+            "display": ["Space Grotesk"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "h1": ["Space Grotesk"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "h2": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+            "display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+            "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+            "h1": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+            "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  
+<style id="wevaxio-light-theme">
+:root,html,body{color-scheme:light!important}
+html,body{background:#F7F5F2!important;color:#191919!important}
+body.bg-surface,body.bg-surface-bright,body.bg-surface-container-lowest,body [class~="bg-surface"],body [class~="bg-surface-bright"],body [class~="bg-surface-container-lowest"]{background-color:#FFFFFF!important;background-image:none!important}
+body.bg-background,body.bg-surface-dim,body.bg-surface-container-low,body.bg-surface-variant,body [class~="bg-background"],body [class~="bg-surface-dim"],body [class~="bg-surface-container-low"],body [class~="bg-surface-variant"]{background-color:#F7F5F2!important;background-image:none!important}
+body.bg-surface-container,body.bg-surface-container-high,body.bg-surface-container-highest,body [class~="bg-surface-container"],body [class~="bg-surface-container-high"],body [class~="bg-surface-container-highest"]{background-color:#F1EFEC!important;background-image:none!important}
+body [class*="bg-zinc-950"],body [class*="bg-zinc-900"],body [class*="bg-zinc-800"],body [class*="bg-slate-950"],body [class*="bg-slate-900"],body [class*="bg-slate-800"],body [class*="bg-gray-950"],body [class*="bg-gray-900"],body [class*="bg-gray-800"],body [class*="bg-neutral-950"],body [class*="bg-neutral-900"],body [class*="bg-neutral-800"],body [class*="bg-stone-950"],body [class*="bg-stone-900"],body [class*="bg-black"],body [class*="bg-[#0"],body [class*="bg-[#1"],body [class*="bg-[#2"]{background-color:#FFFFFF!important;background-image:none!important;color:#191919!important}
+body [class*="bg-primary"]{background-color:#E85D04!important;background-image:none!important}
+body [class*="bg-primary/"]{background-color:#FFF0E3!important}
+body [class*="bg-secondary"],body [class*="bg-tertiary"]{background-color:#FFF0E3!important;background-image:none!important}
+body [class*="text-primary"]{color:#E85D04!important}
+body [class*="text-secondary"],body [class*="text-tertiary"]{color:#66615D!important}
+body [class*="text-white"],body [class*="text-on-"]{color:#191919!important}
+body [class*="bg-[#E85D04]"][class*="text-white"],body [class*="bg-[#FF6A00]"][class*="text-white"],body [class*="bg-[#FF7518]"][class*="text-white"],body [class*="bg-primary"][class*="text-on-primary"]{color:#FFFFFF!important}
+body [class*="bg-gradient"]{background-image:linear-gradient(115deg,#FFF0E3,#FFFFFF)!important}
+body [class*="bg-gradient"][class*="text-white"],body [class*="bg-gradient"][class*="text-on-primary"]{background-image:linear-gradient(115deg,#E85D04,#FF6A00)!important;color:#FFFFFF!important}
+body [class*="border-white"],body [class*="border-zinc-"],body [class*="border-slate-"],body [class*="border-gray-"],body [class*="border-neutral-"],body [class*="border-stone-"]{border-color:#EAE5DF!important}
+body [class*="shadow-["]{box-shadow:0 12px 30px rgba(25,25,25,.1)!important}
+.glass-panel,.glass-pane{background:#FFFFFF!important;border-color:#EAE5DF!important;color:#191919!important;box-shadow:0 12px 30px rgba(25,25,25,.08)!important;backdrop-filter:none!important}
+.aurora-bg{background:radial-gradient(circle at 20% 20%,rgba(255,145,77,.12),transparent 55%),#F7F5F2!important}
+.map-gradient-overlay{background:linear-gradient(to bottom,rgba(255,240,227,.82),transparent 30%,transparent 70%,rgba(255,240,227,.9))!important}
+.gradient-button,.btn-gradient{background:linear-gradient(115deg,#E85D04,#FF6A00)!important;color:#FFFFFF!important}
+</style>
+</head>
+<body class="bg-surface text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container overflow-hidden">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-white backdrop-blur-2xl border-b border-white/10 shadow-2xl shadow-[0_12px_30px_rgba(25,25,25,0.1)] flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-4">
+<div class="p-2 hover:bg-white/5 transition-colors rounded-full active:scale-95 duration-200">
+<span class="material-symbols-outlined text-[#E85D04]">menu</span>
+</div>
+<h1 class="text-xl font-black text-[#E85D04] uppercase tracking-widest font-['Space_Grotesk']">RideNova</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="text-right hidden md:block">
+<p class="text-label-sm font-label-sm text-zinc-400">Online</p>
+<p class="text-primary font-bold font-h2 text-[14px]">$142.50</p>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container/30 ring-2 ring-primary/10">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a smiling male driver in his late 30s, wearing a clean, modern navy polo shirt. The lighting is soft and studio-quality, highlighting high-tech professional reliability. The background is a blurred urban night scene with bokeh lights in shades of electric blue and deep purple, maintaining a premium tech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-C2Sz4T32Ty_gZ6WnNivNqkCv5GrFSi4oA_eG-STg4BOvDeYuYcf4b7wS-BvkIOxkJmLbpidGMz6NUepXu9f_h0n7sdwRTM73557oa1vcRuJsFumAnSU_IVnUK3VMR4IOe-yA_Bm5MA18TAZ8N945VHatOXgMkxMbyR1mywLrwph1fpQb7IV3Dbv_heuPjbaIm_gCeQBoGuB7OZAy23vIx7KzTXbCzYN57jzq5kknBz2JFlVaRfn8EXBlfgKGlQaUTZ9585hgxqq0"/>
+</div>
+</div>
+</header>
+<!-- Map Background -->
+<main class="relative w-full h-screen overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-white grayscale brightness-50 contrast-125" data-location="New York City" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDLxO41b2iRR_UOM3_oqDUAlJBs9UF8RRi4ohllXv3zleuI_vLIxlNBY9fqX1441rTEG2VsPA0XpebGNQtt9bznVK0OOdLRBwPT6awfpJr5KuL92S12iPuhMh10yzI_OFWJE2PQNe2AcWYEjN4ZRVV5QWX9pzK86vEo9hm0sWsP0-fUCx3FIZhDxf_Jy2QTdtghay5TOLikU8eEEqdBx086hWzVeZyc9AsBTPr3pfhVgyE7t-m1AjEC-cKEA2xY-md0a29HyoH0Lwxe'); background-size: cover; background-position: center;"></div>
+<!-- Pulse Marker -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+<div class="relative">
+<div class="absolute inset-0 rounded-full bg-primary/20 animate-ping scale-150"></div>
+<div class="w-6 h-6 rounded-full bg-primary border-4 border-white/20 shadow-[0_0_20px_rgba(232,93,4,0.12)]"></div>
+</div>
+</div>
+</div>
+<!-- Overlay Gradient for Depth -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent pointer-events-none"></div>
+<!-- Incoming Ride Request Card -->
+<div class="absolute inset-x-0 bottom-0 md:inset-0 flex items-end md:items-center justify-center p-container-margin z-40">
+<div class="glass-card w-full max-w-lg rounded-lg overflow-hidden shadow-2xl border-t border-white/10 ring-1 ring-white/5">
+<!-- Header Info -->
+<div class="p-md space-y-md">
+<div class="flex justify-between items-start">
+<div>
+<span class="inline-block px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-label-sm uppercase tracking-wider mb-2">New Request</span>
+<h2 class="font-display text-h1 text-on-surface">Nova Premium</h2>
+</div>
+<div class="text-right">
+<p class="font-display text-h1 text-tertiary">$32.40</p>
+<p class="text-label-sm text-zinc-400">Est. Payout</p>
+</div>
+</div>
+<!-- Trip Visualizer -->
+<div class="relative flex flex-col gap-6 pl-8">
+<div class="absolute left-[7px] top-2 bottom-2 w-[2px] bg-gradient-to-b from-primary via-secondary to-tertiary rounded-full"></div>
+<!-- Pickup -->
+<div class="relative">
+<div class="absolute -left-8 top-1 w-4 h-4 rounded-full border-2 border-primary bg-surface ring-4 ring-primary/20"></div>
+<p class="text-label-sm text-primary uppercase tracking-widest font-bold">Pickup • 0.8 mi (3 mins)</p>
+<p class="font-h2 text-on-surface mt-1">450 West 33rd Street</p>
+<p class="text-body-md text-zinc-400">Hudson Yards, NY</p>
+</div>
+<!-- Dropoff -->
+<div class="relative">
+<div class="absolute -left-8 top-1 w-4 h-4 rounded-full border-2 border-tertiary bg-surface ring-4 ring-tertiary/20"></div>
+<p class="text-label-sm text-tertiary uppercase tracking-widest font-bold">Dropoff • 4.2 mi (12 mins)</p>
+<p class="font-h2 text-on-surface mt-1">LaGuardia Terminal B</p>
+<p class="text-body-md text-zinc-400">Queens, NY</p>
+</div>
+</div>
+<!-- Passenger Info -->
+<div class="flex items-center justify-between p-sm bg-white/5 rounded-DEFAULT border border-white/5">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-white flex items-center justify-center border border-white/10">
+<span class="material-symbols-outlined text-zinc-300">person</span>
+</div>
+<div>
+<p class="font-semibold text-on-surface">Sarah J.</p>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-yellow-500" style="font-variation-settings: 'FILL' 1;">star</span>
+<p class="text-label-sm text-zinc-400">4.95 • Gold Member</p>
+</div>
+</div>
+</div>
+<div class="p-2 rounded-full border border-white/10 bg-white/5">
+<span class="material-symbols-outlined text-zinc-400">chat_bubble</span>
+</div>
+</div>
+<!-- Actions -->
+<div class="grid grid-cols-2 gap-md pt-sm">
+<button class="py-4 rounded-lg bg-surface-container-high border border-white/10 text-on-surface font-bold font-h2 uppercase tracking-widest hover:bg-white/10 transition-all active:scale-95">
+              Reject
+            </button>
+<button class="py-4 rounded-lg bg-gradient-to-r from-primary to-secondary text-on-primary-container font-black font-h2 uppercase tracking-widest shadow-[0_10px_20px_rgba(255, 183, 122, 0.3)] active:scale-95 transition-all">
+              Accept
+            </button>
+</div>
+</div>
+<!-- Progress Bar (Time Remaining) -->
+<div class="w-full h-1.5 bg-white overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary via-secondary to-tertiary w-3/4 shadow-[0_0_10px_rgba(232,93,4,0.12)]"></div>
+</div>
+</div>
+</div>
+</main>
+<!-- Hidden Bottom Nav (Driver is currently in "Acceptance" mode) -->
+<nav class="hidden md:flex fixed bottom-0 left-0 w-full bg-white backdrop-blur-3xl border-t border-white/10 flex justify-around items-center px-4 pt-3 pb-8 z-50">
+<div class="flex flex-col items-center justify-center bg-[#FFF0E3] text-[#E85D04] rounded-full px-5 py-1.5 shadow-[0_0_15px_rgba(232,93,4,0.12)]">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-['Space_Grotesk'] text-xs font-medium">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-zinc-500 opacity-60 hover:text-[#E85D04] transition-all">
+<span class="material-symbols-outlined">dock</span>
+<span class="font-['Space_Grotesk'] text-xs font-medium">Activity</span>
+</div>
+<div class="flex flex-col items-center justify-center text-zinc-500 opacity-60 hover:text-[#E85D04] transition-all">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-['Space_Grotesk'] text-xs font-medium">Wallet</span>
+</div>
+<div class="flex flex-col items-center justify-center text-zinc-500 opacity-60 hover:text-[#E85D04] transition-all">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Space_Grotesk'] text-xs font-medium">Profile</span>
+</div>
+</nav>
+<!-- Mobile Bottom Nav - Only icons on mobile per Responsive Pivot -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-white backdrop-blur-3xl border-t border-white/10 flex justify-around items-center px-4 pt-3 pb-8 z-50">
+<div class="flex flex-col items-center justify-center bg-[#FFF0E3] text-[#E85D04] rounded-full px-5 py-1.5 shadow-[0_0_15px_rgba(232,93,4,0.12)]">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-['Space_Grotesk'] text-xs font-medium">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-zinc-500 opacity-60">
+<span class="material-symbols-outlined">dock</span>
+<span class="font-['Space_Grotesk'] text-xs font-medium">Activity</span>
+</div>
+<div class="flex flex-col items-center justify-center text-zinc-500 opacity-60">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-['Space_Grotesk'] text-xs font-medium">Wallet</span>
+</div>
+<div class="flex flex-col items-center justify-center text-zinc-500 opacity-60">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Space_Grotesk'] text-xs font-medium">Profile</span>
+</div>
+</nav>
+
+<style id="wvx-ridenova-override">
+html, body {
+  min-height: 100dvh !important;
+  height: auto !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+html::-webkit-scrollbar, body::-webkit-scrollbar {
+  display: none !important;
+}
+a, button, [role="button"], summary {
+  cursor: pointer;
+}
+</style>
+<script>
+(function() {
+  var SCREEN = "driver_req";
+  var isDriver = SCREEN.indexOf('driver_') === 0;
+  function send(msg) {
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage(msg, '*');
+      }
+    } catch (e) {}
+  }
+  if (SCREEN === 'splash') {
+    document.addEventListener('click', function() {
+      send({ type: 'ridenova-nav', screen: 'home' });
+    });
+  }
+  document.addEventListener('click', function(e) {
+    var link = e.target.closest('a');
+    if (link) {
+      var href = link.getAttribute('href') || '';
+      if (!href || href === '#' || href.indexOf('http') !== 0) {
+        e.preventDefault();
+      }
+    }
+    var ctrl = e.target.closest('a, button, [role="button"], .cursor-pointer');
+    if (!ctrl) {
+      if (SCREEN.indexOf('home_') === 0 && e.target.closest('input, [class*="rounded-full"], [class*="glass"]')) {
+        send({ type: 'ridenova-nav', screen: 'selection' });
+      }
+      return;
+    }
+    var raw = (ctrl.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+    var iconEl = ctrl.querySelector('.material-symbols-outlined');
+    var icon = iconEl ? (iconEl.textContent || '').trim().toLowerCase() : '';
+
+    // Back arrows
+    if (icon === 'arrow_back' || icon === 'west' || raw === 'back') {
+      send({ type: 'ridenova-back' });
+      return;
+    }
+    // Bottom nav routing
+    if (ctrl.closest('nav') || ctrl.closest('footer')) {
+      if (raw.indexOf('home') >= 0 || raw.indexOf('explore') >= 0 || icon === 'home' || icon === 'explore') {
+        send({ type: 'ridenova-nav', screen: isDriver ? 'driver_dash' : 'home' });
+        return;
+      }
+      if (raw.indexOf('activity') >= 0 || raw.indexOf('history') >= 0 || icon === 'dock' || icon === 'receipt_long') {
+        send({ type: 'ridenova-nav', screen: isDriver ? 'driver_earn' : 'history' });
+        return;
+      }
+      if (raw.indexOf('wallet') >= 0 || icon === 'account_balance_wallet') {
+        send({ type: 'ridenova-nav', screen: isDriver ? 'driver_earn' : 'wallet' });
+        return;
+      }
+      if (raw.indexOf('profile') >= 0 || icon === 'person') {
+        send({ type: 'ridenova-nav', screen: isDriver ? 'driver_dash' : 'profile' });
+        return;
+      }
+    }
+
+    // Screen specific primary transitions
+    if (SCREEN === 'login') {
+      if (raw.indexOf('get otp') >= 0 || raw.indexOf('google') >= 0 || raw.indexOf('apple') >= 0 || raw.indexOf('continue') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Signed in as Rider' });
+        send({ type: 'ridenova-nav', screen: 'home' });
+        return;
+      }
+      if (raw.indexOf('driver') >= 0 || raw.indexOf('partner') >= 0) {
+        send({ type: 'ridenova-nav', screen: 'driver_login' });
+        return;
+      }
+    }
+    if (SCREEN.indexOf('home_') === 0) {
+      if (raw.indexOf('now') >= 0 || raw.indexOf('later') >= 0 || raw.indexOf('ether lane') >= 0 || raw.indexOf('nova hq') >= 0 || raw.indexOf('where') >= 0 || raw.indexOf('book') >= 0) {
+        send({ type: 'ridenova-nav', screen: 'selection' });
+        return;
+      }
+    }
+    if (SCREEN.indexOf('selection_') === 0) {
+      if (raw.indexOf('confirm ride') >= 0 || raw.indexOf('book nova') >= 0 || raw.indexOf('select') >= 0) {
+        send({ type: 'ridenova-nav', screen: 'booking' });
+        return;
+      }
+      if (raw.indexOf('personal') >= 0 || raw.indexOf('8492') >= 0) {
+        send({ type: 'ridenova-nav', screen: 'wallet' });
+        return;
+      }
+    }
+    if (SCREEN.indexOf('booking_') === 0) {
+      if (raw.indexOf('cancel') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Ride request cancelled' });
+        send({ type: 'ridenova-nav', screen: 'home' });
+        return;
+      }
+      if (raw.indexOf('modify') >= 0) {
+        send({ type: 'ridenova-nav', screen: 'selection' });
+        return;
+      }
+      send({ type: 'ridenova-nav', screen: 'tracking' });
+      return;
+    }
+    if (SCREEN.indexOf('tracking_') === 0) {
+      if (raw.indexOf('safety') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Safety toolkit: SOS & live trip share ready' });
+        return;
+      }
+      if (raw.indexOf('share') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Live ETA link copied to share' });
+        return;
+      }
+      if (raw.indexOf('call') >= 0 || raw.indexOf('message') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Driver contact sheet opens here' });
+        return;
+      }
+    }
+    if (SCREEN.indexOf('payment_') === 0) {
+      if (raw.indexOf('pay ') >= 0 || raw === 'pay now' || raw.indexOf('pay now') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Fare paid cleanly — trip logged' });
+        send({ type: 'ridenova-nav', screen: 'history' });
+        return;
+      }
+    }
+    if (SCREEN.indexOf('profile_') === 0) {
+      if (raw.indexOf('sign out') >= 0 || raw.indexOf('logout') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Signed out cleanly' });
+        send({ type: 'ridenova-nav', screen: 'login' });
+        return;
+      }
+      if (raw.indexOf('payment') >= 0) {
+        send({ type: 'ridenova-nav', screen: 'payment' });
+        return;
+      }
+    }
+    if (SCREEN === 'driver_login') {
+      if (raw.indexOf('sign in') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Driver partner shift active' });
+        send({ type: 'ridenova-nav', screen: 'driver_dash' });
+        return;
+      }
+    }
+    if (SCREEN === 'driver_dash') {
+      if (raw.indexOf('accept') >= 0) {
+        send({ type: 'ridenova-nav', screen: 'driver_req' });
+        return;
+      }
+      if (raw.indexOf('online') >= 0 || raw.indexOf('offline') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Driver duty status toggled' });
+        return;
+      }
+    }
+    if (SCREEN === 'driver_req') {
+      if (raw.indexOf('accept') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Pickup accepted — starting navigation' });
+        send({ type: 'ridenova-nav', screen: 'driver_nav' });
+        return;
+      }
+      if (raw.indexOf('reject') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Request passed' });
+        send({ type: 'ridenova-nav', screen: 'driver_dash' });
+        return;
+      }
+    }
+    if (SCREEN === 'driver_nav') {
+      if (raw.indexOf('end trip') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Trip completed — earnings updated' });
+        send({ type: 'ridenova-nav', screen: 'driver_earn' });
+        return;
+      }
+    }
+    if (SCREEN === 'driver_earn') {
+      if (raw.indexOf('withdraw') >= 0) {
+        send({ type: 'ridenova-toast', message: 'Instant payout scheduled (sample)' });
+        return;
+      }
+    }
+
+    // Generic fallback toast for non-navigating buttons
+    var label = raw.replace(icon, '').trim();
+    if (label && label.length < 36) {
+      send({ type: 'ridenova-toast', message: label.charAt(0).toUpperCase() + label.slice(1) });
+    }
+  });
+})();
+</script>
+
+</body></html>

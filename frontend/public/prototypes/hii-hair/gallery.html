@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Style Gallery | Hii-Hair-Mens-Parler</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Hanken+Grotesk:wght@300;400;600&amp;family=Space+Mono:wght@700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#e5e2e1",
+                    "on-primary": "#3c2f00",
+                    "surface-container-highest": "#353535",
+                    "primary-fixed": "#ffe088",
+                    "primary": "#f2ca50",
+                    "inverse-on-surface": "#303030",
+                    "outline-variant": "#4d4635",
+                    "surface-container-high": "#2a2a2a",
+                    "primary-fixed-dim": "#e9c349",
+                    "tertiary-container": "#b4b2b2",
+                    "background": "#131313",
+                    "on-tertiary-fixed-variant": "#474746",
+                    "outline": "#99907c",
+                    "on-secondary-fixed": "#191919",
+                    "surface-variant": "#353535",
+                    "secondary-fixed-dim": "#FF7518",
+                    "on-tertiary-fixed": "#1c1b1b",
+                    "on-tertiary": "#313030",
+                    "error-container": "#93000a",
+                    "surface": "#131313",
+                    "secondary-container": "#FF7518",
+                    "secondary": "#FFD0A8",
+                    "on-error": "#690005",
+                    "surface-container-low": "#1b1b1b",
+                    "on-secondary-fixed-variant": "#191919",
+                    "on-secondary-container": "#191919",
+                    "surface-tint": "#e9c349",
+                    "surface-dim": "#131313",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-secondary": "#191919",
+                    "primary-container": "#d4af37",
+                    "inverse-primary": "#735c00",
+                    "error": "#ffb4ab",
+                    "tertiary": "#d0cdcd",
+                    "surface-container": "#1f1f1f",
+                    "secondary-fixed": "#FFB77A",
+                    "on-primary-fixed": "#241a00",
+                    "inverse-surface": "#e2e2e2",
+                    "on-primary-container": "#554300",
+                    "tertiary-fixed-dim": "#c8c6c5",
+                    "on-surface-variant": "#d0c5af",
+                    "on-tertiary-container": "#454544",
+                    "surface-bright": "#393939",
+                    "on-surface": "#e2e2e2",
+                    "on-error-container": "#ffdad6",
+                    "on-primary-fixed-variant": "#574500",
+                    "on-background": "#e2e2e2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "margin-mobile": "20px",
+                    "unit": "8px",
+                    "container-max": "1440px",
+                    "margin-desktop": "80px"
+            },
+            "fontFamily": {
+                    "display-lg-mobile": ["Playfair Display"],
+                    "label-caps": ["Space Mono"],
+                    "display-lg": ["Playfair Display"],
+                    "headline-sm": ["Playfair Display"],
+                    "headline-md": ["Playfair Display"],
+                    "body-md": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "display-lg-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.15em", "fontWeight": "700"}],
+                    "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #131313; color: #e2e2e2; }
+        .glass-panel {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .neon-glow-gold:hover {
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+            border-color: #f2ca50;
+        }
+        .specular-border {
+            border-top: 1px solid rgba(255,255,255,0.2);
+            border-left: 1px solid rgba(255,255,255,0.2);
+        }
+        .aurora-bg {
+            background: radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, rgba(255, 117, 24, 0.05) 0%, transparent 50%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #0e0e0e; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 10px; }
+    </style>
+
+<style id="wevaxio-light-theme">
+:root,html,body{color-scheme:light!important}
+html,body{background:#F7F5F2!important;color:#191919!important}
+body.bg-surface,body.bg-surface-bright,body.bg-surface-container-lowest,body [class~="bg-surface"],body [class~="bg-surface-bright"],body [class~="bg-surface-container-lowest"]{background-color:#FFFFFF!important;background-image:none!important}
+body.bg-background,body.bg-surface-dim,body.bg-surface-container-low,body.bg-surface-variant,body [class~="bg-background"],body [class~="bg-surface-dim"],body [class~="bg-surface-container-low"],body [class~="bg-surface-variant"]{background-color:#F7F5F2!important;background-image:none!important}
+body.bg-surface-container,body.bg-surface-container-high,body.bg-surface-container-highest,body [class~="bg-surface-container"],body [class~="bg-surface-container-high"],body [class~="bg-surface-container-highest"]{background-color:#F1EFEC!important;background-image:none!important}
+body [class*="bg-zinc-950"],body [class*="bg-zinc-900"],body [class*="bg-zinc-800"],body [class*="bg-slate-950"],body [class*="bg-slate-900"],body [class*="bg-slate-800"],body [class*="bg-gray-950"],body [class*="bg-gray-900"],body [class*="bg-gray-800"],body [class*="bg-neutral-950"],body [class*="bg-neutral-900"],body [class*="bg-neutral-800"],body [class*="bg-stone-950"],body [class*="bg-stone-900"],body [class*="bg-black"],body [class*="bg-[#0"],body [class*="bg-[#1"],body [class*="bg-[#2"]{background-color:#FFFFFF!important;background-image:none!important;color:#191919!important}
+body [class*="bg-primary"]{background-color:#E85D04!important;background-image:none!important}
+body [class*="bg-primary/"]{background-color:#FFF0E3!important}
+body [class*="bg-secondary"],body [class*="bg-tertiary"]{background-color:#FFF0E3!important;background-image:none!important}
+body [class*="text-primary"]{color:#E85D04!important}
+body [class*="text-secondary"],body [class*="text-tertiary"]{color:#66615D!important}
+body [class*="text-white"],body [class*="text-on-"]{color:#191919!important}
+body [class*="bg-[#E85D04]"][class*="text-white"],body [class*="bg-[#FF6A00]"][class*="text-white"],body [class*="bg-[#FF7518]"][class*="text-white"],body [class*="bg-primary"][class*="text-on-primary"]{color:#FFFFFF!important}
+body [class*="bg-gradient"]{background-image:linear-gradient(115deg,#FFF0E3,#FFFFFF)!important}
+body [class*="bg-gradient"][class*="text-white"],body [class*="bg-gradient"][class*="text-on-primary"]{background-image:linear-gradient(115deg,#E85D04,#FF6A00)!important;color:#FFFFFF!important}
+body [class*="border-white"],body [class*="border-zinc-"],body [class*="border-slate-"],body [class*="border-gray-"],body [class*="border-neutral-"],body [class*="border-stone-"]{border-color:#EAE5DF!important}
+body [class*="shadow-["]{box-shadow:0 12px 30px rgba(25,25,25,.1)!important}
+.glass-panel,.glass-pane{background:#FFFFFF!important;border-color:#EAE5DF!important;color:#191919!important;box-shadow:0 12px 30px rgba(25,25,25,.08)!important;backdrop-filter:none!important}
+.aurora-bg{background:radial-gradient(circle at 20% 20%,rgba(255,145,77,.12),transparent 55%),#F7F5F2!important}
+.map-gradient-overlay{background:linear-gradient(to bottom,rgba(255,240,227,.82),transparent 30%,transparent 70%,rgba(255,240,227,.9))!important}
+.gradient-button,.btn-gradient{background:linear-gradient(115deg,#E85D04,#FF6A00)!important;color:#FFFFFF!important}
+</style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden aurora-bg">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/60 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(212,175,55,0.1)] flex justify-between items-center px-margin-desktop h-20 w-full">
+<div class="font-display-lg text-headline-sm text-primary tracking-tighter">Hii-Hair-Mens-Parler</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Services</a>
+<a class="font-label-caps text-label-caps text-primary border-b-2 border-primary pb-1" href="#">Stylists</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Academy</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Membership</a>
+</div>
+<div class="flex items-center gap-6">
+<button class="material-symbols-outlined text-on-surface hover:text-primary transition-all">account_circle</button>
+<button class="bg-primary-container text-on-primary-container font-label-caps text-label-caps px-6 py-3 scale-95 active:scale-90 transition-transform shadow-[0_0_15px_rgba(212,175,55,0.4)]">Book Now</button>
+</div>
+</nav>
+<main class="pt-20">
+<!-- Hero Section: Trending This Season -->
+<section class="relative w-full h-[819px] overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent z-10"></div>
+<img alt="Trending Style: The Platinum Sculpt" class="w-full h-full object-cover grayscale-[0.2] brightness-75" data-alt="A cinematic close-up shot of a distinguished man with a perfectly sculpted silver fade and a sharp, manicured beard in a high-end luxury salon. The lighting is dramatic and moody, using warm amber highlights to emphasize texture and precision. The background is a blurred obsidian and gold interior, creating an atmosphere of elite, nocturnal sophistication in a modern cyberpunk aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAFqPt83f4MW1aiDwjgVqCJVbbzGBi53rlC0yd1cUHz4vnCkkJPcaHlLO7S7pi7zmIJ89VSSJEpjFRlxbgscOiu0mgOrEQH-wZ2nSk3Iyz5WC3LRuzarilfGkR5pGvxNS8t6iyqSX3evzUh0MonES1lTShWO5PXKVERDUCGAJ4BNQ93PD0IwibK4dY_kSU85Ub_IIsdwxhqxZsHGRdsua8z3ULhl7BMR1m5_ofzU88YsXjNLHvVkz17j2-hQQijcqlB1-CVhTlWNo"/>
+<div class="absolute inset-0 z-20 flex flex-col justify-end px-margin-desktop pb-24">
+<span class="font-label-caps text-label-caps text-primary mb-4 tracking-[0.3em]">TRENDING THIS SEASON</span>
+<h1 class="font-display-lg text-display-lg text-on-surface max-w-2xl mb-6">The Obsidian Edge</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mb-8">A masterclass in precision. Sharp tapers meet textured volume, defined by nocturnal depth and effortless luxury.</p>
+<div class="flex gap-4">
+<button class="bg-primary-container text-on-primary-container px-8 py-4 font-label-caps text-label-caps hover:scale-105 transition-transform flex items-center gap-2">
+                        BOOK THIS LOOK <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="glass-panel border border-secondary/30 text-secondary px-8 py-4 font-label-caps text-label-caps hover:bg-secondary/10 transition-all">
+                        AI STYLE PREVIEW
+                    </button>
+</div>
+</div>
+</section>
+<!-- Gallery Controls -->
+<section class="px-margin-desktop py-12 flex flex-col md:flex-row justify-between items-end gap-8">
+<div class="flex flex-col gap-4">
+<h2 class="font-headline-md text-headline-md text-on-surface">Style Gallery</h2>
+<div class="flex gap-4 overflow-x-auto pb-2 custom-scrollbar">
+<button class="px-6 py-2 border-b-2 border-primary text-primary font-label-caps text-label-caps whitespace-nowrap">ALL STYLES</button>
+<button class="px-6 py-2 text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps whitespace-nowrap">SHORT</button>
+<button class="px-6 py-2 text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps whitespace-nowrap">MEDIUM</button>
+<button class="px-6 py-2 text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps whitespace-nowrap">LONG</button>
+<button class="px-6 py-2 text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps whitespace-nowrap">BEARDS</button>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-surface-container-low px-6 py-3 glass-panel rounded-lg">
+<span class="material-symbols-outlined text-primary">filter_list</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">REFINE SEARCH</span>
+</div>
+</section>
+<!-- Style Grid (Asymmetric Bento/Masonry feel) -->
+<section class="px-margin-desktop pb-32 grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Item 1: Large Feature -->
+<div class="md:col-span-8 group relative overflow-hidden glass-panel specular-border neon-glow-gold transition-all duration-500">
+<div class="h-[600px] w-full overflow-hidden">
+<img alt="Classic Pompadour Skin Fade" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="High-contrast studio photography of a man with a classic pompadour and skin fade. The hair is meticulously styled with a subtle matte finish. The environment is dark with a focused cyan rim light highlighting the silhouette. Deep blacks and electric cyan accents dominate the palette, evoking a futuristic barbershop aesthetic of unparalleled precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVu-OotiYlT-lfGeV1ZEG09OIv50ObRfMsJT-bVzbrzSuVpLXv9p3vWdTSeSYZCFzGL12lKZzsXHI2ZP72IUYsNKiY1jjB3CEDLq3zZQD8A1ccqchDk6VEnBfI7AT0HCuZfsDcW2jsgwDnnTcAgMiJiBVydZIAZHXRwia-sVTsMWBcw_rZBJFULsOCLvibq24eV5EpgfD5t9HcGQ8UfwJOlSILf90zaX1yoSGXNdUsexN4PXPC3itRgZ-OCRlVtGRuZvGuFe4UMes"/>
+</div>
+<div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-background/90 to-transparent">
+<div class="flex justify-between items-end">
+<div>
+<span class="font-label-caps text-label-caps text-secondary-container mb-2 block">SHORT / CLASSIC</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">The Executive Fade</h3>
+</div>
+<div class="flex gap-2">
+<button class="p-4 bg-surface/40 backdrop-blur-md border border-white/10 hover:bg-primary hover:text-on-primary transition-all rounded-full group/btn">
+<span class="material-symbols-outlined">face</span>
+</button>
+<button class="px-6 py-4 bg-primary text-on-primary font-label-caps text-label-caps flex items-center gap-2">
+                                BOOK <span class="material-symbols-outlined">calendar_today</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 2: Vertical Small -->
+<div class="md:col-span-4 group relative overflow-hidden glass-panel specular-border neon-glow-gold transition-all duration-500">
+<div class="h-[600px] w-full overflow-hidden">
+<img alt="Beard Sculpt Low Taper" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A vertical portrait of a man with a sharp beard sculpt and a low taper fade. The background features glowing neon gold vertical lines against a charcoal textured wall. The grooming is impeccable, with every hair aligned. The lighting is soft but directional, highlighting the sharp lines of the beard against the skin in a premium, high-end digital style gallery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXXXPzdC03lNG4XqDx7nM0f8FcSkoPLcALIaUbQzXpgITLjx5VAhGESUrSIM1CwIXd-XePXeygi2qS3vTIglSMFAMrxu6S6Xxa_zeEHGcq49vCrs9iTC7VxSyMuwCwnwSC9NH9z6vzYCzC5yCPxrqApUcIrrGQPFtPPEsCTFd2mZehpyEw1ySD_-wt-BoEoJ31XDvP5urD1hRvym6uqckzmvuYgx2_AlhsaoZuC71oP5f0TIG1S28UWZS5k_1lruEZq-QX-ri8E34"/>
+</div>
+<div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background/90 to-transparent">
+<span class="font-label-caps text-label-caps text-secondary-container mb-2 block">BEARD / PRECISION</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4">Sculpted Minimalist</h3>
+<button class="w-full py-4 border border-primary/40 text-primary font-label-caps text-label-caps hover:bg-primary/10 transition-colors">
+                        TRY AI PREVIEW
+                    </button>
+</div>
+</div>
+<!-- Item 3: Grid Small -->
+<div class="md:col-span-4 group relative overflow-hidden glass-panel specular-border neon-glow-gold transition-all duration-500">
+<div class="h-[400px] w-full overflow-hidden">
+<img alt="Textured Flow" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A medium-length textured style with a natural flow on a man sitting in a vintage yet modernized leather barber chair. Soft amber lighting spills from the side, creating long shadows and high-end depth. The style is relaxed yet expensive. The aesthetic is Lumina Noir, focusing on the interplay between organic hair texture and the mechanical precision of the environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAx2PL0sbzt8vt6XA3haTFXl6d4BeHMJwm6S587QK3-XbWA-0W6CMBCCyTcwW8xNktY-8R8S1-sdE42yyM440U9jOGcCE6T2jQCeJNSSPCYFsFYnKyiJ-IhpYrNeHL8yafzmM0YdZlY-ayZmqQlDTS4rKltxKiVOE46T2tYCbL9eERy-Jnt_Vxtg7D-gv1IyrzPVmh4pDLF92j4StwfaYS_TU4F935ovRFcTqregJ7pKt1o1R9l4CuRWZrDEmyJUrT0nFLjHyjbi5g"/>
+</div>
+<div class="p-6">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-1 block">MEDIUM / NATURAL</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4">Lunar Flow</h3>
+<div class="flex justify-between items-center">
+<span class="font-label-caps text-label-caps text-primary">$45.00</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">bookmark</button>
+</div>
+</div>
+</div>
+<!-- Item 4: Grid Small -->
+<div class="md:col-span-4 group relative overflow-hidden glass-panel specular-border neon-glow-gold transition-all duration-500">
+<div class="h-[400px] w-full overflow-hidden">
+<img alt="Buzz Cut Surgical Line" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A sharp buzz cut with a surgical line detail and a high skin fade. The scalp shows precision detail. Lighting is high-tech, using a ring light to create a circular catchlight in the eye. The overall mood is cold, clinical, and futuristic, with a palette of deep blacks, greys, and a single sharp gold neon line indicating a premium grooming service." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_JofE6-6pFZ4qhe-uJgZwNOJv0tYWs6T8W_tNPtLc45K_HJQoUYuggNIx9PjSGdlW_J3eJfdyp_VXOuhDKDk2XhZCCXVaCTWrV8iu31xQLSCifMdsTV6btCO-Yvf1cz4tBW63Vj6Ogisgq5bk97tAfPPCN5vlEWwQhcL2AR7Th5w99c48Jd_R37NYts4KehmMOap5ORqlxX56zvL9UcL5_Jg2UWaMc3qpGnWWTyYGWotJhAM3T4Ac7GuMPWbcrZ-zZntXjYnZGWY"/>
+</div>
+<div class="p-6">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-1 block">SHORT / MODERN</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4">Cyber Taper</h3>
+<div class="flex justify-between items-center">
+<span class="font-label-caps text-label-caps text-primary">$35.00</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">bookmark</button>
+</div>
+</div>
+</div>
+<!-- Item 5: Grid Small -->
+<div class="md:col-span-4 group relative overflow-hidden glass-panel specular-border neon-glow-gold transition-all duration-500">
+<div class="h-[400px] w-full overflow-hidden">
+<img alt="Man Bun Undercut" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A man with long, dark hair tied in a professional man bun with a sharp undercut. The style is displayed in a moody, low-light environment with steam rising subtly in the background, suggesting a hot towel treatment. The color palette is dark obsidian with gold highlights on the hair's sheen. The composition is artistic and high-fashion." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVlKPV7KWJilWfCUA6soCFjr6U1UVpvU15UxQ6S8WfI_hiuqAal61gY9-wd8AyCIjJE4aKQ5EwF27O3U68S_YvtJ4nIXxMcCr_ysCBP6cFlhEJGnew8XXUT_IV8VViDexeiIFQa_uzKwQoTEAXD7VYNfY8nEWRV9yTxSfcLRGMS4YHlpX4N_wTavx9Ebc0J0knhjRIdzVlRDvD-miOOfeKmOmAnO-o_EEfMvWh2xUvE_ur8Pz58cq6laHPjZoQYw6WXmBw-G-8HQ4"/>
+</div>
+<div class="p-6">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-1 block">LONG / ARTISTIC</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4">Zenith Knot</h3>
+<div class="flex justify-between items-center">
+<span class="font-label-caps text-label-caps text-primary">$55.00</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">bookmark</button>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="px-margin-desktop py-24 bg-surface-container-lowest/40 backdrop-blur-md border-y border-white/5 relative overflow-hidden">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px]"></div>
+<div class="relative z-10 text-center max-w-3xl mx-auto">
+<h2 class="font-display-lg text-headline-md text-on-surface mb-6">Didn't find your match?</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-12">Consult with our Elite Stylists for a bespoke grooming experience tailored to your unique facial structure and lifestyle.</p>
+<div class="flex flex-col md:flex-row gap-6 justify-center">
+<button class="bg-primary text-on-primary px-10 py-5 font-label-caps text-label-caps tracking-widest shadow-[0_10px_30px_rgba(212,175,55,0.2)] hover:shadow-primary/40 transition-all">
+                        BOOK A CONSULTATION
+                    </button>
+<button class="glass-panel border border-white/20 text-on-surface px-10 py-5 font-label-caps text-label-caps hover:bg-white/5 transition-all">
+                        VIEW FULL MENU
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-auto border-t border-white/10 bg-surface-container-lowest/40 backdrop-blur-md flex flex-col md:flex-row justify-between items-center px-margin-desktop py-12 w-full gap-8">
+<div class="flex flex-col gap-2">
+<div class="font-display-lg text-headline-sm text-primary">Hii-Hair-Mens-Parler</div>
+<p class="font-body-md text-body-md text-on-surface-variant">© 2024 Hii-Hair-Mens-Parler. Precision Grooming Excellence.</p>
+</div>
+<div class="flex gap-8">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">Careers</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">Contact</a>
+</div>
+<div class="flex gap-4">
+<button class="w-10 h-10 flex items-center justify-center glass-panel border border-white/10 text-on-surface-variant hover:text-primary hover:border-primary transition-all">
+<span class="material-symbols-outlined text-[18px]">share</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center glass-panel border border-white/10 text-on-surface-variant hover:text-primary hover:border-primary transition-all">
+<span class="material-symbols-outlined text-[18px]">hub</span>
+</button>
+</div>
+</footer>
+<script>
+        // Subtle Mouse move parallax for glass cards
+        document.querySelectorAll('.glass-panel').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+
+        // Hover animations for filtering
+        const filterButtons = document.querySelectorAll('button[class*="font-label-caps"]');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => b.classList.remove('border-b-2', 'border-primary', 'text-primary'));
+                filterButtons.forEach(b => {
+                    if(!b.classList.contains('bg-primary')) {
+                        b.classList.add('text-on-surface-variant');
+                    }
+                });
+                btn.classList.add('border-b-2', 'border-primary', 'text-primary');
+                btn.classList.remove('text-on-surface-variant');
+            });
+        });
+    </script>
+
+<style id="wvx-hiihair-override">
+html, body {
+  overflow-x: hidden !important;
+  scrollbar-width: thin;
+}
+a, button, [role="button"] {
+  cursor: pointer;
+}
+</style>
+<script>
+(function(){
+  var PAGE = "gallery";
+  function send(msg){
+    try{
+      if(window.parent && window.parent !== window){
+        window.parent.postMessage(msg, '*');
+      }
+    }catch(e){}
+  }
+  document.addEventListener('click', function(e){
+    var link = e.target.closest('a');
+    if(link){
+      var href = link.getAttribute('href') || '';
+      if(!href || href === '#' || href.indexOf('http') !== 0){
+        e.preventDefault();
+      }
+    }
+    var ctrl = e.target.closest('a, button, [role="button"]');
+    if(!ctrl) return;
+    var raw = (ctrl.textContent || '').replace(/\s+/g,' ').trim().toLowerCase();
+    var iconEl = ctrl.querySelector('.material-symbols-outlined');
+    var icon = iconEl ? (iconEl.textContent || '').trim().toLowerCase() : '';
+
+    if(raw.indexOf('hii-hair-mens-parler') === 0 || (ctrl.closest('nav') && icon === 'home')){
+      send({ type: 'hh-nav', page: 'landing' });
+      return;
+    }
+    if(raw.indexOf('view lookbook') >= 0 || raw.indexOf('gallery') >= 0 || raw.indexOf('saved styles') >= 0){
+      send({ type: 'hh-nav', page: 'gallery' });
+      return;
+    }
+    if(raw.indexOf('book now') >= 0 || raw.indexOf('secure your slot') >= 0 || raw.indexOf('book this look') >= 0 || raw.indexOf('rebook') >= 0 || raw.indexOf('new appointment') >= 0 || raw.indexOf('reschedule') >= 0){
+      send({ type: 'hh-nav', page: 'booking' });
+      return;
+    }
+    if(raw.indexOf('ai style preview') >= 0 || icon === 'account_circle' || raw === 'account_circle'){
+      send({ type: 'hh-nav', page: 'customer-ai' });
+      return;
+    }
+    if(raw.indexOf('membership') >= 0){
+      send({ type: 'hh-nav', page: 'customer-saved' });
+      return;
+    }
+    if(raw.indexOf('stylists') >= 0){
+      send({ type: 'hh-nav', page: 'gallery' });
+      return;
+    }
+    if(raw.indexOf('services') >= 0 && PAGE !== 'landing'){
+      send({ type: 'hh-nav', page: 'landing' });
+      return;
+    }
+    if(PAGE === 'staff'){
+      if(raw.indexOf('online') >= 0 || raw.indexOf('offline') >= 0 || raw.indexOf('start session') >= 0 || raw.indexOf('complete') >= 0){
+        send({ type: 'hh-toast', message: 'Staff action: ' + raw.replace(icon,'').trim() });
+        return;
+      }
+    }
+    if(PAGE === 'admin'){
+      if(raw.indexOf('bookings') >= 0 || raw.indexOf('staff') >= 0 || raw.indexOf('analytics') >= 0 || raw.indexOf('export') >= 0){
+        send({ type: 'hh-toast', message: 'Admin module: ' + raw.replace(icon,'').trim() });
+        return;
+      }
+    }
+    if(PAGE === 'booking'){
+      if(raw.indexOf('confirm') >= 0 || raw.indexOf('complete booking') >= 0 || raw.indexOf('am') >= 0 || raw.indexOf('pm') >= 0){
+        send({ type: 'hh-toast', message: 'Slot selected: ' + raw.replace(icon,'').trim() });
+        return;
+      }
+    }
+    var clean = raw.replace(icon, '').trim();
+    if(clean && clean.length < 40){
+      send({ type: 'hh-toast', message: clean.charAt(0).toUpperCase() + clean.slice(1) });
+    }
+  });
+})();
+</script>
+
+</body></html>
