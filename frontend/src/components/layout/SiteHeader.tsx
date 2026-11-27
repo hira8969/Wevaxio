@@ -3,7 +3,6 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, ChevronDown, Menu, Search, X } from 'lucide-react';
 import { SearchCommandModal } from '@/components/common/SearchCommandModal';
-import { ThemeToggle } from '@/components/common/ThemeToggle';
 import { WevaxioLogo } from '@/components/common/WevaxioLogo';
 import { MagneticButton } from '@/components/buttons/MagneticButton';
 import { IndustriesMegaMenu } from '@/components/navigation/IndustriesMegaMenu';
@@ -139,8 +138,6 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <ThemeToggle />
-
             <button
               type="button"
               onClick={() => {
@@ -301,10 +298,6 @@ export function SiteHeader() {
             </nav>
 
             <div className="mt-6 space-y-3">
-              <div className="flex items-center justify-between rounded-xl border border-wvx-border bg-wvx-surface px-4 py-3">
-                <span className="text-sm text-wvx-secondary">Interface Theme</span>
-                <ThemeToggle showLabel />
-              </div>
               <Link
                 to="/request-demo"
                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-future py-3.5 text-sm font-semibold text-white"
