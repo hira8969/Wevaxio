@@ -18,8 +18,8 @@ const envSchema = z.object({
         .min(24, 'JWT_SECRET must be at least 24 characters')
         .default('wevaxio_dev_super_secret_change_in_production_2026_x9k2m'),
     JWT_EXPIRES_IN: z.string().default('7d'),
-    CORS_ORIGIN: z.string().default('http://localhost:5173'),
-    SITE_URL: z.string().url().default('http://localhost:5173'),
+    CORS_ORIGIN: z.string().default('https://wevaxio.com,https://www.wevaxio.com,http://localhost:5173,http://localhost:3000'),
+    SITE_URL: z.string().url().default('https://wevaxio.com'),
     ADMIN_EMAIL: z.string().email().default('admin@wevaxio.com'),
     ADMIN_PASSWORD: z.string().min(8).default('WevaxioAdmin#2026'),
     ADMIN_NAME: z.string().min(2).default('WEVAXIO Principal Admin'),
