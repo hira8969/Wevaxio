@@ -1,11 +1,17 @@
 import axios from 'axios';
 
-const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+const DEFAULT_PROD_API = 'https://wevaxio.onrender.com';
+const rawApiUrl = (import.meta.env.VITE_API_URL || '').trim();
+const isLocalHost =
+  typeof window !== 'undefined' &&
+  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+
+const API_BASE = (rawApiUrl || (!isLocalHost ? DEFAULT_PROD_API : '')).replace(/\/+$/, '');
 const TOKEN_STORAGE_KEY = 'wevaxio_admin_jwt';
 
 export const api = axios.create({
   baseURL: `${API_BASE}/api`,
-  timeout: 20000,
+  timeout: 45000,
 });
 
 api.interceptors.request.use((config) => {
