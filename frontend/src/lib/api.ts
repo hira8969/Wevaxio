@@ -5,8 +5,11 @@ const rawApiUrl = (import.meta.env.VITE_API_URL || '').trim();
 const isLocalHost =
   typeof window !== 'undefined' &&
   (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+const isEnvLocalUrl = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(rawApiUrl);
 
-const API_BASE = (rawApiUrl || (!isLocalHost ? DEFAULT_PROD_API : '')).replace(/\/+$/, '');
+const API_BASE = (
+  !isLocalHost && (!rawApiUrl || isEnvLocalUrl) ? DEFAULT_PROD_API : rawApiUrl
+).replace(/\/+$/, '');
 const TOKEN_STORAGE_KEY = 'wevaxio_admin_jwt';
 
 export const api = axios.create({
