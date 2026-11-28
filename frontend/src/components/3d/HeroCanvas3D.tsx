@@ -83,14 +83,18 @@ function NeuralSculpture({ isMobile, isDark }: { isMobile: boolean; isDark: bool
           />
         </mesh>
 
-        <mesh scale={0.64}>
-          <sphereGeometry args={[1, 48, 48]} />
-          <meshBasicMaterial
-            color={isDark ? '#38BDF8' : '#60A5FA'}
-            transparent
-            opacity={isDark ? 0.22 : 0.14}
-          />
-        </mesh>
+        {isDark && (
+          <mesh scale={0.64}>
+            <sphereGeometry args={[1, 48, 48]} />
+            <meshBasicMaterial
+              color="#38BDF8"
+              transparent
+              opacity={0.18}
+              blending={THREE.AdditiveBlending}
+              depthWrite={false}
+            />
+          </mesh>
+        )}
 
         <mesh ref={ringOneRef} rotation={[Math.PI / 3, 0.25, 0]}>
           <torusGeometry args={[1.52, 0.011, 16, 120]} />
