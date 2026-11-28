@@ -40,5 +40,7 @@ Copy `frontend/.env.example` to `frontend/.env` and configure:
 2. Provide a strong, unique `JWT_SECRET` and production `MONGO_URI`.
 3. Restrict `CORS_ORIGIN` to your production domain(s).
 4. Run `npm run typecheck && npm run build` in `frontend/`.
-5. Serve `frontend/dist/` via a CDN or reverse proxy (Nginx/Vercel/Cloudflare) and run `node src/server.js` for the backend.
+5. Create the backend service from [`render.yaml`](./render.yaml) using Render Blueprints. Set the prompted `MONGO_URI`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` values in Render; keep them private.
+6. Deploy the frontend from `frontend/` to Vercel. Its `/api/*` rewrite proxies requests to the Render service, so leave `VITE_API_URL` unset in Vercel. If the Render service name changes, update the destination in `frontend/vercel.json` to match its `onrender.com` URL.
+7. Deploy the Render API before deploying the Vercel rewrite. The free Render plan may sleep when idle, so the first request can take longer while it wakes.
 
