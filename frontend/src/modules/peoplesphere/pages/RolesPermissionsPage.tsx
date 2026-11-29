@@ -1,20 +1,79 @@
 import React, { useState } from 'react';
 import { Plus, Edit, Shield } from 'lucide-react';
+import { toast } from 'sonner';
 import { psRoles } from '../data/mockData';
 import { PSLayout } from '../layouts/PSLayout';
 
-export function RolesPermissionsPage() {
-  const [showModal, setShowModal] = useState(false);
+type RoleItem = typeof psRoles[number];
 
-  const permissionsMap: Record<string, string[]> = {
+const ALL_PERMISSIONS = [
+  'Employee Records', 'Payroll', 'Leave Approvals', 'Recruitment',
+  'Performance', 'Reports', 'Settings', 'Roles', 'Documents', 'Announcements'
+];
+
+export function RolesPermissionsPage() {
+  const [roles, setRoles] = useState<RoleItem[]>(psRoles);
+  const [permissionsMap, setPermissionsMap] = useState<Record<string, string[]>>({
     'HR Administrator': ['Employee Records', 'Payroll', 'Leave Approvals', 'Recruitment', 'Performance', 'Reports', 'Settings', 'Roles', 'Documents'],
     'Manager': ['View Team', 'Leave Approvals', 'Performance Reviews', 'View Payroll'],
     'Employee': ['View Profile', 'Apply Leave', 'Submit Expenses', 'View Documents', 'View Announcements'],
     'Finance Officer': ['Payroll Management', 'Expense Approvals', 'Financial Reports'],
     'Recruiter': ['Job Postings', 'Candidate Management', 'Interview Scheduling'],
-  };
+  });
+  const [showModal, setShowModal] = useState(false);
+  const [editingRole, setEditingRole] = useState<RoleItem | null>(null);
+  const [form, setForm] = useState({ name: '', description: '', permissions: [] as string[] });
 
   const roleColors = ['blue', 'violet', 'teal', 'emerald', 'amber'] as const;
+
+  const openAdd = () => {
+    setEditingRole(null);
+    setForm({ name: '', description: '', permissions: ['Employee Records'] });
+    setShowModal(true);
+  };
+
+  const openEdit = (role: RoleItem) => {
+    setEditingRole(role);
+    setForm({
+      name: role.name,
+      description: role.description,
+      permissions: permissionsMap[role.name] || [],
+    });
+    setShowModal(true);
+  };
+
+  const togglePerm = (perm: string) => {
+    setForm(f => ({
+      ...f,
+      permissions: f.permissions.includes(perm)
+        ? f.permissions.filter(p => p !== perm)
+        : [...f.permissions, perm],
+    }));
+  };
+
+  const handleSave = () => {
+    if (!form.name.trim()) return;
+    const roleName = form.name.trim();
+    if (editingRole) {
+      setRoles(prev =>
+        prev.map(r => (r.id === editingRole.id ? { ...r, name: roleName, description: form.description.trim() || r.description } : r))
+      );
+      setPermissionsMap(prev => ({ ...prev, [roleName]: form.permissions }));
+      toast.success(`Updated role: ${roleName}`);
+    } else {
+      const newRole: RoleItem = {
+        id: `role${roles.length + 1}`,
+        name: roleName,
+        description: form.description.trim() || 'Custom HRMS role',
+        users: 0,
+        permissions: form.permissions,
+      };
+      setRoles(prev => [...prev, newRole]);
+      setPermissionsMap(prev => ({ ...prev, [roleName]: form.permissions }));
+      toast.success(`Created role: ${roleName}`);
+    }
+    setShowModal(false);
+  };
 
   return (
     <PSLayout pageTitle="Roles & Permissions">
@@ -24,14 +83,14 @@ export function RolesPermissionsPage() {
           <p className="ps-page-subtitle">Manage access control and role-based permissions</p>
         </div>
         <div className="ps-page-actions">
-          <button className="ps-btn ps-btn-primary" onClick={() => setShowModal(true)}>
+          <button className="ps-btn ps-btn-primary" onClick={openAdd}>
             <Plus size={14} /> Add Role
           </button>
         </div>
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-        {psRoles.map((role, i) => (
+        {roles.map((role, i) => (
           <div key={role.id} className="ps-card">
             <div className="ps-card-body">
               <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '1rem', marginBottom: '0.75rem' }}>
@@ -46,7 +105,7 @@ export function RolesPermissionsPage() {
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   <span className={`ps-badge ps-badge-${roleColors[i % roleColors.length]}`}>{role.users} users</span>
-                  <button className="ps-btn ps-btn-sm ps-btn-secondary"><Edit size={12} /> Edit</button>
+                  <button className="ps-btn ps-btn-sm ps-btn-secondary" onClick={() => openEdit(role)}><Edit size={12} /> Edit</button>
                 </div>
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.375rem' }}>
@@ -70,25 +129,25 @@ export function RolesPermissionsPage() {
         <div className="ps-modal-overlay" onClick={() => setShowModal(false)}>
           <div className="ps-modal" onClick={e => e.stopPropagation()}>
             <div className="ps-modal-header">
-              <div className="ps-modal-title">Create New Role</div>
+              <div className="ps-modal-title">{editingRole ? `Edit Role · ${editingRole.name}` : 'Create New Role'}</div>
               <button className="ps-icon-btn" onClick={() => setShowModal(false)}><span style={{ fontSize: 16 }}>✕</span></button>
             </div>
             <div className="ps-modal-body">
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 <div className="ps-form-group">
                   <label className="ps-label">Role Name *</label>
-                  <input className="ps-input" placeholder="e.g. Team Lead" />
+                  <input className="ps-input" placeholder="e.g. Team Lead" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} />
                 </div>
                 <div className="ps-form-group">
                   <label className="ps-label">Description</label>
-                  <textarea className="ps-textarea" placeholder="Describe what this role can do…" />
+                  <textarea className="ps-textarea" placeholder="Describe what this role can do…" value={form.description} onChange={e => setForm(f => ({ ...f, description: e.target.value }))} />
                 </div>
                 <div>
                   <label className="ps-label" style={{ display: 'block', marginBottom: '0.5rem' }}>Permissions</label>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.375rem' }}>
-                    {['Employee Records', 'Leave Approvals', 'Payroll View', 'Performance Reviews', 'Recruitment', 'Reports', 'Documents', 'Announcements'].map(p => (
+                    {ALL_PERMISSIONS.map(p => (
                       <label key={p} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: 13, cursor: 'pointer' }}>
-                        <input type="checkbox" /> {p}
+                        <input type="checkbox" checked={form.permissions.includes(p)} onChange={() => togglePerm(p)} /> {p}
                       </label>
                     ))}
                   </div>
@@ -97,7 +156,7 @@ export function RolesPermissionsPage() {
             </div>
             <div className="ps-modal-footer">
               <button className="ps-btn ps-btn-secondary" onClick={() => setShowModal(false)}>Cancel</button>
-              <button className="ps-btn ps-btn-primary" onClick={() => setShowModal(false)}>Create Role</button>
+              <button className="ps-btn ps-btn-primary" onClick={handleSave}>{editingRole ? 'Save Role' : 'Create Role'}</button>
             </div>
           </div>
         </div>

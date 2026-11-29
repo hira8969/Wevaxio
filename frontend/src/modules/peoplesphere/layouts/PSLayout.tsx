@@ -4,10 +4,10 @@ import {
   LayoutDashboard, Users, Clock, Calendar, DollarSign,
   Briefcase, TrendingUp, Building2, AlarmClock, Receipt,
   FileText, Megaphone, BarChart3, Shield, Settings,
-  ChevronLeft, ChevronRight, LogOut, Bell, Search,
-  Menu, X
+  ChevronLeft, ChevronRight, Bell, Search,
+  Menu, ExternalLink
 } from 'lucide-react';
-import { psCurrentUser } from '../data/mockData';
+import { psCurrentUser, psEmployees, psLeaveRequests, psAnnouncements } from '../data/mockData';
 import '../styles/peoplesphere.css';
 
 const navItems = [
@@ -63,20 +63,23 @@ const navItems = [
   }
 ];
 
+const allNavFlat = navItems.flatMap(s => s.items);
+
 interface PSSidebarProps {
   collapsed: boolean;
   onToggle: () => void;
   mobileOpen: boolean;
+  onCloseMobile: () => void;
 }
 
-function PSSidebar({ collapsed, onToggle, mobileOpen }: PSSidebarProps) {
+function PSSidebar({ collapsed, mobileOpen, onCloseMobile }: PSSidebarProps) {
   const navigate = useNavigate();
   const location = useLocation();
 
   return (
     <aside className={`ps-sidebar ${collapsed ? 'collapsed' : ''} ${mobileOpen ? 'mobile-open' : ''}`}>
       {/* Brand */}
-      <div className="ps-sidebar-brand">
+      <div className="ps-sidebar-brand" style={{ cursor: 'pointer' }} onClick={() => { navigate('/peoplesphere'); onCloseMobile(); }}>
         <div className="ps-sidebar-brand-icon">PS</div>
         <div className="ps-sidebar-brand-text">
           <div className="ps-sidebar-brand-name">PeopleSphere</div>
@@ -97,7 +100,7 @@ function PSSidebar({ collapsed, onToggle, mobileOpen }: PSSidebarProps) {
                 <button
                   key={item.id}
                   className={`ps-nav-item ${isActive ? 'active' : ''}`}
-                  onClick={() => navigate(item.path)}
+                  onClick={() => { navigate(item.path); onCloseMobile(); }}
                   title={collapsed ? item.label : undefined}
                   style={{ width: '100%', textAlign: 'left', border: 'none', background: isActive ? 'rgba(37,99,235,0.2)' : 'transparent' }}
                 >
@@ -114,7 +117,21 @@ function PSSidebar({ collapsed, onToggle, mobileOpen }: PSSidebarProps) {
 
       {/* Footer */}
       <div className="ps-sidebar-footer">
-        <div className="ps-sidebar-user" title={collapsed ? psCurrentUser.name : undefined}>
+        <button
+          className="ps-nav-item"
+          onClick={() => navigate('/')}
+          title={collapsed ? 'Back to WEVAXIO' : undefined}
+          style={{ width: '100%', textAlign: 'left', border: 'none', background: 'transparent', marginBottom: '0.5rem' }}
+        >
+          <span className="ps-nav-icon"><ExternalLink size={15} /></span>
+          <span className="ps-nav-label">WEVAXIO Website</span>
+        </button>
+        <div
+          className="ps-sidebar-user"
+          title={collapsed ? psCurrentUser.name : undefined}
+          style={{ cursor: 'pointer' }}
+          onClick={() => { navigate('/peoplesphere/settings'); onCloseMobile(); }}
+        >
           <div className="ps-avatar">{psCurrentUser.avatar}</div>
           <div className="ps-sidebar-user-info">
             <div className="ps-sidebar-user-name">{psCurrentUser.name}</div>
@@ -133,7 +150,20 @@ interface PSHeaderProps {
   title: string;
 }
 
-function PSHeader({ onMenuToggle, onSidebarCollapse, collapsed, title }: PSHeaderProps) {
+function PSHeader({ onMenuToggle, onSidebarCollapse, collapsed }: PSHeaderProps) {
+  const navigate = useNavigate();
+  const [query, setQuery] = useState('');
+  const [showNotif, setShowNotif] = useState(false);
+  const [unreadCount, setUnreadCount] = useState(
+    psLeaveRequests.filter(l => l.status === 'pending').length + 1
+  );
+
+  const q = query.trim().toLowerCase();
+  const matchedModules = q ? allNavFlat.filter(m => m.label.toLowerCase().includes(q)).slice(0, 4) : [];
+  const matchedEmployees = q ? psEmployees.filter(e =>
+    e.name.toLowerCase().includes(q) || e.department.toLowerCase().includes(q)
+  ).slice(0, 4) : [];
+
   return (
     <header className="ps-header">
       <div className="ps-header-left">
@@ -144,19 +174,118 @@ function PSHeader({ onMenuToggle, onSidebarCollapse, collapsed, title }: PSHeade
         <button className="ps-toggle-btn ps-desktop-collapse-btn" onClick={onSidebarCollapse} aria-label="Collapse sidebar">
           {collapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
         </button>
-        <div className="ps-search">
+        <div className="ps-search" style={{ position: 'relative' }}>
           <Search size={13} style={{ color: 'var(--ps-text-subtle)', flexShrink: 0 }} />
-          <input className="ps-search-input" placeholder="Search employees, modules…" />
+          <input
+            className="ps-search-input"
+            placeholder="Search employees, modules…"
+            value={query}
+            onChange={e => setQuery(e.target.value)}
+          />
+          {q && (matchedModules.length > 0 || matchedEmployees.length > 0) && (
+            <div style={{
+              position: 'absolute', top: 'calc(100% + 6px)', left: 0, right: 0, minWidth: 280,
+              background: 'var(--ps-surface)', border: '1px solid var(--ps-border)',
+              borderRadius: 10, boxShadow: 'var(--ps-shadow-lg)', zIndex: 300, padding: '0.375rem'
+            }}>
+              {matchedModules.map(m => (
+                <button
+                  key={m.id}
+                  onClick={() => { navigate(m.path); setQuery(''); }}
+                  style={{
+                    width: '100%', textAlign: 'left', padding: '0.45rem 0.625rem',
+                    border: 'none', background: 'transparent', borderRadius: 6, cursor: 'pointer',
+                    display: 'flex', justifyContent: 'space-between', fontSize: 12, color: 'var(--ps-text)'
+                  }}
+                >
+                  <span style={{ fontWeight: 600 }}>{m.label}</span>
+                  <span style={{ color: 'var(--ps-text-subtle)' }}>Module</span>
+                </button>
+              ))}
+              {matchedEmployees.map(emp => (
+                <button
+                  key={emp.id}
+                  onClick={() => { navigate(`/peoplesphere/employees/${emp.id}`); setQuery(''); }}
+                  style={{
+                    width: '100%', textAlign: 'left', padding: '0.45rem 0.625rem',
+                    border: 'none', background: 'transparent', borderRadius: 6, cursor: 'pointer',
+                    display: 'flex', justifyContent: 'space-between', fontSize: 12, color: 'var(--ps-text)'
+                  }}
+                >
+                  <span style={{ fontWeight: 600 }}>{emp.name}</span>
+                  <span style={{ color: 'var(--ps-text-subtle)' }}>{emp.department}</span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
-      <div className="ps-header-right">
-        <button className="ps-icon-btn" aria-label="Notifications">
+      <div className="ps-header-right" style={{ position: 'relative' }}>
+        <button className="ps-icon-btn" aria-label="Notifications" onClick={() => setShowNotif(s => !s)}>
           <Bell size={16} />
-          <span className="ps-badge-dot"></span>
+          {unreadCount > 0 && <span className="ps-badge-dot"></span>}
         </button>
-        <div className="ps-avatar" style={{ width: 32, height: 32, fontSize: 12 }}>
+        {showNotif && (
+          <div style={{
+            position: 'absolute', top: 'calc(100% + 8px)', right: 0, width: 300,
+            background: 'var(--ps-surface)', border: '1px solid var(--ps-border)',
+            borderRadius: 12, boxShadow: 'var(--ps-shadow-xl)', zIndex: 300, overflow: 'hidden'
+          }}>
+            <div style={{
+              padding: '0.75rem 1rem', borderBottom: '1px solid var(--ps-border)',
+              display: 'flex', justifyContent: 'space-between', alignItems: 'center'
+            }}>
+              <span style={{ fontWeight: 700, fontSize: 13 }}>Notifications</span>
+              <button
+                className="ps-btn ps-btn-ghost ps-btn-sm"
+                onClick={() => setUnreadCount(0)}
+              >
+                Mark all read
+              </button>
+            </div>
+            <div style={{ maxHeight: 260, overflowY: 'auto' }}>
+              {psLeaveRequests.filter(l => l.status === 'pending').map(l => (
+                <button
+                  key={l.id}
+                  onClick={() => { setShowNotif(false); navigate('/peoplesphere/leave'); }}
+                  style={{
+                    width: '100%', textAlign: 'left', padding: '0.7rem 1rem',
+                    border: 'none', borderBottom: '1px solid var(--ps-border)',
+                    background: 'transparent', cursor: 'pointer'
+                  }}
+                >
+                  <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--ps-text)' }}>
+                    Leave request from {l.employeeName}
+                  </div>
+                  <div style={{ fontSize: 11, color: 'var(--ps-text-muted)' }}>
+                    {l.type} · {l.days} day(s)
+                  </div>
+                </button>
+              ))}
+              {psAnnouncements.slice(0, 1).map(a => (
+                <button
+                  key={a.id}
+                  onClick={() => { setShowNotif(false); navigate('/peoplesphere/announcements'); }}
+                  style={{
+                    width: '100%', textAlign: 'left', padding: '0.7rem 1rem',
+                    border: 'none', background: 'transparent', cursor: 'pointer'
+                  }}
+                >
+                  <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--ps-text)' }}>{a.title}</div>
+                  <div style={{ fontSize: 11, color: 'var(--ps-text-muted)' }}>Announcement · {a.date}</div>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        <button
+          className="ps-avatar"
+          title="HRMS Settings"
+          onClick={() => navigate('/peoplesphere/settings')}
+          style={{ width: 32, height: 32, fontSize: 12, border: 'none', cursor: 'pointer' }}
+        >
           {psCurrentUser.avatar}
-        </div>
+        </button>
       </div>
     </header>
   );
@@ -178,6 +307,7 @@ export function PSLayout({ children, pageTitle }: PSLayoutProps) {
           collapsed={collapsed}
           onToggle={() => setCollapsed(c => !c)}
           mobileOpen={mobileOpen}
+          onCloseMobile={() => setMobileOpen(false)}
         />
         {mobileOpen && (
           <div

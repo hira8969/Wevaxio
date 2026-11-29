@@ -1,7 +1,9 @@
 import React from 'react';
-import { BarChart, Bar, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
-import { psPayrollTrend, psDeptDistribution, psMonthlyHeadcount, psLeaveRequests } from '../data/mockData';
+import { BarChart, Bar, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
+import { toast } from 'sonner';
+import { psPayrollTrend, psDeptDistribution } from '../data/mockData';
 import { PSLayout } from '../layouts/PSLayout';
+import { downloadCsv } from '../utils/exportCsv';
 
 const COLORS = ['#2563eb', '#7c3aed', '#059669', '#d97706', '#0891b2', '#e11d48', '#4f46e5', '#64748b'];
 
@@ -30,8 +32,32 @@ export function ReportsAnalyticsPage() {
           <p className="ps-page-subtitle">Company-wide HR insights and analytics</p>
         </div>
         <div className="ps-page-actions">
-          <button className="ps-btn ps-btn-secondary">Export PDF</button>
-          <button className="ps-btn ps-btn-secondary">Export Excel</button>
+          <button
+            className="ps-btn ps-btn-secondary"
+            onClick={() => { toast.info('Opening print/PDF dialog…'); window.print(); }}
+          >
+            Export PDF
+          </button>
+          <button
+            className="ps-btn ps-btn-secondary"
+            onClick={() => {
+              downloadCsv(
+                'hr-analytics-report.csv',
+                ['Department', 'Headcount', 'Avg Attendance', 'Open Positions', 'Avg Performance', 'Budget Utilized'],
+                psDeptDistribution.map((d, i) => [
+                  d.dept,
+                  d.count,
+                  `${(90 + (i * 3) % 8).toFixed(1)}%`,
+                  i % 3 === 0 ? 1 : 0,
+                  `${80 + (i * 5) % 15}%`,
+                  `${(60 + (i * 7) % 35).toFixed(0)}%`,
+                ])
+              );
+              toast.success('Analytics Excel/CSV exported');
+            }}
+          >
+            Export Excel
+          </button>
         </div>
       </div>
 

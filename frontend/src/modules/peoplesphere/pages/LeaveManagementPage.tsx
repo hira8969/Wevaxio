@@ -1,14 +1,25 @@
 import React, { useState } from 'react';
 import { CheckCircle, XCircle, Clock, Calendar, Download } from 'lucide-react';
-import { psLeaveRequests, psLeaveTypes } from '../data/mockData';
+import { toast } from 'sonner';
+import { psLeaveRequests, psLeaveTypes, psEmployees } from '../data/mockData';
 import { PSLayout } from '../layouts/PSLayout';
+import { downloadCsv } from '../utils/exportCsv';
 
 export function LeaveManagementPage() {
-  const [activeTab, setActiveTab] = useState('requests');
+  const [activeTab, setActiveTab] = useState<'requests' | 'leave-types' | 'balance'>('requests');
   const [filter, setFilter] = useState('all');
+  const [requests, setRequests] = useState(psLeaveRequests);
+  const [leaveTypes, setLeaveTypes] = useState(psLeaveTypes);
   const [showModal, setShowModal] = useState(false);
+  const [form, setForm] = useState({
+    employeeId: psEmployees[0].id,
+    type: psLeaveTypes[0].name,
+    from: '2026-12-01',
+    to: '2026-12-02',
+    reason: '',
+  });
 
-  const filtered = psLeaveRequests.filter(l => filter === 'all' || l.status === filter);
+  const filtered = requests.filter(l => filter === 'all' || l.status === filter);
 
   const statusBadge = (s: string) => {
     if (s === 'approved') return 'ps-badge-emerald';
@@ -18,10 +29,54 @@ export function LeaveManagementPage() {
   };
 
   const counts = {
-    all: psLeaveRequests.length,
-    pending: psLeaveRequests.filter(l => l.status === 'pending').length,
-    approved: psLeaveRequests.filter(l => l.status === 'approved').length,
-    rejected: psLeaveRequests.filter(l => l.status === 'rejected').length,
+    all: requests.length,
+    pending: requests.filter(l => l.status === 'pending').length,
+    approved: requests.filter(l => l.status === 'approved').length,
+    rejected: requests.filter(l => l.status === 'rejected').length,
+  };
+
+  const handleAction = (id: string, status: 'approved' | 'rejected') => {
+    setRequests(prev => prev.map(l => (l.id === id ? { ...l, status } : l)));
+    toast.success(`Leave request ${status}`);
+  };
+
+  const handleExport = () => {
+    downloadCsv(
+      'leave-requests.csv',
+      ['Employee', 'Type', 'From', 'To', 'Days', 'Reason', 'Status'],
+      filtered.map(l => [l.employeeName, l.type, l.from, l.to, l.days, l.reason, l.status])
+    );
+    toast.success('Leave requests exported');
+  };
+
+  const handleSubmitRequest = () => {
+    const emp = psEmployees.find(e => e.id === form.employeeId) || psEmployees[0];
+    const fromDate = new Date(form.from);
+    const toDate = new Date(form.to);
+    const diffDays = Math.max(1, Math.round((toDate.getTime() - fromDate.getTime()) / (1000 * 60 * 60 * 24)) + 1);
+    const newReq = {
+      id: `l${String(requests.length + 1).padStart(3, '0')}`,
+      employeeId: emp.id,
+      employeeName: emp.name,
+      type: form.type,
+      from: form.from,
+      to: form.to,
+      days: Number.isNaN(diffDays) ? 1 : diffDays,
+      reason: form.reason.trim() || 'Personal leave',
+      status: 'pending',
+      appliedOn: '2026-11-29',
+    };
+    setRequests(prev => [newReq, ...prev]);
+    toast.success('Leave request submitted');
+    setShowModal(false);
+    setForm(f => ({ ...f, reason: '' }));
+  };
+
+  const handleAdjustDays = (id: string) => {
+    setLeaveTypes(prev =>
+      prev.map(lt => (lt.id === id ? { ...lt, daysAllowed: lt.daysAllowed + 1 } : lt))
+    );
+    toast.success('Leave allowance updated');
   };
 
   return (
@@ -32,7 +87,7 @@ export function LeaveManagementPage() {
           <p className="ps-page-subtitle">Track, approve and manage employee leave requests</p>
         </div>
         <div className="ps-page-actions">
-          <button className="ps-btn ps-btn-secondary"><Download size={14} /> Export</button>
+          <button className="ps-btn ps-btn-secondary" onClick={handleExport}><Download size={14} /> Export</button>
           <button className="ps-btn ps-btn-primary" onClick={() => setShowModal(true)}>+ Add Request</button>
         </div>
       </div>
@@ -67,7 +122,6 @@ export function LeaveManagementPage() {
 
       {activeTab === 'requests' && (
         <>
-          {/* Status Filter */}
           <div className="ps-filter-bar">
             {(['all', 'pending', 'approved', 'rejected'] as const).map(s => (
               <button key={s} className={`ps-btn ps-btn-sm ${filter === s ? 'ps-btn-primary' : 'ps-btn-secondary'}`}
@@ -106,8 +160,8 @@ export function LeaveManagementPage() {
                     <td>
                       {leave.status === 'pending' && (
                         <div className="ps-table-actions">
-                          <button className="ps-btn ps-btn-sm ps-btn-primary">Approve</button>
-                          <button className="ps-btn ps-btn-sm ps-btn-danger">Reject</button>
+                          <button className="ps-btn ps-btn-sm ps-btn-primary" onClick={() => handleAction(leave.id, 'approved')}>Approve</button>
+                          <button className="ps-btn ps-btn-sm ps-btn-danger" onClick={() => handleAction(leave.id, 'rejected')}>Reject</button>
                         </div>
                       )}
                     </td>
@@ -121,12 +175,14 @@ export function LeaveManagementPage() {
 
       {activeTab === 'leave-types' && (
         <div className="ps-grid-3" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))' }}>
-          {psLeaveTypes.map(lt => (
+          {leaveTypes.map(lt => (
             <div key={lt.id} className="ps-card">
               <div className="ps-card-body">
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
                   <span className={`ps-badge ps-badge-${lt.color}`}>{lt.name}</span>
-                  <button className="ps-btn ps-btn-ghost ps-btn-sm"><Clock size={12} /></button>
+                  <button className="ps-btn ps-btn-ghost ps-btn-sm" title="Increase allowance by 1 day" onClick={() => handleAdjustDays(lt.id)}>
+                    +1d
+                  </button>
                 </div>
                 <div style={{ fontSize: 28, fontWeight: 700, color: 'var(--ps-text)' }}>{lt.daysAllowed}</div>
                 <div style={{ fontSize: 12, color: 'var(--ps-text-muted)' }}>days allowed per year</div>
@@ -176,33 +232,35 @@ export function LeaveManagementPage() {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 <div className="ps-form-group">
                   <label className="ps-label">Employee *</label>
-                  <select className="ps-select"><option>Select employee</option></select>
+                  <select className="ps-select" value={form.employeeId} onChange={e => setForm(f => ({ ...f, employeeId: e.target.value }))}>
+                    {psEmployees.map(emp => <option key={emp.id} value={emp.id}>{emp.name}</option>)}
+                  </select>
                 </div>
                 <div className="ps-form-group">
                   <label className="ps-label">Leave Type *</label>
-                  <select className="ps-select">
-                    {psLeaveTypes.map(lt => <option key={lt.id}>{lt.name}</option>)}
+                  <select className="ps-select" value={form.type} onChange={e => setForm(f => ({ ...f, type: e.target.value }))}>
+                    {leaveTypes.map(lt => <option key={lt.id} value={lt.name}>{lt.name}</option>)}
                   </select>
                 </div>
                 <div className="ps-form-grid">
                   <div className="ps-form-group">
                     <label className="ps-label">From Date *</label>
-                    <input className="ps-input" type="date" />
+                    <input className="ps-input" type="date" value={form.from} onChange={e => setForm(f => ({ ...f, from: e.target.value }))} />
                   </div>
                   <div className="ps-form-group">
                     <label className="ps-label">To Date *</label>
-                    <input className="ps-input" type="date" />
+                    <input className="ps-input" type="date" value={form.to} onChange={e => setForm(f => ({ ...f, to: e.target.value }))} />
                   </div>
                 </div>
                 <div className="ps-form-group">
                   <label className="ps-label">Reason</label>
-                  <textarea className="ps-textarea" placeholder="Reason for leave…" />
+                  <textarea className="ps-textarea" placeholder="Reason for leave…" value={form.reason} onChange={e => setForm(f => ({ ...f, reason: e.target.value }))} />
                 </div>
               </div>
             </div>
             <div className="ps-modal-footer">
               <button className="ps-btn ps-btn-secondary" onClick={() => setShowModal(false)}>Cancel</button>
-              <button className="ps-btn ps-btn-primary" onClick={() => setShowModal(false)}>Submit Request</button>
+              <button className="ps-btn ps-btn-primary" onClick={handleSubmitRequest}>Submit Request</button>
             </div>
           </div>
         </div>

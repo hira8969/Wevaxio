@@ -1,23 +1,75 @@
 import React, { useState } from 'react';
 import { TrendingUp, Award, Star } from 'lucide-react';
-import { psPerformanceReviews } from '../data/mockData';
+import { toast } from 'sonner';
+import { psPerformanceReviews, psEmployees } from '../data/mockData';
 import { PSLayout } from '../layouts/PSLayout';
 
+type ReviewItem = typeof psPerformanceReviews[number];
+
 export function PerformanceManagementPage() {
-  const [activeTab, setActiveTab] = useState('reviews');
-  const completed = psPerformanceReviews.filter(r => r.status === 'completed');
-  const pending = psPerformanceReviews.filter(r => r.status === 'pending');
-  const avgScore = Math.round(completed.reduce((s, r) => s + r.overall, 0) / completed.length);
+  const [activeTab, setActiveTab] = useState<'reviews' | 'goals'>('reviews');
+  const [reviews, setReviews] = useState<ReviewItem[]>(psPerformanceReviews);
+  const [activeReview, setActiveReview] = useState<ReviewItem | null>(null);
+  const [showCycleModal, setShowCycleModal] = useState(false);
+  const [cycleEmpId, setCycleEmpId] = useState(psEmployees[0].id);
+  const [scores, setScores] = useState({ goals: '90', skills: '88', attendance: '95', feedback: '' });
+
+  const completed = reviews.filter(r => r.status === 'completed');
+  const pending = reviews.filter(r => r.status === 'pending');
+  const avgScore = completed.length ? Math.round(completed.reduce((s, r) => s + r.overall, 0) / completed.length) : 0;
+
+  const openReviewModal = (review: ReviewItem) => {
+    setActiveReview(review);
+    setScores({ goals: '90', skills: '88', attendance: '95', feedback: '' });
+  };
+
+  const handleSaveReview = () => {
+    if (!activeReview) return;
+    const g = Number(scores.goals) || 85;
+    const s = Number(scores.skills) || 85;
+    const a = Number(scores.attendance) || 95;
+    const overall = Math.round((g + s + a) / 3);
+    setReviews(prev =>
+      prev.map(r =>
+        r.id === activeReview.id
+          ? { ...r, overall, goals: g, skills: s, attendance: a, feedback: scores.feedback.trim() || 'Strong quarterly performance.', status: 'completed' }
+          : r
+      )
+    );
+    toast.success(`Completed review for ${activeReview.name}`);
+    setActiveReview(null);
+  };
+
+  const handleCreateCycle = () => {
+    const emp = psEmployees.find(e => e.id === cycleEmpId) || psEmployees[0];
+    const newRev: ReviewItem = {
+      id: `r${String(reviews.length + 1).padStart(3, '0')}`,
+      employeeId: emp.id,
+      name: emp.name,
+      period: 'Q4 2026',
+      overall: 0,
+      goals: 0,
+      skills: 0,
+      attendance: 0,
+      feedback: '',
+      status: 'pending',
+    };
+    setReviews(prev => [newRev, ...prev]);
+    toast.success(`Started Q4 2026 review for ${emp.name}`);
+    setShowCycleModal(false);
+  };
 
   return (
     <PSLayout pageTitle="Performance">
       <div className="ps-page-header">
         <div>
           <h1 className="ps-page-title">Performance Management</h1>
-          <p className="ps-page-subtitle">Q3 2026 performance cycle · {psPerformanceReviews.length} employees</p>
+          <p className="ps-page-subtitle">Q3 2026 performance cycle · {reviews.length} employees</p>
         </div>
         <div className="ps-page-actions">
-          <button className="ps-btn ps-btn-primary"><TrendingUp size={14} /> Start Review Cycle</button>
+          <button className="ps-btn ps-btn-primary" onClick={() => setShowCycleModal(true)}>
+            <TrendingUp size={14} /> Start Review Cycle
+          </button>
         </div>
       </div>
 
@@ -40,7 +92,7 @@ export function PerformanceManagementPage() {
       </div>
 
       <div className="ps-tabs">
-        {['reviews', 'goals'].map(tab => (
+        {(['reviews', 'goals'] as const).map(tab => (
           <button key={tab} className={`ps-tab ${activeTab === tab ? 'active' : ''}`}
             onClick={() => setActiveTab(tab)}>
             {tab === 'reviews' ? 'Performance Reviews' : 'Goal Tracking'}
@@ -50,7 +102,7 @@ export function PerformanceManagementPage() {
 
       {activeTab === 'reviews' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-          {psPerformanceReviews.map(review => (
+          {reviews.map(review => (
             <div key={review.id} className="ps-card">
               <div className="ps-card-body">
                 <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '1rem' }}>
@@ -59,6 +111,7 @@ export function PerformanceManagementPage() {
                     <div style={{ flex: 1 }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
                         <span style={{ fontWeight: 700, fontSize: 14 }}>{review.name}</span>
+                        <span className="ps-badge ps-badge-slate">{review.period}</span>
                         <span className={`ps-badge ${review.status === 'completed' ? 'ps-badge-emerald' : 'ps-badge-amber'}`}>{review.status}</span>
                       </div>
                       {review.status === 'completed' ? (
@@ -101,7 +154,7 @@ export function PerformanceManagementPage() {
                         <div style={{ fontSize: 10, color: 'var(--ps-text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>score</div>
                       </div>
                     ) : (
-                      <button className="ps-btn ps-btn-primary ps-btn-sm">Start Review</button>
+                      <button className="ps-btn ps-btn-primary ps-btn-sm" onClick={() => openReviewModal(review)}>Start Review</button>
                     )}
                   </div>
                 </div>
@@ -152,6 +205,64 @@ export function PerformanceManagementPage() {
               ))}
             </tbody>
           </table>
+        </div>
+      )}
+
+      {activeReview && (
+        <div className="ps-modal-overlay" onClick={() => setActiveReview(null)}>
+          <div className="ps-modal" onClick={e => e.stopPropagation()}>
+            <div className="ps-modal-header">
+              <div className="ps-modal-title">Complete Review · {activeReview.name}</div>
+              <button className="ps-icon-btn" onClick={() => setActiveReview(null)}><span style={{ fontSize: 16 }}>✕</span></button>
+            </div>
+            <div className="ps-modal-body" style={{ display: 'grid', gap: '1rem' }}>
+              <div className="ps-form-grid">
+                <div className="ps-form-group">
+                  <label className="ps-label">Goals Score (%)</label>
+                  <input className="ps-input" type="number" min={0} max={100} value={scores.goals} onChange={e => setScores(s => ({ ...s, goals: e.target.value }))} />
+                </div>
+                <div className="ps-form-group">
+                  <label className="ps-label">Skills Score (%)</label>
+                  <input className="ps-input" type="number" min={0} max={100} value={scores.skills} onChange={e => setScores(s => ({ ...s, skills: e.target.value }))} />
+                </div>
+              </div>
+              <div className="ps-form-group">
+                <label className="ps-label">Attendance Score (%)</label>
+                <input className="ps-input" type="number" min={0} max={100} value={scores.attendance} onChange={e => setScores(s => ({ ...s, attendance: e.target.value }))} />
+              </div>
+              <div className="ps-form-group">
+                <label className="ps-label">Manager Feedback</label>
+                <textarea className="ps-textarea" placeholder="Write performance feedback…" value={scores.feedback} onChange={e => setScores(s => ({ ...s, feedback: e.target.value }))} />
+              </div>
+            </div>
+            <div className="ps-modal-footer">
+              <button className="ps-btn ps-btn-secondary" onClick={() => setActiveReview(null)}>Cancel</button>
+              <button className="ps-btn ps-btn-primary" onClick={handleSaveReview}>Submit Review</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showCycleModal && (
+        <div className="ps-modal-overlay" onClick={() => setShowCycleModal(false)}>
+          <div className="ps-modal" onClick={e => e.stopPropagation()}>
+            <div className="ps-modal-header">
+              <div className="ps-modal-title">Start Q4 2026 Review</div>
+              <button className="ps-icon-btn" onClick={() => setShowCycleModal(false)}><span style={{ fontSize: 16 }}>✕</span></button>
+            </div>
+            <div className="ps-modal-body">
+              <div className="ps-form-group">
+                <label className="ps-label">Select Employee</label>
+                <select className="ps-select" value={cycleEmpId} onChange={e => setCycleEmpId(e.target.value)}>
+                  {psEmployees.map(emp => <option key={emp.id} value={emp.id}>{emp.name}</option>)}
+                </select>
+              </div>
+            </div>
+            <div className="ps-modal-footer">
+              <button className="ps-btn ps-btn-secondary" onClick={() => setShowCycleModal(false)}>Cancel</button>
+              <button className="ps-btn ps-btn-primary" onClick={handleCreateCycle}>Start Review</button>
+            </div>
+          </div>
         </div>
       )}
     </PSLayout>

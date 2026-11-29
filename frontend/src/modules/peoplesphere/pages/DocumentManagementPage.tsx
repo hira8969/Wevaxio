@@ -1,14 +1,23 @@
 import React, { useState } from 'react';
 import { Plus, Download, FileText, File, Image } from 'lucide-react';
-import { psDocuments } from '../data/mockData';
+import { toast } from 'sonner';
+import { psDocuments, psCurrentUser } from '../data/mockData';
 import { PSLayout } from '../layouts/PSLayout';
+import { downloadText } from '../utils/exportCsv';
+
+type DocItem = typeof psDocuments[number];
 
 export function DocumentManagementPage() {
+  const [documents, setDocuments] = useState<DocItem[]>(psDocuments);
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('all');
-  const categories = ['all', ...Array.from(new Set(psDocuments.map(d => d.category)))];
+  const [showModal, setShowModal] = useState(false);
+  const [viewing, setViewing] = useState<DocItem | null>(null);
+  const [form, setForm] = useState({ name: '', category: 'Policy', type: 'PDF', access: 'All Employees' });
 
-  const filtered = psDocuments.filter(doc => {
+  const categories = ['all', ...Array.from(new Set(documents.map(d => d.category)))];
+
+  const filtered = documents.filter(doc => {
     const matchSearch = doc.name.toLowerCase().includes(search.toLowerCase());
     const matchCat = categoryFilter === 'all' || doc.category === categoryFilter;
     return matchSearch && matchCat;
@@ -28,15 +37,41 @@ export function DocumentManagementPage() {
     Performance: 'ps-badge-amber',
   };
 
+  const handleUpload = () => {
+    if (!form.name.trim()) return;
+    const newDoc: DocItem = {
+      id: `doc${String(documents.length + 1).padStart(3, '0')}`,
+      name: form.name.trim(),
+      category: form.category,
+      uploadedBy: psCurrentUser.name,
+      uploadedOn: '2026-11-29',
+      size: '1.2 MB',
+      type: form.type,
+      access: form.access,
+    };
+    setDocuments(prev => [newDoc, ...prev]);
+    toast.success(`Uploaded "${newDoc.name}"`);
+    setShowModal(false);
+    setForm({ name: '', category: 'Policy', type: 'PDF', access: 'All Employees' });
+  };
+
+  const handleDownload = (doc: DocItem) => {
+    downloadText(
+      `${doc.name.toLowerCase().replace(/\s+/g, '-')}.txt`,
+      `WEVAXIO PeopleSphere Document\nTitle: ${doc.name}\nCategory: ${doc.category}\nUploaded By: ${doc.uploadedBy}\nDate: ${doc.uploadedOn}\nAccess: ${doc.access}\n`
+    );
+    toast.success(`Downloaded ${doc.name}`);
+  };
+
   return (
     <PSLayout pageTitle="Documents">
       <div className="ps-page-header">
         <div>
           <h1 className="ps-page-title">Document Management</h1>
-          <p className="ps-page-subtitle">{psDocuments.length} documents across all categories</p>
+          <p className="ps-page-subtitle">{documents.length} documents across all categories</p>
         </div>
         <div className="ps-page-actions">
-          <button className="ps-btn ps-btn-primary"><Plus size={14} /> Upload Document</button>
+          <button className="ps-btn ps-btn-primary" onClick={() => setShowModal(true)}><Plus size={14} /> Upload Document</button>
         </div>
       </div>
 
@@ -70,13 +105,79 @@ export function DocumentManagementPage() {
                 By {doc.uploadedBy} · {doc.access}
               </div>
               <div style={{ display: 'flex', gap: '0.375rem' }}>
-                <button className="ps-btn ps-btn-sm ps-btn-secondary" style={{ flex: 1 }}>View</button>
-                <button className="ps-btn ps-btn-sm ps-btn-ghost"><Download size={12} /></button>
+                <button className="ps-btn ps-btn-sm ps-btn-secondary" style={{ flex: 1 }} onClick={() => setViewing(doc)}>View</button>
+                <button className="ps-btn ps-btn-sm ps-btn-ghost" title="Download" onClick={() => handleDownload(doc)}><Download size={12} /></button>
               </div>
             </div>
           </div>
         ))}
       </div>
+
+      {viewing && (
+        <div className="ps-modal-overlay" onClick={() => setViewing(null)}>
+          <div className="ps-modal" onClick={e => e.stopPropagation()}>
+            <div className="ps-modal-header">
+              <div className="ps-modal-title">{viewing.name}</div>
+              <button className="ps-icon-btn" onClick={() => setViewing(null)}><span style={{ fontSize: 16 }}>✕</span></button>
+            </div>
+            <div className="ps-modal-body" style={{ display: 'grid', gap: '0.75rem' }}>
+              <div className="ps-flex ps-justify-between"><span className="ps-text-muted">Category</span><span>{viewing.category}</span></div>
+              <div className="ps-flex ps-justify-between"><span className="ps-text-muted">Format & Size</span><span>{viewing.type} · {viewing.size}</span></div>
+              <div className="ps-flex ps-justify-between"><span className="ps-text-muted">Uploaded By</span><span>{viewing.uploadedBy}</span></div>
+              <div className="ps-flex ps-justify-between"><span className="ps-text-muted">Access Level</span><span>{viewing.access}</span></div>
+            </div>
+            <div className="ps-modal-footer">
+              <button className="ps-btn ps-btn-secondary" onClick={() => setViewing(null)}>Close</button>
+              <button className="ps-btn ps-btn-primary" onClick={() => handleDownload(viewing)}><Download size={14} /> Download</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showModal && (
+        <div className="ps-modal-overlay" onClick={() => setShowModal(false)}>
+          <div className="ps-modal" onClick={e => e.stopPropagation()}>
+            <div className="ps-modal-header">
+              <div className="ps-modal-title">Upload Document</div>
+              <button className="ps-icon-btn" onClick={() => setShowModal(false)}><span style={{ fontSize: 16 }}>✕</span></button>
+            </div>
+            <div className="ps-modal-body" style={{ display: 'grid', gap: '1rem' }}>
+              <div className="ps-form-group">
+                <label className="ps-label">Document Title *</label>
+                <input className="ps-input" placeholder="e.g. Travel Policy 2026" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} />
+              </div>
+              <div className="ps-form-grid">
+                <div className="ps-form-group">
+                  <label className="ps-label">Category</label>
+                  <select className="ps-select" value={form.category} onChange={e => setForm(f => ({ ...f, category: e.target.value }))}>
+                    {Object.keys(categoryBadge).map(c => <option key={c} value={c}>{c}</option>)}
+                  </select>
+                </div>
+                <div className="ps-form-group">
+                  <label className="ps-label">File Type</label>
+                  <select className="ps-select" value={form.type} onChange={e => setForm(f => ({ ...f, type: e.target.value }))}>
+                    <option value="PDF">PDF</option>
+                    <option value="DOCX">DOCX</option>
+                    <option value="PNG">PNG</option>
+                  </select>
+                </div>
+              </div>
+              <div className="ps-form-group">
+                <label className="ps-label">Access Scope</label>
+                <select className="ps-select" value={form.access} onChange={e => setForm(f => ({ ...f, access: e.target.value }))}>
+                  <option value="All Employees">All Employees</option>
+                  <option value="Managers Only">Managers Only</option>
+                  <option value="HR & Finance">HR & Finance</option>
+                </select>
+              </div>
+            </div>
+            <div className="ps-modal-footer">
+              <button className="ps-btn ps-btn-secondary" onClick={() => setShowModal(false)}>Cancel</button>
+              <button className="ps-btn ps-btn-primary" onClick={handleUpload}>Upload</button>
+            </div>
+          </div>
+        </div>
+      )}
     </PSLayout>
   );
 }

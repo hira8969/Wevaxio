@@ -1,4 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { toast } from 'sonner';
 import { AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
 import {
   Users, TrendingUp, Briefcase, Calendar,
@@ -35,9 +37,16 @@ function StatCard({ icon: Icon, label, value, change, changeType, color }: {
 const DEPT_COLORS = ['#2563eb', '#7c3aed', '#059669', '#d97706', '#0891b2', '#e11d48', '#4f46e5', '#64748b'];
 
 export function HRMSDashboardPage() {
+  const navigate = useNavigate();
   const stats = psDashboardStats;
-  const pendingLeaves = psLeaveRequests.filter(l => l.status === 'pending');
+  const [leaves, setLeaves] = useState(psLeaveRequests);
+  const pendingLeaves = leaves.filter(l => l.status === 'pending');
   const recentEmployees = psEmployees.slice(0, 5);
+
+  const handleLeaveAction = (id: string, status: 'approved' | 'rejected') => {
+    setLeaves(prev => prev.map(l => (l.id === id ? { ...l, status } : l)));
+    toast.success(`Leave request ${status}`);
+  };
 
   return (
     <PSLayout pageTitle="Dashboard">
@@ -193,8 +202,8 @@ export function HRMSDashboardPage() {
                     <div style={{ fontSize: 11, color: 'var(--ps-text-muted)' }}>{leave.type} · {leave.days} day{leave.days > 1 ? 's' : ''}</div>
                   </div>
                   <div style={{ display: 'flex', gap: '0.375rem' }}>
-                    <button className="ps-btn ps-btn-sm ps-btn-primary">Approve</button>
-                    <button className="ps-btn ps-btn-sm ps-btn-secondary">Reject</button>
+                    <button className="ps-btn ps-btn-sm ps-btn-primary" onClick={() => handleLeaveAction(leave.id, 'approved')}>Approve</button>
+                    <button className="ps-btn ps-btn-sm ps-btn-secondary" onClick={() => handleLeaveAction(leave.id, 'rejected')}>Reject</button>
                   </div>
                 </div>
               ))
@@ -206,14 +215,19 @@ export function HRMSDashboardPage() {
         <div className="ps-card">
           <div className="ps-card-header">
             <div className="ps-card-title">Recent Employees</div>
-            <button className="ps-btn ps-btn-ghost ps-btn-sm">View All <ChevronRight size={12} /></button>
+            <button className="ps-btn ps-btn-ghost ps-btn-sm" onClick={() => navigate('/peoplesphere/employees')}>View All <ChevronRight size={12} /></button>
           </div>
           <div className="ps-card-body" style={{ padding: 0 }}>
             {recentEmployees.map(emp => (
-              <div key={emp.id} style={{
-                display: 'flex', alignItems: 'center', gap: '0.75rem',
-                padding: '0.625rem 1.25rem', borderBottom: '1px solid var(--ps-border)'
-              }}>
+              <div
+                key={emp.id}
+                onClick={() => navigate(`/peoplesphere/employees/${emp.id}`)}
+                style={{
+                  display: 'flex', alignItems: 'center', gap: '0.75rem',
+                  padding: '0.625rem 1.25rem', borderBottom: '1px solid var(--ps-border)',
+                  cursor: 'pointer'
+                }}
+              >
                 <div className="ps-avatar" style={{ width: 32, height: 32, fontSize: 11 }}>{emp.avatar}</div>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--ps-text)' }}>{emp.name}</div>

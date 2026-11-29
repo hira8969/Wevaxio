@@ -1,13 +1,18 @@
 import React, { useState } from 'react';
 import { Save, Building2, Bell, Shield, Mail, Globe } from 'lucide-react';
+import { toast } from 'sonner';
 import { PSLayout } from '../layouts/PSLayout';
 
 export function HRMSSettingsPage() {
   const [activeTab, setActiveTab] = useState('company');
   const [saved, setSaved] = useState(false);
+  const [notifPrefs, setNotifPrefs] = useState<boolean[]>([
+    true, true, true, true, true, false, false, false
+  ]);
 
   const handleSave = () => {
     setSaved(true);
+    toast.success('HRMS settings saved');
     setTimeout(() => setSaved(false), 2000);
   };
 
@@ -105,9 +110,14 @@ export function HRMSSettingsPage() {
                   <div style={{ fontSize: 12, color: 'var(--ps-text-muted)' }}>{item.desc}</div>
                 </div>
                 <label style={{ position: 'relative', display: 'inline-block', width: 44, height: 24, flexShrink: 0 }}>
-                  <input type="checkbox" defaultChecked={i < 5} style={{ opacity: 0, width: 0, height: 0 }} />
-                  <span style={{ position: 'absolute', cursor: 'pointer', inset: 0, background: i < 5 ? 'var(--ps-blue)' : 'var(--ps-border)', borderRadius: 24, transition: '0.2s' }}>
-                    <span style={{ position: 'absolute', height: 18, width: 18, left: i < 5 ? 23 : 3, bottom: 3, background: 'white', borderRadius: '50%', transition: '0.2s' }}></span>
+                  <input
+                    type="checkbox"
+                    checked={notifPrefs[i]}
+                    onChange={() => setNotifPrefs(prev => prev.map((v, idx) => (idx === i ? !v : v)))}
+                    style={{ opacity: 0, width: 0, height: 0 }}
+                  />
+                  <span style={{ position: 'absolute', cursor: 'pointer', inset: 0, background: notifPrefs[i] ? 'var(--ps-blue)' : 'var(--ps-border)', borderRadius: 24, transition: '0.2s' }}>
+                    <span style={{ position: 'absolute', height: 18, width: 18, left: notifPrefs[i] ? 23 : 3, bottom: 3, background: 'white', borderRadius: '50%', transition: '0.2s' }}></span>
                   </span>
                 </label>
               </div>
