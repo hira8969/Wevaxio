@@ -123,7 +123,7 @@ export function ProductsPage() {
               ))}
             </div>
 
-            <div className="relative w-full md:w-72">
+            <div className="relative w-full md:w-80 lg:w-96 shrink-0">
               <Search className="w-4 h-4 text-wvx-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"

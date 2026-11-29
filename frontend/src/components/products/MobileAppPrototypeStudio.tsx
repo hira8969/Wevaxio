@@ -27,8 +27,6 @@ interface MobileAppSpec {
   metaHint: string;
   disclaimer: string;
   demoProduct: string;
-  externalRefUrl?: string;
-  externalRefLabel?: string;
 }
 
 const MOBILE_APPS: Record<MobileAppId, MobileAppSpec> = {
@@ -70,9 +68,6 @@ const MOBILE_APPS: Record<MobileAppId, MobileAppSpec> = {
     disclaimer:
       'All fares, map routes, ETA timers, wallet balances, and driver earnings are illustrative Stitch UI concept samples only.',
     demoProduct: 'RideNova Mobility App Prototype',
-    externalRefUrl:
-      'https://stitch.google.com/preview/17183310143589178390?node-id=9b1aad43fc2f43d888997ad4d78d2171',
-    externalRefLabel: 'Source Design in Stitch',
   },
   friendlysalary: {
     id: 'friendlysalary',
@@ -274,16 +269,6 @@ export function MobileAppPrototypeStudio({
               >
                 Request Custom Mobile App Demo <ArrowUpRight className="w-4 h-4" />
               </Link>
-              {active.externalRefUrl && (
-                <a
-                  href={active.externalRefUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-wvx-border-strong px-4 py-2.5 text-xs font-medium text-wvx-secondary hover:text-wvx-text hover:border-wvx-accent/50 transition-colors"
-                >
-                  {active.externalRefLabel} <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              )}
               <Link
                 to="/services/mobile-application-development"
                 className="inline-flex items-center justify-center rounded-xl border border-wvx-border px-4 py-2.5 text-xs font-medium text-wvx-muted hover:text-wvx-text hover:border-wvx-accent/50 transition-colors"
