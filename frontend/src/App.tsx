@@ -1,5 +1,6 @@
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { PeopleSphereRoutes } from '@/modules/peoplesphere/routes';
 import { Toaster } from 'sonner';
 import { MotionProvider } from '@/components/animations/MotionProvider';
 import { TransitionOverlay } from '@/components/animations/TransitionOverlay';
@@ -88,6 +89,9 @@ export default function App() {
 
                   <Route path="/admin/login" element={<AdminLoginPage />} />
                   <Route path="/admin" element={<AdminDashboardPage />} />
+
+                  {/* ─── WEVAXIO PeopleSphere HRMS ─── */}
+                  <Route path="/peoplesphere/*" element={<PeopleSphereRoutes />} />
 
                   <Route path="*" element={withPublicLayout(<NotFoundPage />)} />
                 </Routes>
