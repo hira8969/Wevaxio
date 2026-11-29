@@ -306,8 +306,12 @@ export function TechnologyUniverseSection({
             </div>
 
             <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono text-slate-400">
-              {!isMobileViewport && !prefersReducedMotion && (
-                <span>Drag to orbit · Scroll to zoom · Click any beacon</span>
+              {!prefersReducedMotion && (
+                <span>
+                  {isMobileViewport
+                    ? 'Drag to orbit · Pinch to zoom · Tap any beacon'
+                    : 'Drag to orbit · Scroll to zoom · Click any beacon'}
+                </span>
               )}
               {activeCategoryId && (
                 <button
@@ -322,7 +326,7 @@ export function TechnologyUniverseSection({
           </div>
 
           <div className={`w-full ${compact ? 'h-[430px] md:h-[500px]' : 'h-[460px] md:h-[560px]'}`}>
-            {isMobileViewport || prefersReducedMotion ? (
+            {prefersReducedMotion ? (
               fallbackConstellation
             ) : (
               <Suspense fallback={fallbackConstellation}>
@@ -333,6 +337,7 @@ export function TechnologyUniverseSection({
                   activeCategoryId={activeCategoryId}
                   activeTechId={activeTech?.id || null}
                   showConnections={showConnections}
+                  isMobile={isMobileViewport}
                   onSelectCategory={(id) => handleSelectCategory(id)}
                   onSelectTech={handleSelectTech}
                   fallback={fallbackConstellation}
@@ -353,9 +358,9 @@ export function TechnologyUniverseSection({
         </AnimatePresence>
 
         <div className="space-y-5 pt-2">
-          <div className="flex flex-col md:flex-row gap-4 md:items-center justify-between">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-violet-300">
-              <Compass className="w-4 h-4 text-sky-400" />
+          <div className="flex flex-col md:flex-row gap-3 md:gap-4 md:items-center justify-between">
+            <div className="flex items-center gap-2.5 text-[11px] sm:text-xs font-mono uppercase tracking-[0.16em] sm:tracking-[0.2em] text-violet-300">
+              <Compass className="w-4 h-4 text-sky-400 shrink-0" />
               <span>Category Portals (A – S · {ALL_TECH_ITEMS.length} Entries)</span>
             </div>
 

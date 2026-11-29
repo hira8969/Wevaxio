@@ -40,6 +40,7 @@ export interface GalaxyCanvasProps {
   activeCategoryId: string | null;
   activeTechId: string | null;
   showConnections: boolean;
+  isMobile?: boolean;
   onSelectCategory: (catId: string) => void;
   onSelectTech: (tech: TechItem) => void;
   fallback: React.ReactNode;
@@ -699,8 +700,11 @@ export function LivingTechnologyGalaxyCanvas(props: GalaxyCanvasProps) {
     <GalaxyErrorBoundary fallback={props.fallback}>
       <div className="h-full w-full">
         <Canvas
-          dpr={[1, 1.75]}
-          camera={{ position: [0, 6.2, 16.5], fov: 45 }}
+          dpr={props.isMobile ? [1, 1.35] : [1, 1.75]}
+          camera={{
+            position: props.isMobile ? [0, 7.2, 20.5] : [0, 6.2, 16.5],
+            fov: props.isMobile ? 56 : 45,
+          }}
           gl={{ antialias: true, powerPreference: 'high-performance' }}
         >
           <Suspense fallback={null}>
